@@ -517,13 +517,22 @@ function attachMarkTooltips(root) {
         heading.textContent = mark.dataset.tipTitle;
         tip.replaceChildren(heading, ...mark.dataset.tipRows.split('|').filter(Boolean).map(row => {
             const line = document.createElement('div');
-            line.textContent = row;
+            // "Label::text" puts the label in bold
+            const [text, name] = row.split('::').reverse();
+            if (name) {
+                const label = document.createElement('strong');
+                label.textContent = name + ': ';
+                line.append(label);
+                if (name !== 'Benefit') line.style.marginTop = '6px';
+            }
+            line.append(text);
             return line;
         }));
         tip.style.display = 'block';
         const box = tip.getBoundingClientRect();
         tip.style.left = Math.max(8, Math.min(x + 14, window.innerWidth - box.width - 8)) + 'px';
-        tip.style.top = (y - box.height - 14 > 8 ? y - box.height - 14 : y + 18) + 'px';
+        const below = Math.max(8, Math.min(y + 18, window.innerHeight - box.height - 8));
+        tip.style.top = (y - box.height - 14 > 8 ? y - box.height - 14 : below) + 'px';
     };
     root.querySelectorAll('.mark-tip').forEach(mark => {
         ['pointerenter', 'pointermove', 'pointerdown'].forEach(type =>
@@ -951,7 +960,8 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                     { name: "GiGL's role in developing London's Local Nature Recovery Strategy - Greenspace Information for Greater London (March 2026)", url: 'https://www.gigl.org.uk/?p=81432' },
                     { name: 'Public consultation of the draft London LNRS - GiGL (October 2025)', url: 'https://www.gigl.org.uk/?p=80324' },
                     { name: 'Local nature recovery strategies - Defra guidance (gov.uk, updated September 2026)', url: 'https://www.gov.uk/government/publications/local-nature-recovery-strategies/local-nature-recovery-strategies' },
-                    { name: 'Applying the Local Nature Recovery Strategy - GiGL StoryMap', url: 'https://storymaps.arcgis.com/stories/a3a03dec5ab743f797dcdeb96280c790' }
+                    { name: 'Applying the Local Nature Recovery Strategy - GiGL StoryMap', url: 'https://storymaps.arcgis.com/stories/a3a03dec5ab743f797dcdeb96280c790' },
+                    { name: 'Statement of Biodiversity Priorities, public consultation draft - Greater London Authority (September 2025)', url: 'https://res.cloudinary.com/commonplace-digital-limited/image/upload/v1759161729/projects/6824868a7183ea59166c7b03/media-upload/London%20Statement%20of%20Biodiversity%20Priorities.pdf/rsxbudyvqh23jiuuh9qc.pdf' }
                 ],
                 summary: `<p>London's first Local Nature Recovery Strategy, published in March 2026, sets 30 biodiversity priorities and names 378 focus species, such as the kingfisher and the Essex skipper butterfly. The priorities are mostly habitats to restore or create, including rivers and streams, parks and open spaces, wildflower meadows, woodland, ponds, reedbeds and orchards, and its map shows where each could happen. It is designed as a shared tool for anyone who uses, manages or develops land. Councils must have regard to it, and their local plans must show they have taken account of it before they can be finalised. Developers, who must leave habitat at least 10% better than they found it, earn 15% more credit for habitat that delivers the strategy's measures. Landowners and land managers are encouraged and supported to carry them out, and community groups can use the map to plan projects, attract funding and argue for protecting important sites.</p>`
             }];
@@ -2188,6 +2198,19 @@ const NATURE_MAP_KINDS = {
     could: { fill: '#E07B1A', stroke: '#7A3E05', label: 'Could become important for nature', official: 'Areas that Could Become of Particular Importance (ACBs)' }
 };
 
+// What the strategy suggests for each habitat and why. Condensed from its Statement of Biodiversity
+// Priorities: "Relevant measures", "Wider benefits" and "Key species" under each priority.
+const NATURE_HABITATS = {
+    'Floodplain': { label: 'Riverside wetland', action: 'restore wetland by the river, with ponds and rain gardens.', benefit: 'lower flood risk, and help for butterflies and wetland flowers.' },
+    'Lowland Meadow': { label: 'Wildflower meadow', action: 'sow wildflowers, and clear the grass away after cutting.', benefit: 'stored carbon, better health and wellbeing, and help for butterflies.' },
+    'Parks and Open Spaces': { label: 'Wilder parkland', action: 'add trees, hedges, ponds and meadow.', benefit: 'relief from heat, better health and wellbeing, and help for hedgehogs, bats and sparrows.' },
+    'Ponds and Lakes': { label: 'Ponds', action: 'create new ponds and restore old ones.', benefit: 'relief from heat, lower flood risk, and help for toads and newts.' },
+    'Rivers and Streams': { label: 'Natural river', action: 'take out artificial banks and barriers, and bring back natural bends.', benefit: 'lower flood risk, cleaner water, and help for kingfishers and eels.' },
+    'Scrub': { label: 'Scrub', action: 'let shrubs and small trees grow, without turning into woodland.', benefit: 'stored carbon, access to nature, and help for hedgehogs and thrushes.' },
+    'Urban Mosaic Habitat': { label: 'Mixed urban habitat', action: 'mix trees, shrubs and hedges with bare ground for nesting bees.', benefit: 'an area better able to cope with climate change, with access to nature.' },
+    'Woodland': { label: 'Woodland', action: 'thin crowded trees, open up glades and plant new trees.', benefit: 'relief from heat, stored carbon, and help for bats and butterflies.' }
+};
+
 async function renderNatureRecoveryMap() {
     const container = document.getElementById('nature-recovery-map');
     if (!container) return;
@@ -2199,10 +2222,18 @@ async function renderNatureRecoveryMap() {
         const outside = data.areas.filter(a => !a.inside).map(a =>
             `<path d="${a.path}" fill="${NATURE_MAP_KINDS[a.kind].fill}" fill-rule="evenodd" opacity="0.3"/>`
         ).join('');
-        const inside = data.areas.filter(a => a.inside).map(a => {
+        // Some areas are hairline thin, so each gets a wider invisible touch zone beneath the
+        // visible shapes of its kind.
+        const tipRows = a => a.habitats.map(h => NATURE_HABITATS[h])
+            .map(h => `${h.label}::${h.action}|Benefit::${h.benefit}`).join('|');
+        const drawArea = a => {
             const kind = NATURE_MAP_KINDS[a.kind];
-            return `<path class="mark-tip" tabindex="0" role="img" aria-label="${a.name}. ${kind.label}." data-tip-title="${a.name}" data-tip-rows="" d="${a.path}" fill="${kind.fill}" fill-rule="evenodd" stroke="${kind.stroke}" stroke-width="0.8"/>`;
-        }).join('');
+            const rows = tipRows(a);
+            return `<path class="mark-tip" tabindex="0" role="img" aria-label="${a.name}. ${kind.label}. ${rows.replace(/::/g, ': ').replace(/\|/g, ' ')}" data-tip-title="${a.name}" data-tip-rows="${rows}" d="${a.path}" fill="${kind.fill}" fill-rule="evenodd" stroke="${kind.stroke}" stroke-width="0.8"/>`;
+        };
+        const touchZone = a => `<path class="mark-tip" aria-hidden="true" data-tip-title="${a.name}" data-tip-rows="${tipRows(a)}" d="${a.path}" fill="none" stroke="transparent" stroke-width="16" pointer-events="stroke"/>`;
+        const ofKind = kind => data.areas.filter(a => a.inside && a.kind === kind);
+        const inside = ['important', 'could'].flatMap(k => [...ofKind(k).map(touchZone), ...ofKind(k).map(drawArea)]).join('');
         const legend = Object.values(NATURE_MAP_KINDS).map(k => `
             <div style="display:flex; gap:8px; align-items:flex-start; margin-top:6px;">
                 <span style="flex:none; width:14px; height:14px; margin-top:2px; border-radius:3px; background:${k.fill}; border:1px solid ${k.stroke};"></span>
@@ -2219,7 +2250,7 @@ async function renderNatureRecoveryMap() {
                 <path d="${data.wardPath}" fill="none" stroke="#3A3A3A" stroke-width="1.6" pointer-events="none"/>
             </svg>
             <div style="font-size:12.5px; max-width:480px; margin-top:10px;">${legend}</div>
-            <p style="font-size:12.5px; opacity:0.7; margin-top:8px; max-width:480px;">Ladywell is outlined, with the Ravensbourne in blue. Hover over or tap an area to see its name. The open data leaves out local wildlife sites, so the green areas are worked out from the strategy's other layers and may miss some places.</p>
+            <p style="font-size:12.5px; opacity:0.7; margin-top:8px; max-width:480px;">Ladywell is outlined, with the Ravensbourne in blue. Hover over or tap an area to see what the strategy suggests there and how it would help. Suggestions may suit only part of an area. The open data leaves out local wildlife sites, so the green areas are worked out from the strategy's other maps and may miss some places.</p>
         `;
         attachMarkTooltips(container);
     } catch (e) {

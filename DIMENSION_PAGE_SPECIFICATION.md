@@ -1578,6 +1578,12 @@ plan had been replaced: no successor was published, but the latest update runs t
 out of date. General rule: match the research card to the indicators' themes, choose findings the page
 doesn't already make, and title a plan card with the period in its latest update.
 
+**A map says what is specific to each area (Biodiversity, December 2026).** The nature recovery map's
+tooltips first gave only place names. The user asked for what is suggested in each area and for what
+benefit, as the strategy's own map does. The tooltip now gives both, translated from codes ("Tree and
+woodland management (M6)") into plain actions ("thin crowded trees") and from official benefit headings
+into what they mean ("lower flood risk"). General rule: when the source holds area-specific detail, show it.
+
 **On phones, charts fill the column and legends go underneath (December 2026).** Trend charts kept
 their desktop 600px layout on phones, so the plot shrank beside its legend with tiny labels and
 blank space above and below. The user asked for full-width charts with the legend under them.

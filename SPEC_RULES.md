@@ -95,7 +95,7 @@ when you're doing something this file doesn't cover.
 - Give a change over time a yardstick: the same-period change for London and England. Mention a target only if the figure can be compared with it; otherwise leave the target out of the copy and note it in `source.notes`. [2.2]
 - For each indicator, look for the nearest target (local, London, UK) and, if the figure can be compared with it, say whether it is on course. If none fits, say nothing about it; call a proposal a proposal. [2.5]
 - When open GIS data exists for a land-based indicator with no trend, map it, telling apart the source's categories with plain-word labels and the official names beneath. If a category is inferred, say so in the caption. [2.5]
-- A map tooltip names the place in words, with no area code; leave the explanation to the text. [2.5]
+- A map tooltip names the place in words, with no area code. If the source says something specific to each area (what is suggested there, and why), the tooltip says that too, in plain words; what applies to the whole map stays in the text. [2.5]
 - If a measure leaves something out, name what is missing; if a chart's context line uses a different measure, its label must say so. [2.5]
 - When a comparator swamps the local figure on a chart, use a measure the area can act on and say why it matters; check a series' "unallocated" rows before claiming local growth. [2.5]
 - Use the ordinary word for a thing ("generating electricity", not "making electricity"); plain doesn't mean childish. [2.5]

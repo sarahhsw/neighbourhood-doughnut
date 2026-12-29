@@ -41,6 +41,7 @@ OUT = Path(__file__).parent.parent.parent / "site" / "data" / "ladywell_nature_r
 
 SIZE, MARGIN = 400, 350      # svg units; metres shown around the ward
 MIN_HA = 0.02                # smaller pieces are slivers left by the overlay
+MIN_HABITAT_SHARE = 0.05     # a habitat priority must cover this much of an area to be listed for it
 
 # Places without a name in OS Open Greenspace, called after the nearest street
 # (OpenStreetMap contributors): BNG point -> label
@@ -121,6 +122,12 @@ def main():
         best = min(near, key=near.get)
         return best if near[best] < 45 else None
 
+    def habitats(poly):
+        # the strategy's habitat priorities for this area; largest share first, the generic parks one last in a tie
+        share = (measures.intersection(poly).area / poly.area).groupby(measures.Priority).sum()
+        share = share[share > MIN_HABITAT_SHARE].round(1)
+        return sorted(share.index, key=lambda h: (-share[h], h == "Parks and Open Spaces", h))
+
     areas, totals = [], {}
     for kind, geom in (("important", important), ("could", acb_all)):
         totals[kind] = round(geom.intersection(ward).area / 1e4, 1)
@@ -133,7 +140,7 @@ def main():
                     if not name:
                         raise RuntimeError(f"No name for a {kind} area at {p.centroid}")
                     print(f"{kind:10} {p.area / 1e4:6.2f} ha  {name}")
-                    areas.append({"kind": kind, "inside": True, "name": name, "path": path(p)})
+                    areas.append({"kind": kind, "inside": True, "name": name, "habitats": habitats(p), "path": path(p)})
                 else:
                     areas.append({"kind": kind, "inside": False, "path": path(p)})
 

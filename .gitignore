@@ -60,3 +60,4 @@ ENV/
 # Claude Code agent worktrees (transient, per-session)
 .claude/*
 !.claude/agents/
+!.claude/skills/

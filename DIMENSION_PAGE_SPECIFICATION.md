@@ -1604,6 +1604,13 @@ is our deduction. The fix was to say what the claim rests on ("the strategy's ma
 reason in the map caption. General rule: a bare "appears" leaves the reader guessing; name the basis and
 the reason, and never remove a hedge that is still true.
 
+**Make the linking idea concrete (Energy harvesting, December 2026).** The research card opened with "How a
+scheme is set up shapes what residents get from it", written to join studies on community energy and
+recycling. The user called it "too abstract": it names no scheme, no resident and no benefit. The rewrite
+says what makes the difference in each case: energy income invested locally, charges for
+what people throw away, easier recycling. General rule: if an opening sentence would fit a card on any topic, it says nothing;
+state the finding itself.
+
 **Map every measure that varies locally, from data we may republish.** After seeing the heat and nature
 maps, the user asked to "map all that could be mapped". The first answer had been too quick: it called
 air pollution too coarse to map because the background model uses 1 km squares, when the London

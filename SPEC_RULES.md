@@ -118,6 +118,7 @@ when you're doing something this file doesn't cover.
 - Every dimension needs at least one local or London policy card as well as the research card. [3.1]
 - The research card should draw on the main themes of the dimension's indicators, not just one of them, without repeating the rest of the page. [3.1]
 - A research card makes one argument: open with the idea that links the studies, then let each paragraph develop it. Drop a finding that doesn't serve it, however interesting; never list study after study ("On X, a study found... On Y, a study found..."). [3.1]
+- Make the linking idea concrete: say who gains and what makes the difference ("when the money it earns is invested locally"), not that one thing "shapes" another. If the sentence would fit any topic, rewrite it. [3.1]
 - Check for a successor whenever a plan's end date has passed or is close, and title the card with the period the latest update gives. [3.1]
 - At most 3 documents including the global research card; 2 is often enough.
 - A policy the page's text relies on for a target or cause needs its own card; at the limit of 3, replace the card least tied to the text. [2.5]

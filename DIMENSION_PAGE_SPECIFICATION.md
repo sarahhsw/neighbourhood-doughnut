@@ -1620,6 +1620,16 @@ Water UK's guidance (that companies have no right to enter a kitchen), was draft
 because section 171 of the Water Industry Act 1991 gives them one. Check legal claims against the Act. General rule: when a card contrasts London with a place
 that does more, find and give the sourced reason for the difference.
 
+**Every sentence must make sense on first read (Water provisioning, December 2026).** The Melbourne
+research card opened "Holding rain back where it falls can make a city river cleaner." The user: "this
+doesn't make any sense". It gave the result without the mechanism, so a reader couldn't see what rain has
+to do with a dirty river. Two more failed: "In dry weather, where enough of the runoff had been dealt
+with, phosphorus and summer temperatures fell to the levels of the healthier streams used for comparison"
+(two conditions before the subject, study wording) and "The project also shows how much it takes" (a
+teaser that says nothing). The rewrite starts with how the problem happens: rain runs off roofs and roads,
+drains carry it to the river, and pollution goes with it. General rule: explain the mechanism first, put
+one idea in each sentence, start with who or what, and turn study terms into what a person would see.
+
 **A map says what is specific to each area (Biodiversity, December 2026).** The nature recovery map's
 tooltips first gave only place names. The user asked for what is suggested in each area and for what
 benefit, as the strategy's own map does. The tooltip now gives both, translated from codes ("Tree and
@@ -2285,7 +2295,7 @@ The social water page and the ecological water provisioning page both showed wat
 stress, and shared a context card and a Get Involved card. The user asked for the social page to be
 about people's wellbeing and livelihoods (affordability, water quality, leaks, sewer flooding) and
 the ecological page about the river, its catchment and consumption (household use, water stress,
-river status, flood risk, land cover (removed later that month at the user's request)), with the context and Get Involved cards split the same way.
+river status, flood risk, land cover, which was removed later that month at the user's request), with the context and Get Involved cards split the same way.
 General rule: on a social page, choose measures of what people experience; on an ecological page,
 measures of the living system and the pressure on it. Give each its own indicators and cards.
 

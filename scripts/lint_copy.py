@@ -19,6 +19,7 @@ Checks (each tied to a rule in SPEC_RULES.md):
   summary-years      more than three distinct years in a summary
   banned-phrase      phrases the spec has ruled out ("The takeaway", "the causes are clear", ...)
   acronym            an acronym used without being spelled out in the same block
+  long-sentence      a sentence of more than 32 words
   vague-cause        "causes"/"solutions" mentioned without naming any
 """
 import json
@@ -57,6 +58,7 @@ DATE_RE = re.compile(r"\bby (?:the end of )?(?:(" + "|".join(MONTHS) + r") )?(20
 AHEAD_RE = re.compile(r"\b(aim\w*|ambition\w*|goal\w*|expect\w*|plan\w*|target\w*|due|will|commit\w*|pledge\w*|should|must)\b", re.I)
 OUTCOME_RE = re.compile(r"\b(reached|met|missed|missing|fell|rose|still|completed|achieved|delivered|not yet)\b", re.I)
 MAX_CARD_PARAGRAPH = 100
+MAX_SENTENCE = 32  # aim for 25; past this a reader usually has to start again
 
 
 def has_outcome(rest, following):
@@ -159,6 +161,11 @@ def check_block(label, text, is_summary=False, indicator_text=""):
             n = len(words(para).split())
             if n > MAX_CARD_PARAGRAPH:
                 issues.append(("wall-of-text", f"{n}-word paragraph: use bullets or split it"))
+    for part in re.split(r"</?(?:p|li|ul|ol|h4)>", text):  # a bullet ends a sentence too
+        for x in sentences(part):
+            n = len(x.split())
+            if n > MAX_SENTENCE:
+                issues.append(("long-sentence", f"{n} words, split it: \"{x[:90]}...\""))
     for m in PROCESS_RE.finditer(words(text)):
         issues.append(("process", f'"{m.group(0)}": leave out what can\'t be compared or was found while researching'))
     expanded = set(re.findall(r"\(([A-Z][A-Z0-9.]{1,})\)", text))

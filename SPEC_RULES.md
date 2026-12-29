@@ -46,6 +46,7 @@ when you're doing something this file doesn't cover.
 - Don't narrate a chart's datapoints; explain what moved and why.
 - Keep the number of distinct years low; drop provenance-only dates already shown in the card.
 - Plain words a resident could repeat back; no labels the reader has to decode.
+- Every sentence must make sense on first read: one idea each, who or what comes first, conditions after, 25 words at most where possible. Say how something works before saying that it works, and never use a teaser ("the project also shows how much it takes") in place of the point. [3.1]
 - Explain any scale or measure as if the reader has never seen it (what it measures, what its range means). [2.1]
 - Don't announce a contrast ("tells a better story"); state it.
 - Every sentence must land its point; don't end on a list of facts that never says what they show.

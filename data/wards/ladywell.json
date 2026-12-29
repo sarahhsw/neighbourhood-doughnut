@@ -3898,7 +3898,7 @@
         "name": "Environment Agency - Catchment Data Explorer, Ravensbourne (Catford to Deptford) water body GB106039023270",
         "url": "https://environment.data.gov.uk/catchment-planning/WaterBody/GB106039023270",
         "accessed": "2026-12-29",
-        "notes": "Classifications, reasons and objectives CSVs, 2025 classification (published by the EA on 6 August 2026; read 29 December 2026). The water body's geometry was intersected with the ONS 2022 ward boundary: it runs through Ladywell (Ladywell Fields); the upstream Keston-to-Catford water body (GB106039023260) does not. Ecological status: 2009 Poor, 2010 Poor, 2011 Bad, 2012 Bad, 2013 Poor (cycle 2; cycle 1 rated 2013 Moderate), 2014 Moderate, 2015 Moderate, 2016 Moderate, 2019 Moderate, 2022 Moderate, 2025 Moderate (cycles 3 and 4). Classification methods change between planning cycles, so no line is drawn. In 2025: fish Bad (rolled forward from 2016), invertebrates Moderate (from 2022), macrophytes Poor (from 2019), phosphate Poor, ammonia Good, dissolved oxygen High. Chemical status failed in 2025 (PFOS and PBDE), as in 2019; 2022 is listed as 'does not require assessment'. Designated heavily modified. Reasons for not achieving good status (draft 2026 plan data): barriers (fish, confirmed), land drainage structures (fish, probable), flood protection and urbanisation (confirmed), sewage discharges, incidents and leaking sewers (probable), and misconnected household drains (confirmed for invertebrates, probable for phosphate). Objectives: ecological Good by 2027 in the current 2022 plan (low confidence) and in the draft 2026 plan published 21 December 2026, which gives overall Good by 2063."
+        "notes": "Classifications, reasons and objectives CSVs, 2025 classification (published by the EA on 6 August 2026; read 29 December 2026). The water body's geometry was intersected with the ONS 2022 ward boundary: it runs through Ladywell (Ladywell Fields); the upstream Keston-to-Catford water body (GB106039023260) does not. Ecological status: 2009 Poor, 2010 Poor, 2011 Bad, 2012 Bad, 2013 Poor (cycle 2; cycle 1 rated 2013 Moderate), 2014 Moderate, 2015 Moderate, 2016 Moderate, 2019 Moderate, 2022 Moderate, 2025 Moderate (cycles 3 and 4). Classification methods change between planning cycles, so no line is drawn. In 2025: fish Bad (rolled forward from 2016), invertebrates Moderate (from 2022), macrophytes Poor (from 2019), phosphate Poor, ammonia Good, dissolved oxygen High. Chemical status failed in 2025 (PFOS and PBDE), as in 2019; 2022 is listed as 'does not require assessment'. Designated heavily modified. Runoff: Thames21, 'urban runoff continues to affect water quality' (thames21.org.uk, restoring the river Ravensbourne in Ladywell Fields). Reasons for not achieving good status (draft 2026 plan data): barriers (fish, confirmed), land drainage structures (fish, probable), flood protection and urbanisation (confirmed), sewage discharges, incidents and leaking sewers (probable), and misconnected household drains (confirmed for invertebrates, probable for phosphate). Objectives: ecological Good by 2027 in the current 2022 plan (low confidence) and in the draft 2026 plan published 21 December 2026, which gives overall Good by 2063."
       },
       "confidence": "high",
       "community_notes": []
@@ -4007,39 +4007,6 @@
         "url": "https://www.gov.uk/check-long-term-flood-risk",
         "accessed": "2026-12-29",
         "notes": "Same data as the government's 'Check your long term flood risk' service. The Environment Agency publishes property counts by borough, not ward, so the ward share is worked out here (run `build_area_maps.py flood`) from the 8,501 Ladywell addresses in the ONS UPRN Directory, September 2026 (2022 ward E05013725). Rivers and sea: the Environment Agency's list of properties at risk (dataset 4c8981b3-11c1-40ca-b7a2-7c3f45a97397), matched by address number; 21,186 of its 21,460 Lewisham properties matched. Surface water: no property list is published, so each address point is looked up on the published map (dataset b5aaa28d-6eb9-460e-8d6f-43caa71fbe0e, 2 m cells). At risk (low or above) 32.0% (high 11.3%, medium 6.3%); rivers 12.9% (high 6.3%), surface water 28.8% (high 6.3%). Lewisham by the same method: 28.0%, high 5.9%, medium 6.6%; rivers 5.9% (high 1.4%), surface water 25.8% (high 5.3%). Check: the Environment Agency's own Lewisham counts are 25.7% for surface water (high 5.2%) and 6.8% for rivers (high 1.6%). 'Very low' river risk (under 1 in 1,000 a year) is not counted; it covers 7.5% of Lewisham's properties but almost none of Ladywell's. Addresses include some that are not separate buildings, so shares are approximate. High = 3.3% or more a year (1 in 30), medium = 1-3.3%, low = 0.1-1%. Risk is to the area, not to an individual building. No trend: the Environment Agency says changes since its earlier maps come mostly from better data and methods. Health effect: Public Health England, English National Study of Flooding and Health (March 2020), 20.1% of people flooded at home had probable depression after a year, 5.8% of those unaffected."
-      },
-      "confidence": "medium",
-      "community_notes": []
-    },
-    {
-      "ward": "Ladywell",
-      "ward_code": "E05013725",
-      "lens": "local_ecological",
-      "dimension": "water_provisioning",
-      "target": {
-        "text": "No official target for impervious surface. The London Environment Strategy aims for at least 50% of London to be green by 2050.",
-        "source_body": "none_found",
-        "has_official_target": false
-      },
-      "indicator": "% of land not covered by vegetation (proxy for impervious surface)",
-      "threshold": {
-        "value": null,
-        "unit": null,
-        "description": null
-      },
-      "snapshot": {
-        "value": 53.4,
-        "unit": "%",
-        "year": "2022",
-        "date": "aerial imagery captured mainly in 2022"
-      },
-      "status": "descriptive_only",
-      "geography_of_data": "ward",
-      "source": {
-        "name": "Greater London Authority - Green Cover, 2024 edition, based mainly on 2022 aerial images (ward and borough statistics)",
-        "url": "https://data.london.gov.uk/dataset/green-cover-2024-e56n0",
-        "accessed": "2026-11-19",
-        "notes": "Proxy: 100% minus the GLA's 2024 green cover estimate. It counts everything not vegetated - roofs, roads, paving, bare ground and open water - so it slightly overstates sealed surfaces where there is water or bare soil. Ladywell: ward area 204.26 ha, green 95.16 ha (46.59%), so 53.4% not vegetated. Lewisham: 39.06% green, 60.9% not. London: 51.68% green, 48.3% not. Both 2024 maps were modelled by the GLA from 25cm colour and infrared aerial imagery plus height data, captured mainly in 2022 (GLA Methodology Report, Canopy & Green Cover 2024, June 2024). Typical standard error for an average-sized ward is about 0.6 percentage points for canopy and 1.2 for green cover. The GLA says the 2024 estimates should not be compared with the 2018 Curio Canopy map (2016 imagery): the new model uses height data, and the apparent London-wide fall from 21.06% to 19.56% is 'not an indication of true change' (section 4.3). No time series is therefore drawn. Checked 29 December 2026: the 2024 edition is still the latest on the London Datastore."
       },
       "confidence": "medium",
       "community_notes": []
@@ -5265,5 +5232,5 @@
       "community_notes": []
     }
   ],
-  "generated_at": "2026-12-29T13:49:50+00:00"
+  "generated_at": "2026-12-29T14:07:37+00:00"
 }

@@ -58,8 +58,8 @@ GLA_METHOD_NOTE = (
 
 def build_water_provisioning():
     """
-    Water provisioning - 6 indicators on the river, its catchment and how much water is taken:
-    water stress, household use, river health, sewage pollution, flood risk and land cover. What water means for
+    Water provisioning - 5 indicators on the river, its catchment and how much water is taken:
+    water stress, household use, river health, sewage pollution and flood risk. What water means for
     people (cost, quality, leaks, sewer flooding) is on the social water page.
     """
     household_use = create_targeted_dimension(
@@ -173,7 +173,7 @@ def build_water_provisioning():
                 "2019 Moderate, 2022 Moderate, 2025 Moderate (cycles 3 and 4). Classification methods change between planning cycles, so no line is drawn. "
                 "In 2025: fish Bad (rolled forward from 2016), invertebrates Moderate (from 2022), macrophytes Poor (from 2019), phosphate Poor, ammonia Good, dissolved "
                 "oxygen High. Chemical status failed in 2025 (PFOS and PBDE), as in 2019; 2022 is listed as 'does not require assessment'. "
-                "Designated heavily modified. Reasons for not achieving good status (draft 2026 plan data): barriers (fish, confirmed), land drainage structures (fish, probable), "
+                "Designated heavily modified. Runoff: Thames21, 'urban runoff continues to affect water quality' (thames21.org.uk, restoring the river Ravensbourne in Ladywell Fields). Reasons for not achieving good status (draft 2026 plan data): barriers (fish, confirmed), land drainage structures (fish, probable), "
                 "flood protection and urbanisation (confirmed), sewage discharges, incidents and leaking sewers (probable), and misconnected household "
                 "drains (confirmed for invertebrates, probable for phosphate). Objectives: ecological Good by 2027 in the current 2022 plan (low confidence) and in the draft 2026 plan published 21 December 2026, which gives overall Good by 2063."
             ),
@@ -182,25 +182,6 @@ def build_water_provisioning():
         confidence=Confidence.HIGH,
     )
 
-    sealed = create_descriptive_dimension(
-        ward=WARD, ward_code=WARD_CODE, lens=ECO,
-        dimension_name="water_provisioning",
-        indicator="% of land not covered by vegetation (proxy for impervious surface)",
-        snapshot=Snapshot(value=53.4, unit="%", year="2022", date="aerial imagery captured mainly in 2022"),
-        source=Source(
-            accessed=ACCESSED,
-            notes=(
-                "Proxy: 100% minus the GLA's 2024 green cover estimate. It counts everything not vegetated - roofs, roads, paving, "
-                "bare ground and open water - so it slightly overstates sealed surfaces where there is water or bare soil. "
-                "Ladywell: ward area 204.26 ha, green 95.16 ha (46.59%), so 53.4% not vegetated. Lewisham: 39.06% green, 60.9% not. "
-                "London: 51.68% green, 48.3% not. " + GLA_METHOD_NOTE
-            ),
-            **GLA_GREEN_2024,
-        ),
-        geography=GeographyLevel.WARD,
-        confidence=Confidence.MEDIUM,
-        target_text="No official target for impervious surface. The London Environment Strategy aims for at least 50% of London to be green by 2050.",
-    )
     pollution = create_targeted_dimension(
         ward=WARD, ward_code=WARD_CODE, lens=ECO,
         dimension_name="water_provisioning",
@@ -247,7 +228,7 @@ def build_water_provisioning():
             {"period": "2025", "value": 379},
         ],
     )
-    return [water_stress, household_use, river, pollution, flood_risk, sealed]
+    return [water_stress, household_use, river, pollution, flood_risk]
 
 
 def _canopy(dimension):

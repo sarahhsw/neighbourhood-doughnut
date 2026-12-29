@@ -495,14 +495,6 @@
   },
   {
     "lens": "local_ecological",
-    "dimension": "water_provisioning",
-    "category": "Water provisioning",
-    "indicator": "% of land not covered by vegetation (proxy for impervious surface)",
-    "source_url": "https://data.london.gov.uk/dataset/green-cover-2024-e56n0",
-    "granularity": "Ward"
-  },
-  {
-    "lens": "local_ecological",
     "dimension": "carbon_sequestration",
     "category": "Carbon sequestration",
     "indicator": "% tree canopy coverage",

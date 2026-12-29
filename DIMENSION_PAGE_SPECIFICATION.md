@@ -2271,7 +2271,7 @@ The social water page and the ecological water provisioning page both showed wat
 stress, and shared a context card and a Get Involved card. The user asked for the social page to be
 about people's wellbeing and livelihoods (affordability, water quality, leaks, sewer flooding) and
 the ecological page about the river, its catchment and consumption (household use, water stress,
-river status, flood risk, land cover), with the context and Get Involved cards split the same way.
+river status, flood risk, land cover (removed later that month at the user's request)), with the context and Get Involved cards split the same way.
 General rule: on a social page, choose measures of what people experience; on an ecological page,
 measures of the living system and the pressure on it. Give each its own indicators and cards.
 

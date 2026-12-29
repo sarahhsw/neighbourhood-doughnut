@@ -1946,6 +1946,16 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                     action: 'Join Quaggy Waterways Action Group',
                     text: `A long-running South East London volunteer group that looks after the River Quaggy, which joins the Ravensbourne in Lewisham. It runs clean-ups and campaigns for a more natural river.`,
                     url: 'https://qwag.org.uk/about-us/join-qwag/'
+                },
+                {
+                    action: 'Help look after Lewisham\'s riverbanks',
+                    text: `Rivers & People runs free volunteer sessions on Lewisham's rivers, including pulling up Himalayan balsam. No experience is needed, but the work is physical. Fill in a form to join.`,
+                    url: 'https://riversandpeople.com/how-to-get-involved/river-volunteering/'
+                },
+                {
+                    action: 'Join the Ladywell Fields User Group',
+                    text: `Local residents who volunteer to care for and improve Ladywell Fields, from planting woodland and sowing wildflowers to watering young trees, with sessions posted on the group's website.`,
+                    url: 'https://ladywellfields.blogspot.com/'
                 }
             ];
         }
@@ -1966,6 +1976,16 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                     action: "Join a Nature's Gym work day",
                     text: `Free conservation sessions in Lewisham's parks and nature reserves, led by council and Glendale officers, with jobs for every ability. No experience needed; newcomers start with taster sessions.`,
                     url: 'https://natureconservationlewisham.co.uk/how-to/natures-gym-2/'
+                },
+                {
+                    action: 'Help look after Lewisham\'s riverbanks',
+                    text: `Rivers & People runs free volunteer sessions on Lewisham's rivers, including pulling up Himalayan balsam. No experience is needed, but the work is physical. Fill in a form to join.`,
+                    url: 'https://riversandpeople.com/how-to-get-involved/river-volunteering/'
+                },
+                {
+                    action: 'Join the Ladywell Fields User Group',
+                    text: `Local residents who volunteer to care for and improve Ladywell Fields, from planting woodland and sowing wildflowers to watering young trees, with sessions posted on the group's website.`,
+                    url: 'https://ladywellfields.blogspot.com/'
                 }
             ];
         }
@@ -2001,6 +2021,16 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                     action: 'Help look after Lewisham\'s riverbanks',
                     text: `Rivers & People runs free volunteer sessions on Lewisham's rivers, including pulling up Himalayan balsam. No experience is needed, but the work is physical. Fill in a form to join.`,
                     url: 'https://riversandpeople.com/how-to-get-involved/river-volunteering/'
+                },
+                {
+                    action: 'Help restore the Ravensbourne in Ladywell Fields',
+                    text: `Thames21's restoration of the Ravensbourne in Ladywell Fields, naturalising its banks and waterside planting, involves local people through volunteer days for practical river work, training and citizen-science monitoring.`,
+                    url: 'https://www.thames21.org.uk/improving-rivers/restoring-the-river-ravensbourne-in-ladywell-fields/'
+                },
+                {
+                    action: 'Join the 3 Rivers Clean Up on the Ravensbourne',
+                    text: `A yearly three-week volunteer campaign clearing rubbish and invasive plants from the Ravensbourne, which runs through Ladywell Fields, and the Pool and Quaggy. Dates are on its website.`,
+                    url: 'https://3riverscleanup.co.uk/'
                 }
             ];
         }

@@ -2316,6 +2316,11 @@ local ecological dimensions had no Get Involved cards (air quality had none). Ge
 indicator belongs to the one dimension it best explains; and every dimension needs at least one
 verified Get Involved card, found before the page is called done.
 
+**Get Involved cards can repeat across dimensions (Water provisioning, December 2026).** Sharing river cards out one per
+page left the river page without some of them. The user: "there were lots of get involved card around river previously.
+you can duplicate get [involved] cards across dimensions". General rule: indicators belong to one dimension, but an action
+belongs on every page it helps, in the same words, so an update is one search and replace.
+
 **When two dimensions share a subject, split them by what each lens is for (Water, December 2026).**
 The social water page and the ecological water provisioning page both showed water use and water
 stress, and shared a context card and a Get Involved card. The user asked for the social page to be

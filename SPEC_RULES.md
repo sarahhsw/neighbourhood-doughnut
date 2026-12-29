@@ -176,6 +176,7 @@ when you're doing something this file doesn't cover.
 - No recurring-event dates, waiting lists, "recruiting now" or other status that will date quickly.
 - State the practical facts of taking part; never quote an organisation's slogan or pep talk. [4]
 - Every dimension needs at least one verified Get Involved card before the page is done. [4]
+- A Get Involved card may appear on every dimension it genuinely helps (indicators may not); keep its wording the same on each page. [4]
 
 ## Fact-checking [2.9]
 

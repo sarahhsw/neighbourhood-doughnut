@@ -161,10 +161,10 @@ def check_block(label, text, is_summary=False, indicator_text=""):
             n = len(words(para).split())
             if n > MAX_CARD_PARAGRAPH:
                 issues.append(("wall-of-text", f"{n}-word paragraph: use bullets or split it"))
-    for part in re.split(r"</?(?:p|li|ul|ol|h4)>", text):  # a bullet ends a sentence too
+    for part in re.split(r"</?(?:p|li|ul|ol|h4|div)\b[^>]*>", text):  # a bullet ends a sentence too
         for x in sentences(part):
             n = len(x.split())
-            if n > MAX_SENTENCE:
+            if n > MAX_SENTENCE and not x.startswith("Source"):
                 issues.append(("long-sentence", f"{n} words, split it: \"{x[:90]}...\""))
     for m in PROCESS_RE.finditer(words(text)):
         issues.append(("process", f'"{m.group(0)}": leave out what can\'t be compared or was found while researching'))

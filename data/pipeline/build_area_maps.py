@@ -1,11 +1,14 @@
 """
-Builds five maps drawn by renderAreaMap() in site/js/app.js, one JSON file each in site/data/maps/:
+Builds six maps drawn by renderAreaMap() in site/js/app.js, one JSON file each in site/data/maps/:
 
     trees.json      tree crowns (Forest Research trees outside woodland v2 + National Forest Inventory 2025)
     air.json        nitrogen dioxide in 20 m squares (London Atmospheric Emissions Inventory 2022)
     doorstep.json   % of homes with a green space of 0.5 ha within a 200 m walk (Defra, March 2026), by Output Area
     fuel.json       % of households in fuel poverty (DESNZ, 2024 data), by LSOA, whole borough
+    flood.json      flood risk from rivers and surface water, High/Medium/Low (Environment Agency, late 2026)
     digital.json    Digital Exclusion Risk Index v1.5 score (GMCA), by 2011 LSOA, whole borough
+
+The flood maker also prints the share of properties at risk that the Water page's headline uses.
 
 All sources are under the Open Government Licence. City Hall's own tree canopy and green cover shapes
 (Datastore 2w4m3 and e56n0) are "All Rights Reserved", so they are not used here.
@@ -13,7 +16,7 @@ All sources are under the Open Government Licence. City Hall's own tree canopy a
 Tree cover here (about 18% of the ward) is lower than City Hall's 25%, which is the page's headline:
 different surveys, dates and methods. The page says so.
 
-Needs: pip install geopandas shapely requests openpyxl numpy
+Needs: pip install geopandas shapely requests openpyxl numpy pandas pillow
 Run from the repo root:  python3 data/pipeline/build_area_maps.py [map ...]
 Downloads are kept in the folder named by MAP_CACHE (default: a temporary folder).
 """
@@ -25,12 +28,15 @@ import subprocess
 import sys
 import tempfile
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import geopandas as gpd
 import numpy as np
 import openpyxl
+import pandas as pd
 import requests
+from PIL import Image, ImageFilter
 from shapely.geometry import box
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -347,11 +353,127 @@ def digital(ward):
         "areas": sorted(areas, key=lambda a: a["inside"])})
 
 
+FLOOD_WMS = "https://environment.data.gov.uk/spatialdata/nafra2-risk-of-flooding-from-{}/wms"
+RIVER_PROPERTIES = ("https://environment.data.gov.uk/api/file/download?fileDataSetId=9bd263eb-a5ce-46b6-b217-dc93d8699ef3"
+                    "&fileName=RoFRS_Properties_in_Areas_at_Risk.zip")
+# ONS UPRN Directory, September 2026: every address with its grid reference, ward and Output Area.
+# It covers all of Great Britain, so save only the Lewisham rows of the London file as lewisham_uprn.csv.
+UPRN_DIRECTORY = "https://www.arcgis.com/sharing/rest/content/items/4198f5e0d6654d8a9661d0c15d4f912b/data"
+FLOOD_PIXEL = 2  # metres
+
+
+def lewisham_uprns():
+    path = CACHE / "lewisham_uprn.csv"
+    if not path.exists():
+        with zipfile.ZipFile(cached("onsud.zip", UPRN_DIRECTORY)) as z:
+            name = next(n for n in z.namelist() if n.endswith("_LN.csv"))
+            with z.open(name) as fh, open(path, "w") as out:
+                lines = io.TextIOWrapper(fh, encoding="utf-8-sig")
+                out.write(next(lines))
+                out.writelines(line for line in lines if "E09000023" in line)
+    return pd.read_csv(path, low_memory=False)
+
+
+def flood_raster(source, layer, x0, y1, side):
+    """The Environment Agency's published risk map as a grid: 3 high, 2 medium, 1 low, 0 none or very low."""
+    path = CACHE / f"{layer}_{x0}_{y1}_{side}.npy"
+    if path.exists():
+        return np.load(path)
+    n = side // FLOOD_PIXEL
+    out = np.zeros((n, n), np.uint8)
+    step = 1000
+
+    def tile(corner):
+        row, col = corner
+        left, top, size = x0 + col * FLOOD_PIXEL, y1 - row * FLOOD_PIXEL, step * FLOOD_PIXEL
+        r = requests.get(FLOOD_WMS.format(source), timeout=60, params={
+            "service": "WMS", "version": "1.1.1", "request": "GetMap", "layers": layer, "styles": "", "srs": "EPSG:27700",
+            "bbox": f"{left},{top - size},{left + size},{top}", "width": step, "height": step,
+            "format": "image/png", "transparent": "true"})
+        r.raise_for_status()
+        px = np.array(Image.open(io.BytesIO(r.content)).convert("RGBA")).astype(int)
+        cell, drawn = out[row:row + step, col:col + step], px[..., 3] > 128
+        if layer == "rofsw":  # only three bands, told apart by how much red they hold
+            for value, low, high in ((3, 0, 120), (2, 120, 170), (1, 170, 256)):
+                cell[drawn & (px[..., 0] >= low) & (px[..., 0] < high)] = value
+        else:  # also has a very low band (left at 0) and grey outlines, so match the exact colours
+            for value, colour in ((3, (85, 91, 157)), (2, (154, 159, 222)), (1, (195, 224, 255))):
+                cell[drawn & (np.abs(px[..., :3] - colour).sum(axis=2) < 12)] = value
+
+    with ThreadPoolExecutor(4) as pool:
+        list(pool.map(tile, [(r, c) for r in range(0, n, step) for c in range(0, n, step)]))
+    np.save(path, out)
+    return out
+
+
+def flood(ward):
+    # Rivers: the Environment Agency lists every property at risk. Surface water: it publishes no list, so each
+    # address is looked up on the published map. For Lewisham that gives 25.8%
+    # (5.3% high, 5.2% medium), against the Environment Agency's own count of 25.7% (5.2% and 5.3%).
+    u = lewisham_uprns()
+    x0, y1, side = 532000, 180000, 12000
+    rain = flood_raster("surface-water", "rofsw", x0, y1, side)
+    u["rain"] = rain[((y1 - u.GRIDGB1N) // FLOOD_PIXEL).astype(int), ((u.GRIDGB1E - x0) // FLOOD_PIXEL).astype(int)]
+    with zipfile.ZipFile(cached("river_properties.zip", RIVER_PROPERTIES)) as z:
+        listed = pd.read_csv(z.open("DATA/RoFRS_PropertiesAtRisk.csv"), low_memory=False, encoding="utf-8-sig")
+    bands = {"High": 3, "Medium": 2, "Low": 1}  # "Very low" (under 1 in 1,000 a year) is left out, as on the map
+    u["river"] = u.UPRN.map(listed.drop_duplicates("UPRN").set_index("UPRN").RISK_BAND.map(bands)).fillna(0)
+    u["risk"] = u[["rain", "river"]].max(axis=1)
+    here = u[u.WD26CD == WARD]
+    for name, d in (("Lewisham", u), ("Ladywell", here)):
+        print(f"  {name}: {len(d)} addresses; " + "; ".join(
+            f"{k} any {100 * (d[k] > 0).mean():.1f}%, high {100 * (d[k] == 3).mean():.1f}%, medium {100 * (d[k] == 2).mean():.1f}%"
+            for k in ("risk", "river", "rain")))
+
+    f = Frame(ward, 60)
+    # The river map draws grey outlines round its shapes; the filter fills them from their neighbours.
+    river_map = flood_raster("rivers-and-sea", "rofrs_4band", x0, y1, side)
+    river_map = np.array(Image.fromarray(river_map).filter(ImageFilter.ModeFilter(3)))
+    top = np.maximum(rain, river_map)
+    px0, py0, px1, py1 = ward.bounds
+    shapes = {1: [], 2: [], 3: []}
+    for row in range(int((y1 - py1) // FLOOD_PIXEL), int((y1 - py0) // FLOOD_PIXEL) + 1):
+        line = top[row, int((px0 - x0) // FLOOD_PIXEL):int((px1 - x0) // FLOOD_PIXEL) + 1]
+        edges = np.flatnonzero(np.diff(line)) + 1
+        for a, b in zip(np.r_[0, edges], np.r_[edges, len(line)]):
+            if line[a]:
+                left = int((px0 - x0) // FLOOD_PIXEL) * FLOOD_PIXEL + x0
+                y = y1 - row * FLOOD_PIXEL
+                shapes[int(line[a])].append(box(left + a * FLOOD_PIXEL, y - FLOOD_PIXEL, left + b * FLOOD_PIXEL, y))
+
+    def tidy(cells):
+        joined = gpd.GeoSeries(cells).union_all().buffer(1.5).buffer(-1.5).intersection(ward)
+        return gpd.GeoSeries([joined]).explode().loc[lambda g: g.area > 40].union_all()
+
+    def rough(flags):  # to the nearest 5%: an address is one point, not a building's outline
+        share = 5 * round(20 * flags.mean())
+        return {0: "few or none", 100: "nearly all"}.get(share, f"about {share}%")
+
+    oas = in_box(OA21, ward)
+    roads = in_box(ROADS, ward)
+    roads = roads[roads.name1.fillna("").str.strip() != ""]
+    zones = []
+    for _, o in oas.iterrows():
+        d = here[here.OA21CD == o.OA21CD]
+        part = o.geometry.intersection(ward)
+        if len(d) < 30:
+            continue
+        along = roads.assign(m=roads.intersection(part.buffer(6)).length).groupby("name1").m.sum()
+        zones.append({"name": f"Around {along.idxmax()}", "path": f.path(part),
+                      "rows": f"Properties in areas at risk: {rough(d.risk > 0)}|At high risk: {rough(d.risk == 3)}"})
+    save("flood", {
+        "source": "Environment Agency, Risk of Flooding from Rivers and Sea (December 2026) and Risk of Flooding from Surface Water "
+                  "(November 2026), Open Government Licence v3. © Environment Agency copyright and/or database right 2025" + BOUNDARY_CREDIT,
+        "wardPath": f.path(ward), "riverPath": river(f),
+        "areas": [{"band": k - 1, "path": f.path(tidy(shapes[k]), 2)} for k in (1, 2, 3)],
+        "zones": zones})
+
+
 def main():
     CACHE.mkdir(parents=True, exist_ok=True)
     wards = fetch_geojson(WARDS_URL, where="LAD25CD='E09000023'")
     ward = wards[wards.WD25CD == WARD].union_all()
-    makers = {"trees": trees, "air": air, "doorstep": doorstep, "fuel": fuel, "digital": digital}
+    makers = {"trees": trees, "air": air, "doorstep": doorstep, "fuel": fuel, "digital": digital, "flood": flood}
     for name in sys.argv[1:] or makers:
         makers[name](ward)
 

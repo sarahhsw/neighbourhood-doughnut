@@ -605,12 +605,12 @@
       "ward_code": "E05013725",
       "lens": "local_social",
       "dimension": "water",
-      "indicator": "Per capita water consumption (litres/day)",
       "target": {
         "text": "Reduce Thames Water's average per capita water use to 110 litres/person/day by 2050, matching the Environment Act 2021 national statutory target (122 litres/person/day by March 2038 from the 2019/20 baseline).",
         "source_body": "Defra / Environment Act 2021 target framework; Thames Water's government-approved WRMP24 (October 2024)",
         "has_official_target": true
       },
+      "indicator": "Per capita water consumption (litres/day)",
       "threshold": {
         "value": 122.0,
         "unit": "litres/person/day",
@@ -628,7 +628,7 @@
         "name": "Environment Agency / Defra - Water resources 2025 to 2026: analysis of the water industry's annual water resources performance",
         "url": "https://www.gov.uk/government/publications/water-resources-2025-2026-analysis-of-the-water-industrys-annual-water-resources-performance/water-resources-2025-to-2026-analysis-of-the-water-industrys-annual-water-resources-performance",
         "accessed": "2026-10-31",
-        "notes": "Replaces the previous England-wide snapshot with Thames Water's own company-level per capita consumption (PCC), which is more granular and more relevant to Ladywell (which sits entirely within Thames Water's supply area) than the national average. 2025/26 figure (139.01 l/p/d) taken directly from the EA's HTML report tables (Figure 12/PCC company table), fetched and parsed directly - the England-wide average for the same year is 136.87 l/p/d, slightly lower, confirming Thames Water's own PCC genuinely runs a little above the national figure rather than below it (correcting an earlier version of this indicator that implied otherwise by using the national figure as if it applied to Lewisham). Earlier years (2019/20-2024/25) are Thames Water's own 'Average household - pcc' figures from the Environment Agency's WRMP Annual Review Data workbook (data.gov.uk dataset 87b59684-3da3-45cf-8881-e4727cfd1415, file 'Annual Review Historic Data- For publication 17112025.xlsx', one tab per year) - the same workbook used for the leakage indicator above. The 2024/25 figure from this workbook (137.69) matches the EA's separately-published 2024/25 report (137.70) almost exactly, cross-confirming both sources. The 2025/26 figure isn't yet in this workbook (which was published before that year's data existed), so it's taken from the EA's standalone 2025/26 report instead."
+        "notes": "Replaces the previous England-wide snapshot with Thames Water's own company-level per capita consumption (PCC), more granular and more relevant to Ladywell (entirely within Thames Water's supply area) than the national average - the earlier session's note that company-level data 'could not be downloaded... blocked by this environment's network egress policy' did not hold on retry; both data.gov.uk and the EA's gov.uk report pages were directly fetchable. 2025/26 figure (139.01 l/p/d) taken directly from the EA's published report tables - the England-wide average for the same year is 136.87 l/p/d, slightly lower, confirming Thames Water's own PCC genuinely runs a little above the national figure (correcting an earlier version of this indicator that implied otherwise by substituting the national figure for Lewisham's actual supplier). Earlier years (2019/20-2024/25) are Thames Water's own 'Average household - pcc' figures from the same WRMP Annual Review Data workbook used for the leakage indicator below (data.gov.uk dataset 87b59684-3da3-45cf-8881-e4727cfd1415, file 'Annual Review Historic Data- For publication 17112025.xlsx', one tab per year). The 2024/25 figure from that workbook (137.69) matches the EA's separately-published 2024/25 report (137.70) almost exactly, cross-confirming both sources. The 2025/26 figure isn't yet in that workbook (published before that year's data existed), so it's taken from the EA's standalone 2025/26 report instead."
       },
       "confidence": "high",
       "community_notes": [],
@@ -812,6 +812,39 @@
           "value": 22.5
         }
       ]
+    },
+    {
+      "ward": "Ladywell",
+      "ward_code": "E05013725",
+      "lens": "local_social",
+      "dimension": "water",
+      "target": {
+        "text": "No official target covers the share of properties at flood risk in a ward or borough.",
+        "source_body": "none_found",
+        "has_official_target": false
+      },
+      "indicator": "% of properties in areas at long-term flood risk",
+      "threshold": {
+        "value": null,
+        "unit": null,
+        "description": null
+      },
+      "snapshot": {
+        "value": 32,
+        "unit": "%",
+        "year": "2026",
+        "date": null
+      },
+      "status": "descriptive_only",
+      "geography_of_data": "ward",
+      "source": {
+        "name": "Environment Agency - Risk of Flooding from Rivers and Sea (December 2026) and Risk of Flooding from Surface Water (November 2026)",
+        "url": "https://www.gov.uk/check-long-term-flood-risk",
+        "accessed": "2026-12-29",
+        "notes": "Same data as the government's 'Check your long term flood risk' service. The Environment Agency publishes property counts by borough, not ward, so the ward share is worked out here (run `build_area_maps.py flood`) from the 8,501 Ladywell addresses in the ONS UPRN Directory, September 2026 (2022 ward E05013725). Rivers and sea: the Environment Agency's list of properties at risk (dataset 4c8981b3-11c1-40ca-b7a2-7c3f45a97397), matched by address number; 21,186 of its 21,460 Lewisham properties matched. Surface water: no property list is published, so each address point is looked up on the published map (dataset b5aaa28d-6eb9-460e-8d6f-43caa71fbe0e, 2 m cells). At risk (low or above) 32.0% (high 11.3%, medium 6.3%); rivers 12.9% (high 6.3%), surface water 28.8% (high 6.3%). Lewisham by the same method: 28.0%, high 5.9%, medium 6.6%; rivers 5.9% (high 1.4%), surface water 25.8% (high 5.3%). Check: the Environment Agency's own Lewisham counts are 25.7% for surface water (high 5.2%) and 6.8% for rivers (high 1.6%). 'Very low' river risk (under 1 in 1,000 a year) is not counted; it covers 7.5% of Lewisham's properties but almost none of Ladywell's. Addresses include some that are not separate buildings, so shares are approximate. High = 3.3% or more a year (1 in 30), medium = 1-3.3%, low = 0.1-1%. Risk is to the area, not to an individual building. No trend: the Environment Agency says changes since its earlier maps come mostly from better data and methods. Health effect: Public Health England, English National Study of Flooding and Health (March 2020), 20.1% of people flooded at home had probable depression after a year, 5.8% of those unaffected."
+      },
+      "confidence": "medium",
+      "community_notes": []
     },
     {
       "ward": "Ladywell",
@@ -5048,5 +5081,5 @@
       "community_notes": []
     }
   ],
-  "generated_at": "2026-12-29T09:05:41+00:00"
+  "generated_at": "2026-12-29T10:39:08+00:00"
 }

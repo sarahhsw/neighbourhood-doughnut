@@ -166,6 +166,15 @@
     "lens": "local_social",
     "dimension": "water_and_sanitation",
     "category": "Healthy",
+    "indicator": "% of properties in areas at long-term flood risk",
+    "source_url": "https://www.gov.uk/check-long-term-flood-risk",
+    "granularity": "Ward",
+    "notes": "Environment Agency Risk of Flooding from Rivers and Sea (December 2026) and from Surface Water (November 2026), matched to Ladywell addresses in the ONS UPRN Directory. The ward share is worked out by the flood maker in data/pipeline/build_area_maps.py, because the Environment Agency publishes property counts by borough only."
+  },
+  {
+    "lens": "local_social",
+    "dimension": "water_and_sanitation",
+    "category": "Healthy",
     "indicator": "Per capita water consumption (litres/day)",
     "source_url": "https://www.gov.uk/government/publications/water-resources-2025-2026-analysis-of-the-water-industrys-annual-water-resources-performance/water-resources-2025-to-2026-analysis-of-the-water-industrys-annual-water-resources-performance",
     "granularity": "Water company (Thames Water)",

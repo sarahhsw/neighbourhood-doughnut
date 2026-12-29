@@ -843,11 +843,12 @@ def build_equality():
 # Keep existing dimensions from build_local_social_full.py for dimensions without new data
 def build_water_dimensions():
     """
-    Water dimension - 3 indicators matching data/lookups/dimension_data_sources.json
-    ("water_and_sanitation"). No ward- or borough-specific water data is published (water
+    Water dimension - 4 indicators matching data/lookups/dimension_data_sources.json
+    ("water_and_sanitation"). No ward- or borough-specific water supply data is published (water
     is supplied and regulated at the water-company level, not by the council), so all
-    three indicators use the best available company/national-level figures - see source
-    notes for exactly what's inherited from where.
+    three supply indicators use the best available company/national-level figures - see source
+    notes for exactly what's inherited from where. The fourth, flood risk, is a ward figure
+    worked out by the flood maker in data/pipeline/build_area_maps.py.
     Kept in sync by hand with site/data/wards/ladywell.json - if you change one, change both.
     """
     per_capita_consumption = create_targeted_dimension(
@@ -947,7 +948,37 @@ def build_water_dimensions():
         ]
     )
 
-    return [per_capita_consumption, water_stress, leakage]
+    flood_risk = create_descriptive_dimension(
+        ward=LADYWELL_WARD_NAME,
+        ward_code=LADYWELL_WARD_CODE,
+        lens=Lens.LOCAL_SOCIAL,
+        dimension_name="water",
+        indicator="% of properties in areas at long-term flood risk",
+        snapshot=Snapshot(value=32, unit="%", year="2026"),
+        source=Source(
+            name="Environment Agency - Risk of Flooding from Rivers and Sea (December 2026) and Risk of Flooding from Surface Water (November 2026)",
+            url="https://www.gov.uk/check-long-term-flood-risk",
+            accessed="2026-12-29",
+            notes=(
+                "Same data as the government's 'Check your long term flood risk' service. The Environment Agency publishes property counts "
+                "by borough, not ward, so the ward share is worked out here (run `build_area_maps.py flood`) from the 8,501 Ladywell "
+                "addresses in the ONS UPRN Directory, September 2026 (2022 ward E05013725). Rivers and sea: the Environment Agency's list of properties "
+                "at risk (dataset 4c8981b3-11c1-40ca-b7a2-7c3f45a97397), matched by address number; 21,186 of its 21,460 Lewisham "
+                "properties matched. Surface water: no property list is published, so each address point is looked up on the published map "
+                "(dataset b5aaa28d-6eb9-460e-8d6f-43caa71fbe0e, 2 m cells). At risk (low or above) 32.0% (high 11.3%, medium 6.3%); rivers 12.9% (high 6.3%), surface "
+                "water 28.8% (high 6.3%). Lewisham by the same method: 28.0%, high 5.9%, medium 6.6%; rivers 5.9% (high 1.4%), "
+                "surface water 25.8% (high 5.3%). Check: the Environment Agency's own Lewisham counts are 25.7% for surface water (high 5.2%) and 6.8% for rivers (high 1.6%). 'Very low' river risk (under 1 in 1,000 a year) is not counted; it covers 7.5% of Lewisham's properties but almost none of Ladywell's. "
+                "Addresses include some that are not separate buildings, so shares are approximate. High = 3.3% or more a year (1 in 30), "
+                "medium = 1-3.3%, low = 0.1-1%. Risk is to the area, not to an individual building. No trend: the Environment Agency says "
+                "changes since its earlier maps come mostly from better data and methods. Health effect: Public Health England, English National Study of Flooding and Health (March 2020), 20.1% of people flooded at home had probable depression after a year, 5.8% of those unaffected."
+            ),
+        ),
+        geography=GeographyLevel.WARD,
+        confidence=Confidence.MEDIUM,
+        target_text="No official target covers the share of properties at flood risk in a ward or borough."
+    )
+
+    return [per_capita_consumption, water_stress, leakage, flood_risk]
 
 def build_connectivity():
     """

@@ -682,12 +682,8 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
 
         // Water-specific explanations
         // Water (local social): what water means for people - cost, safety, pipes and sewers
-        if (baseName === '% of households in water poverty') {
-            return `One in ten households in Thames Water's area, which covers Lewisham, spent more than 5% of their income after housing costs on water in 2024/25. That is the usual definition of water poverty. Across England and Wales the share was 6.8%. Households in water poverty in the area typically paid about £490 a year more than the 5% level. Nationally, single parents, single adults of working age and people from ethnic minority communities are more likely to be affected. Thames Water's typical bill then rose by 31% in April 2025. Water companies in England promised to end water poverty by 2030, but the Consumer Council for Water says that promise now looks unlikely to be kept.`;
-        }
-
         if (baseName === '% of customers with a discounted water bill') {
-            return `About 9% of Thames Water's customers, or 563,000 homes, had a discounted bill in 2025/26, twice the share four years earlier. The average across England and Wales is 7.3%. The scheme, WaterHelp, is for households whose water bill takes more than 5% of their net income, and it cut bills by about £270 on average. Most people have to apply, but since 2025 a scheme covering Lewisham and 16 other boroughs has signed up some households behind on their bills automatically.`;
+            return `About 9% of Thames Water's customers, or 563,000 homes, had a discounted bill in 2025/26, twice the share four years earlier. The need is wide: in 2024/25 one in ten households in its area, which covers Lewisham, spent more than 5% of their income after housing costs on water, against 6.8% across England and Wales. This is the usual definition of water poverty, and single parents, single adults of working age and people from ethnic minority communities are more likely to face it. The company's typical bill then rose by 31% in April 2025. The discount cuts bills by about £270 on average. Most people have to apply, but a scheme covering Lewisham and 16 other boroughs now signs up some households behind on their bills automatically.`;
         }
 
         if (baseName === '% of drinking water tests meeting legal standards') {
@@ -2304,6 +2300,11 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
             ? indicators.filter(ind => ind.indicator.includes(singleHeadlineFilter[baseName]))
             : indicators;
 
+        // A second source for text that folds a related measure into this indicator
+        const extraSource = baseName === '% of customers with a discounted water bill'
+            ? ' · <a href="https://www.ccw.org.uk/publication/analysis-of-water-poverty/" target="_blank">Consumer Council for Water / University of York - Analysis of water poverty (2024/25)</a>'
+            : '';
+
         indicatorsToShow.forEach((ind, idx) => {
             const formattedValue = typeof ind.snapshot.value === 'number'
                 ? ind.snapshot.value.toLocaleString('en-GB')
@@ -2341,7 +2342,7 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
         const geoLabel = geographyLabel(firstIndicator.geography_of_data);
         html += `
             <div class="source-line">
-                Source: <a href="${firstIndicator.source.url}" target="_blank">${firstIndicator.source.name}</a>${geoLabel ? ` · <span class="geography-label" title="Resolution of the underlying data - see What this measures below">${geoLabel}</span>` : ''} · last updated ${firstIndicator.source.accessed || 'recently'}
+                ${extraSource ? 'Sources' : 'Source'}: <a href="${firstIndicator.source.url}" target="_blank">${firstIndicator.source.name}</a>${extraSource}${geoLabel ? ` · <span class="geography-label" title="Resolution of the underlying data - see What this measures below">${geoLabel}</span>` : ''} · last updated ${firstIndicator.source.accessed || 'recently'}
             </div>
         `;
 

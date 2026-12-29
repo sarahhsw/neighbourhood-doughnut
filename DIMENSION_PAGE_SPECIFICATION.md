@@ -1505,7 +1505,16 @@ in the same unit, instead of making it a separate indicator.
 
 **Map and chart details must work on hover and on tap (Temperature regulation, December 2026).** The
 map's native SVG `<title>` tooltips didn't appear for the user. Use the shared `mark-tip` tooltip in
-`app.js`, and test it with a mouse and with a phone-sized touch screen.
+`app.js`, and test it with a mouse and with a phone-sized touch screen. **Keep the map tooltip to the place's name** (area, then LSOA): a first version listed the
+factors raising or lowering the risk, and the user said it added no value and should name the area.
+
+**Say what the target is, or that there isn't one (Temperature regulation, December 2026).** The page
+showed "No data" as its status and mentioned only the council's 2030 aim. The user asked whether any
+targets exist. The emissions text now gives net zero by 2030 (borough and London) and 2050 (UK law),
+with the Mayor's admission that London isn't on course, and the status is "Overshoot". The heat text
+says the index has no target and gives the one proposed by the government's advisers. General rule:
+for each indicator look for a local, London and national target; state the nearest one with whether
+it is on course, and call a proposal a proposal.
 
 **On phones, charts fill the column and legends go underneath (December 2026).** Trend charts kept
 their desktop 600px layout on phones, so the plot shrank beside its legend with tiny labels and

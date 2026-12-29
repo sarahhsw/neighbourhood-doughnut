@@ -469,8 +469,9 @@ def build_temperature_regulation():
             url="https://www.gov.uk/government/statistics/uk-local-authority-and-regional-greenhouse-gas-emissions-statistics-2005-to-2024",
             accessed=ACCESSED,
             notes=(
-                "Territorial emissions: everything emitted within the borough boundary, including electricity attributed to where it "
-                "is used, not emissions embodied in goods. Lewisham 2024: 637.4 kt CO2e, 2.12 t per resident; 2005: 1,382.7 kt "
+                "Territorial emissions, with electricity attributed to where it is used and waste (including landfill) to where the waste "
+                "arises rather than where it is managed; not emissions embodied in goods. DESNZ says 2005-2009 landfill emissions are "
+                "under-allocated for some areas, so the fall since 2005 may be larger than shown. Lewisham 2024: 637.4 kt CO2e, 2.12 t per resident; 2005: 1,382.7 kt "
                 "(-54%); 2015: 1,107.9 kt (-42%). 2024 by sector: domestic 286.6 kt (45%), transport 179.4 kt (28%), commercial "
                 "87.3, public sector 26.5, industry 30.0, waste 25.3 (191.5 in 2015). London Total 3.01 t, England Total 4.67 t per "
                 "resident. Borough is the smallest geography published."
@@ -478,7 +479,7 @@ def build_temperature_regulation():
         ),
         geography=GeographyLevel.BOROUGH_INHERITED,
         confidence=Confidence.HIGH,
-        target_text="Lewisham's Climate Emergency Action Plan (approved 2020) aims for a carbon-neutral borough by 2030 (Lewisham Air Quality Action Plan 2022-2027 foreword); the UK target is net zero by 2050.",
+        target_text="Net zero: Lewisham's Climate Emergency Action Plan (approved 2020) aims for a carbon-neutral borough by 2030 (Lewisham Air Quality Action Plan 2022-2027 foreword); the Mayor's target for London is 2030 (he said on 21 May 2026 that London is not on course); the Climate Change Act 2008 sets UK net zero by 2050.",
         trend=(
             [{"period": str(y), "value": v, "series": "Lewisham"} for y, v in zip(yrs,
                 [3.75, 3.80, 3.49, 3.15, 3.10, 2.58, 2.55, 2.32, 2.17, 2.12])]
@@ -488,6 +489,13 @@ def build_temperature_regulation():
                 [6.90, 6.43, 6.23, 6.11, 5.84, 5.32, 5.52, 5.13, 4.81, 4.67])]
         ),
     )
+
+    # Real targets exist (net zero), and the borough is still emitting, so the status is
+    # overshoot. threshold.value stays empty: a deviation from zero can't be graded.
+    ghg.status = Status.OVERSHOOT
+    ghg.target.source_body = "Lewisham Council; Mayor of London; UK Climate Change Act 2008"
+    ghg.target.has_official_target = True
+    ghg.threshold.description = "Net zero by 2030 (Lewisham and London aims) and by 2050 (UK law)"
 
     # Parts of the per-resident total above, from the same Table 1.1 rows.
     ghg.breakdown = {
@@ -542,7 +550,7 @@ def build_temperature_regulation():
         ),
         geography=GeographyLevel.LSOA_AGGREGATED,
         confidence=Confidence.MEDIUM,
-        target_text="No official target; this is a relative national ranking of neighbourhoods against each other, not a pass/fail threshold.",
+        target_text="No target for the index, which ranks neighbourhoods against each other. The Climate Change Committee (A Well-Adapted UK, 2026) proposed that by 2050 the most vulnerable people should be protected from overheating and most UK homes should not overheat, and that heat deaths should be no higher than today; these are proposals, not government targets.",
     )
     return [ghg, ehvi]
 

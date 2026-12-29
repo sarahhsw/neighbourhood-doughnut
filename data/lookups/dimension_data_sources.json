@@ -175,15 +175,6 @@
     "lens": "local_social",
     "dimension": "water_and_sanitation",
     "category": "Healthy",
-    "indicator": "% of drinking water tests meeting legal standards",
-    "source_url": "https://www.dwi.gov.uk/what-we-do/annual-report/drinking-water-2025/drinking-water-2025-summary-of-the-chief-inspectors-report-for-drinking-water-in-england/annex-b-compliance-with-standards/",
-    "granularity": "Water company (Thames Water)",
-    "notes": "Thames Water (TMS) failures in annex B divided by its tests in annex A. Published each July."
-  },
-  {
-    "lens": "local_social",
-    "dimension": "water_and_sanitation",
-    "category": "Healthy",
     "indicator": "Water leakage (% of total supply)",
     "source_url": "https://www.data.gov.uk/dataset/87b59684-3da3-45cf-8881-e4727cfd1415/wrmp-annual-review-data",
     "granularity": "Water company (Thames Water)",

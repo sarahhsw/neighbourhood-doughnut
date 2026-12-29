@@ -843,8 +843,9 @@ def build_equality():
 # Keep existing dimensions from build_local_social_full.py for dimensions without new data
 def build_water_dimensions():
     """
-    Water dimension (social) - 4 indicators about what water means for people: whether they can
-    afford it, whether it is safe to drink, and whether the pipes and sewers work. River and
+    Water dimension (social) - 3 indicators about what water means for people: whether they can
+    afford it, and whether the pipes and sewers work. Drinking water quality is one line in the page
+    summary, not an indicator, because almost every test passes (sources in VERIFIED_CLAIMS_LOG.md). River and
     catchment measures (household use, water stress, river health, flood risk, land cover) are on
     the ecological page, build_water_provisioning() in build_local_ecological.py.
     No ward or borough figures are published for any of these, so all use Thames Water's area.
@@ -872,24 +873,6 @@ def build_water_dimensions():
             {"period": "2024/25", "value": 6.8},
             {"period": "2025/26", "value": 9.1},
         ]
-    )
-
-    water_quality = create_descriptive_dimension(
-        ward=LADYWELL_WARD_NAME,
-        ward_code=LADYWELL_WARD_CODE,
-        lens=Lens.LOCAL_SOCIAL,
-        dimension_name="water",
-        indicator="% of drinking water tests meeting legal standards",
-        snapshot=Snapshot(value=99.97, unit="%", year="2025"),
-        source=Source(
-            name="Drinking Water Inspectorate - Drinking Water 2025, Chief Inspector's report for England (annexes A and B)",
-            url="https://www.dwi.gov.uk/what-we-do/annual-report/drinking-water-2025/drinking-water-2025-summary-of-the-chief-inspectors-report-for-drinking-water-in-england/annex-b-compliance-with-standards/",
-            accessed="2026-12-29",
-            notes="Worked out from the report: Thames Water (TMS) carried out 436,206 tests (annex A) and is listed against 138 failures (annex B): 15 at treatment works, 3 at service reservoirs, 70 bacteria at taps (63 coliform, 7 E. coli), 20 nickel, 13 lead, 6 iron, 6 taste, 4 nitrite, 1 odour. 1 - 138/436,206 = 99.968%. Nine national failures (3 nitrate, 3 PAH, 3 pesticide) are not attributed to a company; counting all of them would still give 99.97%. England overall is 99.97%. Same method for 2024: 123 of 431,611, also 99.97%. Company tables for earlier years could not be downloaded, so no trend is drawn. Thames Water's Compliance Risk Index, which weights failures by the people they could affect, was 4.32 in 2025, missing its target. Of 400 bacterial failures at taps in England, 286 were linked to the building's own plumbing. Thames Water's zone-level results are behind a bot check.",
-        ),
-        geography=GeographyLevel.WATER_COMPANY,
-        confidence=Confidence.HIGH,
-        target_text="The law requires every sample to meet the standards in the Water Supply (Water Quality) Regulations 2016."
     )
 
     leakage = create_targeted_dimension(
@@ -964,7 +947,7 @@ def build_water_dimensions():
         ]
     )
 
-    return [social_tariff, water_quality, leakage, sewer_flooding]
+    return [social_tariff, leakage, sewer_flooding]
 
 def build_connectivity():
     """

@@ -2261,6 +2261,14 @@ now charts discounted bills, and its text gives the water poverty rate as the ne
 meant to meet, with both sources linked. General rule: when two indicators describe the same
 problem from two sides, make one card. Chart the one with a trend and use the other in the text.
 
+**A measure that is almost fully met is a sentence, not an indicator (Water, December 2026).** The
+water page had an indicator for drinking water tests meeting legal standards (99.97%). The user
+asked for it to go, with one line on the page saying that virtually everyone in the UK has safe
+tap water. The summary now opens with that line. General rule: when nearly everyone already has
+something and it barely changes, say so once in the summary and give the space to measures where
+there is a gap. This is the one exception to the rule that every summary fact must be in an
+indicator text; log its source in `data/VERIFIED_CLAIMS_LOG.md`.
+
 **Context cards: priorities and strategies, not how the map or method works (Biodiversity,
 November 2026).** The London Local Nature Recovery Strategy card described the strategy's map
 layers (Areas of Particular Importance for Biodiversity, potential measure locations, what the open

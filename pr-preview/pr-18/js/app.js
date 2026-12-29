@@ -184,6 +184,21 @@ function closeDimensionDetail() {
     overlay.classList.add('hidden');
 }
 
+// On phones a chart is drawn at the width it will be shown, so it fills the column and its
+// labels keep their real size instead of shrinking with a 600px drawing.
+const PHONE_MAX_WIDTH = 767;
+const PAGE_SIDE_PADDING = 44;
+function chartFrame() {
+    const compact = window.innerWidth <= PHONE_MAX_WIDTH;
+    return { compact, width: compact ? Math.min(600, Math.max(260, window.innerWidth - PAGE_SIDE_PADDING)) : 600 };
+}
+
+// Legend as HTML under a chart. items: [{label, color}]
+function chartLegend(items) {
+    return `<div class="chart-legend">${items.map(i =>
+        `<span><i style="background:${i.color}"></i>${i.label}</span>`).join('')}</div>`;
+}
+
 function renderTrendChart(allIndicators, dimension) {
     console.log('renderTrendChart called with:', allIndicators, dimension);
 
@@ -217,11 +232,14 @@ function renderTrendChart(allIndicators, dimension) {
     });
     const showLegend = seriesList.length > 1;
 
-    // Chart dimensions - widen the right margin when legend labels are long
-    const width = 600;
+    // Chart dimensions - widen the right margin when legend labels are long (on phones the
+    // legend goes under the chart instead, so the plot takes the full width)
+    const { compact, width } = chartFrame();
     const height = 280;
     const longestLabel = showLegend ? Math.max(...seriesList.map(s => s.label.length)) : 0;
-    const margin = { top: 20, right: Math.max(120, Math.ceil(40 + longestLabel * 6.2)), bottom: 35, left: 50 };
+    const margin = compact
+        ? { top: 12, right: 20, bottom: 30, left: 40 }
+        : { top: 20, right: Math.max(120, Math.ceil(40 + longestLabel * 6.2)), bottom: 35, left: 50 };
     const chartWidth = width - margin.left - margin.right;
     const chartHeight = height - margin.top - margin.bottom;
 
@@ -246,7 +264,7 @@ function renderTrendChart(allIndicators, dimension) {
     let svg = `
         <div class="detail-section">
             <h3>${chartTitle}</h3>
-            <svg width="100%" height="${height}" viewBox="0 0 ${width} ${height}" style="max-width: 600px;" id="trend-chart-${dimension.dimension}">
+            <svg width="100%" ${compact ? '' : `height="${height}"`} viewBox="0 0 ${width} ${height}" style="max-width: 600px;${compact ? ' height: auto; display: block;' : ''}" id="trend-chart-${dimension.dimension}">
                 <!-- Y axis -->
                 <line x1="${margin.left}" y1="${margin.top}" x2="${margin.left}" y2="${height - margin.bottom}" stroke="#999" stroke-width="1"/>
                 <!-- X axis -->
@@ -257,8 +275,9 @@ function renderTrendChart(allIndicators, dimension) {
     // Named series keep the same colour on every chart, so "Lewisham" always reads as the
     // local line and "England" as the national one.
     const namedColors = { 'England': '#E8542D', 'England, new survey': '#E8A23A', 'Lewisham': '#4B3F8F', 'Inner London East': '#4B3F8F', 'London': '#7A7A7A', 'Ladywell': '#3F8F5B', 'Ladywell area (est.)': '#3F8F5B' };
+    const seriesColor = (series, i) => namedColors[series.label] || colors[i % colors.length];
     seriesList.forEach((series, seriesIndex) => {
-        const color = namedColors[series.label] || colors[seriesIndex % colors.length];
+        const color = seriesColor(series, seriesIndex);
         const ind = series.ind;
 
         // A point can carry `break: true` to mean "not continuous with the previous
@@ -309,7 +328,7 @@ function renderTrendChart(allIndicators, dimension) {
         // series label, or the same suffix extraction as the headline value-readout
         // labels, not the full indicator name - otherwise a long base name (e.g. "% of
         // children with obesity (Reception)") gets clipped instead of just reading "Reception".
-        if (showLegend) {
+        if (showLegend && !compact) {
             const legendY = margin.top + seriesIndex * 20;
             svg += `
                 <line x1="${width - margin.right + 10}" y1="${legendY}" x2="${width - margin.right + 30}" y2="${legendY}" stroke="${color}" stroke-width="2"/>
@@ -320,17 +339,26 @@ function renderTrendChart(allIndicators, dimension) {
     });
 
     // X-axis labels - use midpoint year for rolling periods
+    const periodLabel = period => {
+        // Extract midpoint year from period like "2011-2013" or "2011 to 2013"
+        const years = period.match(/\d{4}/g);
+        return years && years.length === 2
+            ? Math.round((parseInt(years[0]) + parseInt(years[1])) / 2).toString()
+            : period;
+    };
+    // On phones, count back from the latest period and skip as many labels as they need to fit
+    const longestPeriod = Math.max(...allPeriods.map(p => periodLabel(p).length));
+    const labelStep = Math.ceil((longestPeriod * 5.8 + 8) / (chartWidth / Math.max(allPeriods.length - 1, 1)));
     allPeriods.forEach((period, i) => {
-        if (allPeriods.length <= 6 || i % 2 === 0 || i === allPeriods.length - 1) {
+        const last = allPeriods.length - 1;
+        if (compact ? (last - i) % labelStep === 0 : (allPeriods.length <= 6 || i % 2 === 0 || i === last)) {
             const x = xScale(i);
-            // Extract midpoint year from period like "2011-2013" or "2011 to 2013"
-            const years = period.match(/\d{4}/g);
-            const label = years && years.length === 2
-                ? Math.round((parseInt(years[0]) + parseInt(years[1])) / 2).toString()
-                : period;
+            const label = periodLabel(period);
+            // A long last label is right-aligned so the chart edge can't cut it off
+            const overruns = compact && x + label.length * 2.9 > width;
             svg += `
-                <text x="${x}" y="${height - margin.bottom + 20}"
-                      text-anchor="middle" font-size="10px" fill="#666">${label}</text>
+                <text x="${overruns ? width : x}" y="${height - margin.bottom + 20}"
+                      text-anchor="${overruns ? 'end' : 'middle'}" font-size="10px" fill="#666">${label}</text>
             `;
         }
     });
@@ -349,6 +377,7 @@ function renderTrendChart(allIndicators, dimension) {
 
     svg += `
             </svg>
+            ${showLegend && compact ? chartLegend(seriesList.map((s, i) => ({ label: s.label, color: seriesColor(s, i) }))) : ''}
         </div>
     `;
 
@@ -391,8 +420,9 @@ function renderTrendChart(allIndicators, dimension) {
 const BREAKDOWN_COLORS = ['#E8542D', '#5F50B8', '#E09A2E', '#3F8F5B', '#7A9BE0'];
 function renderBreakdownChart(indicator) {
     const { title, unit, note, periods, parts } = indicator.breakdown;
-    const width = 600, height = 280;
-    const margin = { top: 12, right: 10, bottom: 35, left: 50 };
+    const { compact, width } = chartFrame();
+    const height = 280;
+    const margin = { top: 12, right: compact ? 0 : 10, bottom: 35, left: compact ? 24 : 50 };
     const plotW = width - margin.left - margin.right;
     const plotH = height - margin.top - margin.bottom;
     const totals = periods.map((_, i) => parts.reduce((sum, p) => sum + p.values[i], 0));
@@ -425,14 +455,11 @@ function renderBreakdownChart(indicator) {
             svg += `<text x="${x + barW / 2}" y="${baseline + 20}" text-anchor="middle" font-size="10px" fill="#666">${period}</text>`;
         }
     });
-    // HTML legend (not SVG text) so it stays readable when the chart scales down on phones
-    const legend = parts.map((p, k) =>
-        `<span><i style="background:${BREAKDOWN_COLORS[k]}"></i>${p.label}</span>`).join('');
     return `
         <div class="detail-section">
             <h3>${title}</h3>
-            <div class="breakdown-legend">${legend}</div>
             <svg class="breakdown-chart" viewBox="0 0 ${width} ${height}" style="width: 100%; max-width: 600px; height: auto; display: block;">${svg}</svg>
+            ${chartLegend(parts.map((p, k) => ({ label: p.label, color: BREAKDOWN_COLORS[k] })))}
             ${note ? `<p class="chart-note">${note}</p>` : ''}
         </div>
     `;
@@ -915,6 +942,26 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                 year: '2022-2027',
                 url: 'https://airquality.lewisham.gov.uk/uploads/reports/air-quality-action-plan-2022-2027-67ab7e945e046781227819.pdf',
                 summary: `<p>Lewisham's Air Quality Action Plan, approved in July 2022, sets out what the council will do about air pollution until 2027, with progress reported each year. It replaced a 2016-2021 plan whose priorities were cutting car use, reducing children's exposure, including anti-idling work at schools, and cleaner deliveries and construction. The new plan lists ten priorities, the first being public health awareness: promoting the Mayor's pollution alerts and the Lewisham app to GPs, care homes, nurseries and people with asthma or lung disease. Others cover schools, emissions from new developments, electric vehicle charging, walking and cycling, construction, energy-efficiency retrofits, car-free days, a cleaner council fleet and smoke control zones.</p>`
+            }];
+        }
+
+        if (dimensionName === 'temperature_regulation') {
+            return [{
+                title: 'Lewisham Local Plan 2020-2040: emissions and heat (Policies SD2, SD3 and SD5)',
+                year: 'Adopted July 2025',
+                sources: [
+                    { name: 'Lewisham Local Plan - Proposed Submission Document, chapter 11 (Regulation 19 pre-submission version, 2023)', url: 'https://consultation.lewisham.gov.uk/planning/reg19consultation/supporting_documents/Lewishan%20Local%20Plan%20%20Proposed%20Submission%20Document%20reduced%20file%20size.pdf' },
+                    { name: 'Adopted Lewisham Local Plan 2020-2040 - planning.data.gov.uk record', url: 'https://www.planning.data.gov.uk/entity/3801532' }
+                ],
+                summary: `<p>Lewisham's Local Plan, adopted in July 2025, sets the planning rules for new building until 2040, including how it should cut emissions and cope with heat. In its pre-submission version of 2023, which may have changed on adoption, large developments must be net zero carbon, paying into the council's carbon offset fund or cutting carbon elsewhere if they fall short on site. On heat, the plan explains that built-up areas absorb and hold warmth, a significant health risk for older people and those with certain health conditions. New buildings must be designed to reduce overheating and the need for air conditioning, and large schemes with public space should provide shade, with planting as the priority. These rules mostly shape what gets built next. Homes are the borough's largest source of emissions, yet for existing ones the plan mainly encourages insulation and other improvements rather than requiring them.</p>`
+            }, {
+                title: 'Heat Ready London: the capital\'s first heat plan',
+                year: 'June 2026',
+                sources: [
+                    { name: 'Getting London heat ready - Mete Çoban, Deputy Mayor of London for Environment and Energy (Green Alliance, September 2026)', url: 'https://greenallianceblog.org.uk/2026/09/08/getting-london-heat-ready-how-were-building-a-fairer-and-more-resilient-city/' },
+                    { name: 'London mayor unveils capital\'s first heat plan - Hackney Citizen (June 2026)', url: 'https://www.hackneycitizen.co.uk/2026/06/25/sadiq-khan-heat-ready-london-plan/' }
+                ],
+                summary: `<p>Heat Ready London, published in June 2026 by the Mayor of London with London Councils, aims to move the city from reacting to each heatwave as a one-off emergency to preparing for hotter summers. Around one million London homes may be at high risk of overheating. The plan's main measures include retrofitting the homes most at risk, widening access to cool spaces and public drinking water, planting more trees, and making it easier to swim safely and spend time by water. The Deputy Mayor for environment presents it as a matter of fairness: Londoners on lower incomes often face the greatest risks, and some people go home to homes that trap heat long into the night. The Green Party's environment lead on the London Assembly welcomed the plan but said it lacks the funding and timelines needed. It is a framework for councils, health services, businesses and others to act on together, so what changes locally depends on them.</p>`
             }];
         }
 

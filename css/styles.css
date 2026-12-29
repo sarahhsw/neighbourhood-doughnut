@@ -190,6 +190,8 @@ h1 {
     transform: rotate(2deg);
 }
 
+/* Colour is set inline per-dimension (severityFillColor, chart.js), so it always matches the
+   central ring and the dimension-page pill. */
 .status-dot {
     width: 8px;
     height: 8px;
@@ -197,10 +199,20 @@ h1 {
     flex-shrink: 0;
 }
 
-.status-dot.met { background: var(--met); }
-.status-dot.shortfall { background: var(--shortfall); }
-.status-dot.overshoot { background: var(--overshoot); }
-.status-dot.descriptive { background: var(--descriptive); }
+/* EHVI choropleth map legend swatches (app.js renderHeatVulnerabilityMap) */
+.ehvi-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ehvi-legend-swatch {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    flex-shrink: 0;
+}
 
 /* Empty state */
 .empty-state {
@@ -355,6 +367,11 @@ h1 {
     .dimensions-panel {
         padding: 0;
         background: transparent;
+        /* Grid items start flush with the top of the row by default, which put the SOCIAL/
+           ECOLOGICAL cards level with the h1 - as if they were a peer of the heading rather
+           than content under it. Offset by the intro section's own rendered height (h1 plus
+           its margins) so the panel starts level with the chart, clearly below the heading. */
+        margin-top: 58px;
     }
 
     .dimension-card {
@@ -433,20 +450,17 @@ h1 {
     line-height: 1.2;
 }
 
+/* Background and text colour are set inline per-dimension (severityFillColor/
+   severityTextColor, chart.js), so this always matches the central ring and the sidebar
+   card's dot. */
 .detail-status-pill {
     display: inline-block;
     padding: 5px 12px;
     border-radius: 16px;
     font-size: 11.5px;
     font-weight: 700;
-    color: var(--paper);
     margin-bottom: 16px;
 }
-
-.detail-status-pill.met { background: var(--met); }
-.detail-status-pill.shortfall { background: var(--shortfall); }
-.detail-status-pill.overshoot { background: var(--overshoot); }
-.detail-status-pill.descriptive { background: var(--descriptive); }
 
 .plain-english {
     font-size: 15px;

@@ -126,7 +126,7 @@ function renderPinnedCards() {
         const emptyNote = 'No social data loaded yet.';
         socialCardsContainer.innerHTML = `<p class="empty-state">${emptyNote}</p>`;
     } else {
-        socialCardsContainer.innerHTML = Object.keys(socialGrouped).sort().map(dimName => {
+        socialCardsContainer.innerHTML = Object.keys(socialGrouped).sort((a, b) => formatDimensionName(a).localeCompare(formatDimensionName(b))).map(dimName => {
             const indicators = socialGrouped[dimName];
             // Same status/extent/colour logic as the central ring (chart.js), so the dot
             // always agrees with that dimension's wedge.
@@ -149,7 +149,7 @@ function renderPinnedCards() {
         const emptyNote = 'No ecological data loaded yet.';
         ecoCardsContainer.innerHTML = `<p class="empty-state">${emptyNote}</p>`;
     } else {
-        ecoCardsContainer.innerHTML = Object.keys(ecoGrouped).sort().map(dimName => {
+        ecoCardsContainer.innerHTML = Object.keys(ecoGrouped).sort((a, b) => formatDimensionName(a).localeCompare(formatDimensionName(b))).map(dimName => {
             const indicators = ecoGrouped[dimName];
             // Same status/extent/colour logic as the central ring (chart.js), so the dot
             // always agrees with that dimension's wedge.
@@ -618,7 +618,7 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
         'energy_harvesting': "Lewisham could get more out of its own energy and waste. It uses less energy per resident than London, about 10.1 megawatt-hours a year, but mostly because it has few workplaces: its homes use about as much. The borough has less solar power per household than London. Only 27.2% of household waste is recycled, and food scraps from many flats are still burned with other rubbish. Generating more power locally would do more than supply electricity: it can lower school bills, ease pressure on the national grid and, where communities own it, keep income in the area. For recycling, much depends on flats, where many residents live and recycling is harder. The council's main answer is extending food waste collections to them.",
         'air_quality_regulation': "Across London, the Greater London Authority largely attributes nitrogen dioxide's fall from 2019 to 2022 to the Ultra Low Emission Zone's expansion to inner London and cleaner vehicles. Ladywell's modelled background nitrogen dioxide, away from the busiest roads, was 13.3 micrograms per cubic metre of air in 2025, well under the legal limit of 40 but still about a third above the World Health Organization's guideline of 10.",
         'temperature_regulation': "Lewisham's greenhouse gas emissions have more than halved since 2005, to about 2.1 tonnes per resident, below London's 3.0. The council's target is a carbon-neutral borough by 2030. Homes are the largest source, at 45%, and the biggest fall in the past decade came from landfill. Greenhouse gases drive climate change, and hotter summers can be deadly: heat was linked to an estimated 5,258 deaths in England in summer 2026. Three of Ladywell's seven neighbourhoods are among the most vulnerable in England to extreme heat. The biggest difference from the rest of the ward is their housing, scored on overcrowding, energy efficiency and private outdoor space. Parks and water close by lower the risk in most of the ward.",
-        'erosion_protection': "Plants keep soil in place, and Ladywell's parks do it best. Without leaves to break the force of rain and roots to hold the ground, soil washes off slopes and riverbanks. It can carry pollution with it and harm wildlife in the river. The slopes of Hilly Fields are covered by plants throughout, but only 68% of all Ladywell's steeper ground is well covered, the same as across Lewisham. Beside the Ravensbourne the ward does better than the borough, 81% against 59%, because the river runs through Ladywell Fields. The gaps are mostly among streets and buildings. On riverbanks, the kind of plant matters too: native plants hold the soil through winter better than Himalayan balsam, an invasive plant that volunteers pull up.",
+        'erosion_protection': "Healthy soil grows food, stores carbon and soaks up rain that would otherwise run off into streets and rivers. Plants keep it in place, and Ladywell's parks do this best. Without them, soil washes off slopes and riverbanks, which can harm wildlife in the river. The slopes of Hilly Fields are covered by plants throughout, but only 68% of all Ladywell's steeper ground is well covered, the same as across Lewisham. Beside the Ravensbourne the ward does better than the borough, 81% against 59%, because the river runs through Ladywell Fields. The gaps are mostly among streets and buildings. On riverbanks, the kind of plant matters too: native plants hold the soil through winter better than Himalayan balsam, an invasive plant that volunteers pull up.",
         'wellbeing': "Almost every Ladywell household (99.8%) lives within a 15-minute walk of green or blue space, against 63.4% across Lewisham. Most can also reach a river, lake or large pond, but small green spaces right by home are rarer: only a quarter of households have one. Time in nature matters: people who spend at least two hours a week in nature are more likely to report good health and wellbeing.",
     };
 
@@ -863,7 +863,7 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
 
         // Local ecological: erosion protection
         if (baseName === '% of steeper ground well covered by plants') {
-            return `Plants shield soil from the force of rain, slow the water running off and hold the ground together. This matters most on slopes. In Ladywell, 68% of ground steeper than about 1 in 8 is well covered, meaning mostly green in summer, the same as across Lewisham. The slopes of Hilly Fields are covered throughout. Among streets, gardens and smaller green spaces, the share falls to 60%, because roofs and paving take up much of the land. Losing soil can also spread pollution. City soils often hold lead: in London, gardens tend to have more than parks, probably from old paint, burnt waste and ash. Where a site is contaminated, Forest Research warns, erosion can carry the pollution far beyond it, and plants are a low-cost way to prevent that.`;
+            return `Healthy soil grows food, stores carbon, filters water and supports wildlife. It also soaks up rain, so less runs off into streets and rivers. Plants keep it in place by breaking the force of rain and holding the ground together, which matters most on slopes. In Ladywell, 68% of ground steeper than about 1 in 8 is well covered by plants, meaning mostly green in summer, the same as across Lewisham. The slopes of Hilly Fields are covered throughout. Among streets, gardens and smaller green spaces, the share falls to 60%, because roofs and paving take up much of the land. On contaminated sites, plants are also a cost-effective way to reduce erosion that can spread pollution, according to Forest Research.`;
         }
 
         if (baseName === '% of land beside the Ravensbourne well covered by plants') {
@@ -1225,7 +1225,8 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                     { name: 'Spending at least 120 minutes a week in nature is associated with good health and wellbeing - White et al., Scientific Reports (2019)', url: 'https://www.nature.com/articles/s41598-019-44097-3' }
                 ],
                 summary: `<p>People who spend two hours a week in nature tend to report better health and wellbeing. A study of nearly 20,000 people in England, published in Scientific Reports in 2019, found that people who spent at least that long were significantly more likely to report good health and high wellbeing than those who spent none. The benefit levelled off at about three to five hours.</p>
-                    <p>It made no difference whether the time came in one long visit or several short ones, and the pattern held for older adults and people with long-term health conditions. How green people's own neighbourhood was did not explain the link.</p>`
+                    <p>It made no difference whether the time came in one long visit or several short ones, and the pattern held for older adults and people with long-term health conditions.</p>
+                    <p>The link appeared in greener and less green neighbourhoods alike. People do travel to reach nature: those in the least green areas were more likely to spend two hours a week in it than people in greener ones. Nature close to home spares people that journey.</p>`
             }
         };
         if (ECO_RESEARCH[dimensionName]) {

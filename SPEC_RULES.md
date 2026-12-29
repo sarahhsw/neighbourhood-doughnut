@@ -101,7 +101,7 @@ when you're doing something this file doesn't cover.
 - Use the ordinary word for a thing ("generating electricity", not "making electricity"); plain doesn't mean childish. [2.5]
 - Spell out a "per household" or "per person" average ("shared equally among all households, solar comes to...") and name both places being compared. [2.5]
 - When explaining why something helps, cover the main benefits to the wider system, to bills and to the community before trimming to the cap. [2.5]
-- Never tell the reader about our research process: no targets that don't fit, no figures a document dropped, no mismatches between sources. Put them in `source.notes` or the claims log. [2.2]
+- Never tell the reader about our research process: no targets that don't fit, no figures a document dropped, no mismatches between sources, no version history ("first covered 2023 to 2025; its latest update runs to 2026": the title carries the dates). Test each sentence: does it tell the reader about Ladywell or the policy, or about how we checked it? Put them in `source.notes` or the claims log. [2.2]
 - On phones, charts fill the column and legends sit under them; use `chartFrame()` and `chartLegend()`. [2.5]
 
 ## Context cards [3]

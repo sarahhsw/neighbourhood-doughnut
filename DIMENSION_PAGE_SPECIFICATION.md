@@ -1116,6 +1116,11 @@ the linter now flags such sentences. General rule: a comparison that doesn't wor
 ended by explaining that an 8 gigawatt aim in a 2024 statement was missing from the final plan. That
 mattered while checking sources, not to a reader. General rule: state what the current document says;
 record dropped figures and mismatched sources in the claims log.
+The same round then broke this rule: the recycling card opened "first covered 2023 to 2025; its latest
+update runs to 2026", the answer to the user's question about whether the plan was current, pasted into
+the page. The rule existed, but the linter only knew the phrases from the first case and the
+fact-checker itself suggested the wording. General rule: an answer to a question from the user goes in
+the reply; the page shows only the result (here, the dates in the title). Both checks now cover this.
 
 ### 2.3 Visual Styling
 - **Section divider** required after top description: `<div class="section-divider"></div>`

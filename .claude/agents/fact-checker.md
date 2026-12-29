@@ -34,6 +34,7 @@ Read `SPEC_RULES.md` for the editorial rules.
   made (e.g. small-area modelled estimates used as a local trend).
 - Check every block is within its cap: `python3 scripts/check_word_caps.py <dimension>`.
 - Run `python3 scripts/lint_copy.py <dimension>` and then check each changed block against `SPEC_RULES.md` yourself, rule by rule: comparison points, chart narration, new facts in the summary, methodology in the copy, unexplained measures, unnamed causes, tendency wording, acronyms. Report every breach, even when the facts are right.
+- Flag any sentence about how the copy was checked instead of about the place or policy: version history ("latest update runs to"), targets that don't fit, figures a document dropped, mismatched sources. Suggest deleting it, never rewording it. If a fix you propose would add one, propose a cut or a `source.notes` entry instead.
 - Check for anything that will date quickly in Get Involved cards.
 
 ## Known access routes

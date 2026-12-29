@@ -45,7 +45,11 @@ AREA_WORDS = ["Ladywell", "Lewisham", "London", "Inner London", "England", "Grea
 PROCESS_RE = re.compile(
     r"(?:can't|cannot|can not) be (?:directly )?compared|not (?:directly )?comparable|"
     r"(?:target|goal)[^.]{0,60}measures something else|(?:there is|there's) no (?:\w+ ){0,3}target|"
-    r"final version (?:sets|drops|leaves|does)", re.I)
+    r"final version (?:sets|drops|leaves|does)|"
+    # a document's version history: the title and dates already carry it
+    r"first covered|(?:latest|most recent) (?:update|version)|(?:update|version|plan) (?:now )?runs to|"
+    r"(?:later|since) (?:been )?extended to|no (?:newer|successor)|year (?:one|two|three) update|"
+    r"(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4} update", re.I)
 COMPARE_CUES = re.compile(r"\b(against|compared with|than|above|below|under|over)\b", re.I)
 
 

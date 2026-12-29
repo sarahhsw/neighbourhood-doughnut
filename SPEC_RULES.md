@@ -31,6 +31,8 @@ when you're doing something this file doesn't cover.
 - Explain a shortage or risk by its causes and what it would mean for people here (droughts, hosepipe bans), not by rules about meters or a general "leaves more for wildlife". [2.5]
 - Links take the surrounding text's colour with a soft underline (global `a` rule in `styles.css`); never leave the browser's blue. [2.5]
 - A classification with no trend (water stress) is context for the measure it explains, not a card of its own; watch the number of indicators on a page. [2.5]
+- When two indicators apply one measure to overlapping places (plant cover on slopes, and beside the river), merge them into one figure and one map, counted from the data so shared land counts once; never average the two percentages. [2.5]
+- Leave out a source that found nothing (an empty register); keep it in `source.notes`. [2.5]
 - When two indicators tell the same story (a need, and the help that meets it), make one card: chart the one with a trend and put the other in its text, linking both sources. [2.5]
 - One finding, one indicator: fold a threshold share (e.g. residents above a legal limit) into the indicator for the measure it comes from. [2.5]
 - Never fill an indicator from an aggregator website when the official publisher has the data; if it can't be fetched, flag it rather than ship a weaker number. [1.4]

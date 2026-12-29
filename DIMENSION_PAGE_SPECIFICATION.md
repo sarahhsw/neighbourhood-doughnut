@@ -1627,6 +1627,13 @@ the two estimates' margins of error overlap and the gap had been larger in 2016-
 General rule: a reader should be able to find every summary fact lower on the page, and a change between two
 survey estimates is only a trend if the margins of error allow it.
 
+**One measure, one indicator; nothing found, nothing said (Erosion protection, December 2026).** The page had "68% of
+steeper ground well covered by plants" and "81% of land beside the Ravensbourne well covered by plants", each with a map.
+The user: "can you combine the two indicators?" They are the same measure in two places that overlap, so the figure was
+recounted for both together (71%, against 66% across Lewisham) and drawn on one map. The brownfield text also said the
+contaminated land register "has no entries, but that doesn't prove all soil is clean". The user: "no need to mention if
+there's no entries". An empty result belongs in `source.notes`.
+
 **Ratings, shortages, asides and links (Water provisioning, December 2026).** Four corrections from one review:
 - The river's "Moderate" was a big headline above a chart about sewage. The user: "combine [it] into the description,
   but you can bold it so it stands out". The text also said the Agency "aims for good ecological health with low

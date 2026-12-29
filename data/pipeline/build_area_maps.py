@@ -7,13 +7,13 @@ Builds the maps drawn by renderAreaMap() in site/js/app.js, one JSON file each i
     doorstep.json   % of homes with a green space of 0.5 ha within a 200 m walk (Defra, March 2026), by Output Area
     fuel.json       % of households in fuel poverty (DESNZ, 2024 data), by LSOA, whole borough
     flood.json      flood risk from rivers and surface water, High/Medium/Low (Environment Agency, late 2026)
-    slopes.json     plant cover on ground steeper than 7 degrees (Environment Agency LiDAR 2022, Sentinel-2 summer 2026)
-    riverside.json  plant cover within 20 m of the Ravensbourne (Sentinel-2 summer 2026)
+    erosion.json    plant cover on ground steeper than 7 degrees or within 20 m of the Ravensbourne
+                    (Environment Agency LiDAR 2022, Sentinel-2 summer 2026)
     brownfield.json sites on the council's brownfield land register (planning.data.gov.uk)
     digital.json    Digital Exclusion Risk Index v1.5 score (GMCA), by 2011 LSOA, whole borough
 
-The flood maker also prints the share of properties at risk that the Water provisioning page's headline uses; slopes and
-riverside print the shares that the Erosion Protection page's headlines use.
+The flood maker also prints the share of properties at risk that the Water provisioning page's headline uses; erosion
+prints the shares that the Erosion Protection page uses.
 
 Each map's `source` credit is shown on site/credits.html, not under the map: update that page when a source changes.
 All sources are under the Open Government Licence, except the Sentinel-2 images (free, full and open Copernicus licence). City Hall's own tree canopy and green cover shapes
@@ -590,18 +590,20 @@ def cover_map(ward, name, chosen, describe, none, source):
 COPERNICUS = "contains modified Copernicus Sentinel data 2026"
 
 
-def slopes(ward):
-    slope, _ = ground_squares()
-    cover_map(ward, "slopes", slope >= STEEP, "Of the steeper ground here", "Hardly any steeper ground here",
-              f"Environment Agency, LIDAR Composite Digital Terrain Model 2022, Open Government Licence v3. © Environment Agency copyright "
-              f"and/or database right 2022. Plant cover: {COPERNICUS}")
-
-
-def riverside(ward):
+def erosion(ward):
+    """Ground most open to erosion: steep, beside the river, or both. A square that is both counts once."""
+    slope, cover = ground_squares()
     r = in_box(RIVERS_URL, box(GROUND["x0"], GROUND["y1"] - 11000, GROUND["x0"] + 6500, GROUND["y1"]))
-    strip = r[r.name1.fillna("").str.strip() == "Ravensbourne River"].union_all().buffer(20)
-    cover_map(ward, "riverside", ground_mask(strip), "Of the riverside here", "The Ravensbourne does not run through here",
-              f"Plant cover: {COPERNICUS}. River: Ordnance Survey, OS Open Rivers, Open Government Licence v3")
+    steep = slope >= STEEP
+    bank = ground_mask(r[r.name1.fillna("").str.strip() == "Ravensbourne River"].union_all().buffer(20))
+    borough = ground_mask(fetch_geojson(WARDS_URL, where="LAD25CD='E09000023'").union_all())
+    for label, area in (("Ladywell", ground_mask(ward)), ("Lewisham", borough)):
+        for part, chosen in (("steeper ground", steep), ("riverside", bank), ("both at once", steep & bank)):
+            c = cover[chosen & area]
+            print(f"  {label}, {part}: {len(c)} squares, well covered {100 * (c == 2).mean():.1f}%")
+    cover_map(ward, "erosion", steep | bank, "Of the slopes and riverside here", "Hardly any slopes or riverside here",
+              f"Environment Agency, LIDAR Composite Digital Terrain Model 2022, Open Government Licence v3. © Environment Agency copyright "
+              f"and/or database right 2022. Plant cover: {COPERNICUS}. River: Ordnance Survey, OS Open Rivers, Open Government Licence v3")
 
 
 # The council's own file, as collected by planning.data.gov.uk (a new edition gets a new address: see the
@@ -644,7 +646,7 @@ def main():
     CACHE.mkdir(parents=True, exist_ok=True)
     wards = fetch_geojson(WARDS_URL, where="LAD25CD='E09000023'")
     ward = wards[wards.WD25CD == WARD].union_all()
-    makers = {"trees": trees, "air": air, "doorstep": doorstep, "fuel": fuel, "digital": digital, "flood": flood, "slopes": slopes, "riverside": riverside, "brownfield": brownfield}
+    makers = {"trees": trees, "air": air, "doorstep": doorstep, "fuel": fuel, "digital": digital, "flood": flood, "erosion": erosion, "brownfield": brownfield}
     for name in sys.argv[1:] or makers:
         makers[name](ward)
 

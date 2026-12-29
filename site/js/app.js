@@ -274,8 +274,7 @@ const SHORT_SOURCE_NAMES = {
     "Defra - Air quality compliance assessment 2025: modelled data and reports (CMAQ-Urban); UK-AIR PCM background maps, 2015-2024": "Defra - Air quality assessment 2025 and UK-AIR background maps",
     "DESNZ - UK local authority and regional greenhouse gas emissions statistics, 2005 to 2024 (June 2026), Table 1.1": "DESNZ - Local greenhouse gas emissions, 2005 to 2024",
     "Defra - Access to green and blue space in England (official statistics in development, March 2026)": "Defra - Access to green and blue space in England, March 2026",
-    "Our calculation from the Environment Agency's laser-scanned height map (2022 edition) and Copernicus Sentinel-2 satellite images (May to August 2026)": "Our calculation from Environment Agency height data and Copernicus satellite images, 2026",
-    "Our calculation from Copernicus Sentinel-2 satellite images (May to August 2026) and Ordnance Survey's OS Open Rivers": "Our calculation from Copernicus satellite images, 2026, and Ordnance Survey rivers"
+    "Our calculation from Copernicus Sentinel-2 satellite images (May to August 2026), the Environment Agency's laser-scanned height map (2022 edition) and Ordnance Survey's OS Open Rivers": "Our calculation from Copernicus satellite images, 2026, Environment Agency height data and Ordnance Survey rivers"
 };
 function sourceLabel(name) {
     return SHORT_SOURCE_NAMES[name] || name;
@@ -691,7 +690,7 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
         'energy_harvesting': "Lewisham could get more out of its own energy and waste. It uses less energy per resident than London, about 10.1 megawatt-hours a year, but mostly because it has few workplaces: its homes use about as much. The borough has less solar power per household than London. Only 27.2% of household waste is recycled, and food scraps from many flats are still burned with other rubbish. Generating more power locally would do more than supply electricity: it can lower school bills, ease pressure on the national grid and, where communities own it, keep income in the area. For recycling, much depends on flats, where many residents live and recycling is harder. The council's main answer is extending food waste collections to them.",
         'air_quality_regulation': "Across London, the Greater London Authority largely attributes nitrogen dioxide's fall from 2019 to 2022 to the Ultra Low Emission Zone's expansion to inner London and cleaner vehicles. Away from the busiest roads, Ladywell's modelled background nitrogen dioxide was 13.3 micrograms per cubic metre of air in 2025. That is well under the legal limit of 40, but about a third above the World Health Organization's guideline of 10.",
         'temperature_regulation': "Lewisham's greenhouse gas emissions have more than halved since 2005, to about 2.1 tonnes per resident, below London's 3.0. The council's target is a carbon-neutral borough by 2030. Homes are the largest source, at 45%, and the biggest fall in the past decade came from landfill. Greenhouse gases drive climate change, and hotter summers can be deadly: heat was linked to an estimated 5,258 deaths in England in summer 2026. Three of Ladywell's seven neighbourhoods are among the most vulnerable in England to extreme heat. The biggest difference from the rest of the ward is their housing, scored on overcrowding, energy efficiency and private outdoor space. Parks and water close by lower the risk in most of the ward.",
-        'erosion_protection': "Healthy soil grows food, stores carbon and soaks up rain that would otherwise run off into streets and rivers. Plants keep it in place, and Ladywell's parks do this best. Without them, soil washes into the river, which can harm its wildlife. The slopes of Hilly Fields are covered by plants throughout, but only 68% of all Ladywell's steeper ground is well covered, the same as across Lewisham. Beside the Ravensbourne the ward does better than the borough, 81% against 59%. Building on land that has been built on before spares soil elsewhere, and the council lists 7 such sites in Ladywell for new homes. On riverbanks, invasive Himalayan balsam crowds out native plants and leaves the soil weaker in winter, so volunteers pull it up.",
+        'erosion_protection': "Healthy soil grows food, stores carbon and soaks up rain that would otherwise run off into streets and rivers. Plants keep it in place, and Ladywell's parks do this best. Without them, soil washes into the river, which can harm its wildlife. On slopes and beside the Ravensbourne, where soil can wash away easily, 71% of the ground is well covered by plants, against 66% across Lewisham. Building on land that has been built on before spares soil elsewhere, and the council lists 7 such sites in Ladywell for new homes. On riverbanks, invasive Himalayan balsam crowds out native plants and leaves the soil weaker in winter, so volunteers pull it up.",
         'wellbeing': "Almost every Ladywell household (99.8%) lives within a 15-minute walk of green or blue space, against 63.4% across Lewisham. Most can also reach a river, lake or large pond, but small green spaces right by home are rarer: only a quarter of households have one. Time in nature matters: people who spend at least two hours a week in nature are more likely to report good health and wellbeing.",
     };
 
@@ -926,16 +925,12 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
         }
 
         // Local ecological: erosion protection
-        if (baseName === '% of steeper ground well covered by plants') {
-            return `Healthy soil grows food, stores carbon, filters water and supports wildlife. It also soaks up rain, so less runs off into streets and rivers. Plants keep it in place by breaking the force of rain and holding the ground together, which matters most on slopes. In Ladywell, 68% of ground steeper than about 1 in 8 is well covered by plants, meaning mostly green in summer, the same as across Lewisham. The slopes of Hilly Fields are covered throughout. Among streets, gardens and smaller green spaces, the share falls to 60%, because roofs and paving take up much of the land. On contaminated sites, plants are also a cost-effective way to reduce erosion that can spread pollution, according to Forest Research.`;
-        }
-
-        if (baseName === '% of land beside the Ravensbourne well covered by plants') {
-            return `When riverbanks wear away, fine soil washes into the water, where it damages habitats and harms wildlife. Plants help hold the banks together. Within 20 metres of the Ravensbourne, 81% of Ladywell's land is well covered by plants, against 59% along the river across Lewisham. The reason is Ladywell Fields: the park makes up most of the ward's riverside, and almost all of it is green. Elsewhere in the ward, buildings and paving come closer to the river, and the share is 56%. The kind of plant matters too. Himalayan balsam, an invasive plant that volunteers have cleared from Ladywell Fields, crowds out native plants in summer and dies back in winter, which leaves banks weaker when the river runs high.`;
+        if (baseName === '% of slopes and riverside land well covered by plants') {
+            return `Healthy soil grows food, stores carbon and soaks up rain that would otherwise run off into streets and rivers. On slopes and riverbanks it can wash away easily, and soil that ends up in the water harms wildlife. Plants protect it by breaking the force of rain and holding the ground together. In Ladywell, 71% of this land is well covered by plants, meaning mostly green in summer, against 66% across Lewisham. The lead comes from the riverside in Ladywell Fields, which is almost completely covered, as are the slopes of Hilly Fields. Among streets, gardens and smaller green spaces the share is 59%, largely because of roofs and paving. Invasive Himalayan balsam crowds out native plants and dies back in winter, leaving riverbanks weaker, so volunteers pull it up.`;
         }
 
         if (baseName === 'Previously built-on land listed for new homes (hectares)') {
-            return `Covering soil with buildings or paving stops it soaking up rain and storing carbon. Reusing land that has been built on before, known as brownfield, spares soil elsewhere, and the council's Local Plan prioritises it to protect green spaces. Its register lists 7 sites in Ladywell as suitable for new homes. They cover 1.5 hectares, less than 1% of the ward, against about 3% of Lewisham. There is room for up to 195 homes, about half of them on the former leisure centre site. Industry, waste and chemicals can leave soil polluted. The council's contaminated land register has no entries, but that doesn't prove all soil is clean. Where pollution is suspected, developers must check and, if needed, clean up before anyone moves in.`;
+            return `Covering soil with buildings or paving stops it soaking up rain and storing carbon. Reusing land that has been built on before, known as brownfield, spares soil elsewhere, and the council's Local Plan prioritises it to protect green spaces. The council's register lists 7 sites in Ladywell as suitable for new homes. They cover 1.5 hectares, less than 1% of the ward, against about 3% of Lewisham. There is room for up to 195 homes, about half of them on the former leisure centre site.`;
         }
 
         // Local ecological: biodiversity support
@@ -2673,17 +2668,11 @@ const AREA_MAPS = {
         bands: [['#B9D7EA', 'Low: under 1 in 100 a year'], ['#5E97C4', 'Medium: 1 in 100 to 1 in 30'], ['#1C3F73', 'High: 1 in 30 or more']],
         caption: "Risk from rivers and heavy rain together, with Ladywell outlined and the Ravensbourne in blue. Hover over or tap a group of streets to see roughly how many of its properties are in these areas. The map shows areas at risk, not whether a particular building would flood. To look up an address, use the government's <a href=\"https://www.gov.uk/check-long-term-flood-risk\" target=\"_blank\" rel=\"noopener\">long-term flood risk checker</a>."
     },
-    '% of steeper ground well covered by plants': {
-        file: 'slopes',
-        title: "How well plants cover Ladywell's steeper ground",
+    '% of slopes and riverside land well covered by plants': {
+        file: 'erosion',
+        title: "How well plants cover Ladywell's slopes and riverside",
         bands: [['#D9A441', 'Little or no plant cover'], ['#C5DBA6', 'Partly covered'], ['#2F7A43', 'Well covered']],
-        caption: "Only ground steeper than about 1 in 8 is coloured, roughly 9% of the ward, including railway banks. Ladywell is outlined, with the Ravensbourne in blue. Hover over or tap a park or the streets around it to see how much is well covered. Plant cover is estimated from satellite images in 10-metre squares, so small gardens can be missed."
-    },
-    '% of land beside the Ravensbourne well covered by plants': {
-        file: 'riverside',
-        title: 'Plant cover beside the Ravensbourne',
-        bands: [['#D9A441', 'Little or no plant cover'], ['#C5DBA6', 'Partly covered'], ['#2F7A43', 'Well covered']],
-        caption: "Land within 20 metres of the river, with Ladywell outlined. Hover over or tap Ladywell Fields or the streets around it to see how much is well covered. Plant cover is estimated from satellite images in 10-metre squares, so narrow planted strips can be missed."
+        caption: "Only ground steeper than about 1 in 8, including railway banks, and land within 20 metres of the Ravensbourne is coloured: about 12% of the ward. Ladywell is outlined, with the river in blue. Hover over or tap a park or the streets around it to see how much is well covered. Plant cover is estimated from satellite images in 10-metre squares, so small gardens can be missed."
     },
     'Previously built-on land listed for new homes (hectares)': {
         file: 'brownfield',

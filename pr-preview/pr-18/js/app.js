@@ -4,14 +4,14 @@ let wardData = null;
 let currentChart = null;
 
 // Global function to initialize tooltips for trend charts
-function initializeTooltips(dimensionName) {
-    const chartId = 'trend-chart-' + dimensionName;
-    const tooltipId = 'html-tooltip-' + dimensionName;
+function initializeTooltips(chartKey) {
+    const chartId = 'trend-chart-' + chartKey;
+    const tooltipId = 'html-tooltip-' + chartKey;
 
     const chartSvg = document.getElementById(chartId);
     const tooltip = document.getElementById(tooltipId);
-    const periodElem = document.getElementById('html-tooltip-period-' + dimensionName);
-    const valueElem = document.getElementById('html-tooltip-value-' + dimensionName);
+    const periodElem = document.getElementById('html-tooltip-period-' + chartKey);
+    const valueElem = document.getElementById('html-tooltip-value-' + chartKey);
 
     if (!chartSvg || !tooltip) {
         return;
@@ -23,14 +23,25 @@ function initializeTooltips(dimensionName) {
         return;
     }
 
+    let hideTimer;
     circles.forEach(function(circle, idx) {
-        circle.addEventListener('mouseenter', function(evt) {
+        const show = function() {
+            clearTimeout(hideTimer);
             const period = this.getAttribute('data-period');
             const value = this.getAttribute('data-value');
             const unit = this.getAttribute('data-unit') || '';
 
             periodElem.textContent = period;
             valueElem.textContent = value + (unit ? ' ' + unit : '');
+
+            // Dots drawn on top of each other can't be hovered one by one, so list them all
+            const stacked = [...circles].filter(c => c.getAttribute('cx') === this.getAttribute('cx')
+                && Math.abs(c.getAttribute('cy') - this.getAttribute('cy')) < 6);
+            if (stacked.length > 1) {
+                periodElem.textContent = period.split(' · ')[0];
+                valueElem.textContent = stacked.map(c =>
+                    `${c.getAttribute('data-series')}: ${c.getAttribute('data-value')}${unit ? ' ' + unit : ''}`).join('\n');
+            }
 
             const rect = chartSvg.getBoundingClientRect();
             const circleX = parseFloat(this.getAttribute('cx'));
@@ -45,22 +56,38 @@ function initializeTooltips(dimensionName) {
             const pageY = rect.top + (circleY * scaleY);
 
             // Position tooltip
-            tooltip.style.left = (pageX + 15) + 'px';
+            tooltip.style.left = '0px'; // measure at full width before placing
             tooltip.style.top = (pageY - 55) + 'px';
             tooltip.style.display = 'block';
+            const maxLeft = document.documentElement.clientWidth - tooltip.offsetWidth - 8;
+            tooltip.style.left = Math.max(8, Math.min(pageX + 15, maxLeft)) + 'px';
 
             // Trigger fade-in animation
             setTimeout(() => {
                 tooltip.style.opacity = '1';
             }, 10);
-        });
-
-        circle.addEventListener('mouseleave', function() {
+        };
+        const hide = function() {
             tooltip.style.opacity = '0';
-            setTimeout(() => {
+            hideTimer = setTimeout(() => {
                 tooltip.style.display = 'none';
             }, 200);
-        });
+        };
+        // Mouse: hover. Touch: tap to show, and the tooltip stays until the next tap elsewhere
+        // (browsers send a mouse-leave straight after a tap, which would hide it at once).
+        circle.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show.call(circle); });
+        circle.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hide(); });
+        circle.addEventListener('click', show);
+    });
+
+    document.addEventListener('pointerdown', function hideOnTapElsewhere(e) {
+        if (!chartSvg.isConnected) {
+            document.removeEventListener('pointerdown', hideOnTapElsewhere);
+        }
+        if (!chartSvg.isConnected || !e.target.closest('.chart-hit-area')) {
+            tooltip.style.opacity = '0';
+            tooltip.style.display = 'none';
+        }
     });
 }
 
@@ -218,6 +245,8 @@ function renderTrendChart(allIndicators, dimension) {
     // entry, so a change of geography or method is never drawn as one continuous line.
     // Points without a label form a single series per indicator, as before.
     const chartTitle = indicatorsWithTrend[0].indicator.replace(/\s*\((Male|Female|Reception|Year 6|Owner-occupied|Private rented|Social rented|Women vs men|Ethnic minority vs White|Disabled vs non-disabled|Nitrogen dioxide, NO2|Fine particles, PM2\.5|All particles up to 10 microns, PM10)\)$/, '');
+    // A page can hold several charts, so ids carry the indicator as well as the dimension
+    const chartKey = `${dimension.dimension}-${chartTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
     const seriesList = [];
     indicatorsWithTrend.forEach(ind => {
         const labels = [...new Set(ind.trend.map(t => t.series || ''))];
@@ -251,7 +280,8 @@ function renderTrendChart(allIndicators, dimension) {
     const minValue = Math.min(...allValues);
     const maxValue = Math.max(...allValues);
     const valueRange = maxValue - minValue;
-    const yMin = Math.floor(minValue - valueRange * 0.1);
+    const paddedMin = Math.floor(minValue - valueRange * 0.1);
+    const yMin = minValue >= 0 ? Math.max(0, paddedMin) : paddedMin; // no negative axis for data that has none
     const yMax = Math.ceil(maxValue + valueRange * 0.1);
 
     // Create scales
@@ -264,7 +294,7 @@ function renderTrendChart(allIndicators, dimension) {
     let svg = `
         <div class="detail-section">
             <h3>${chartTitle}</h3>
-            <svg width="100%" ${compact ? '' : `height="${height}"`} viewBox="0 0 ${width} ${height}" style="max-width: 600px;${compact ? ' height: auto; display: block;' : ''}" id="trend-chart-${dimension.dimension}">
+            <svg width="100%" ${compact ? '' : `height="${height}"`} viewBox="0 0 ${width} ${height}" style="max-width: 600px;${compact ? ' height: auto; display: block;' : ''}" id="trend-chart-${chartKey}">
                 <!-- Y axis -->
                 <line x1="${margin.left}" y1="${margin.top}" x2="${margin.left}" y2="${height - margin.bottom}" stroke="#999" stroke-width="1"/>
                 <!-- X axis -->
@@ -313,11 +343,11 @@ function renderTrendChart(allIndicators, dimension) {
             const y = yScale(point.value);
             const unit = ind.snapshot.unit || '';
             const periodLabel = point.series ? `${point.period} · ${point.series}` : point.period;
-            const dataPointId = `datapoint-${dimension.dimension}-${seriesIndex}-${i}`;
+            const dataPointId = `datapoint-${chartKey}-${seriesIndex}-${i}`;
             svg += `
                 <!-- Larger invisible hit area -->
                 <circle cx="${x}" cy="${y}" r="12" fill="transparent" style="cursor: pointer;"
-                    data-period="${periodLabel}" data-value="${point.value}" data-unit="${unit}" class="chart-hit-area"></circle>
+                    data-period="${periodLabel}" data-value="${point.value}" data-unit="${unit}" data-series="${series.label}" class="chart-hit-area"></circle>
                 <!-- Visible data point -->
                 <circle id="${dataPointId}" cx="${x}" cy="${y}" r="4" fill="${color}" style="pointer-events: none;"></circle>
             `;
@@ -382,7 +412,7 @@ function renderTrendChart(allIndicators, dimension) {
     `;
 
     // Create tooltip and append to body (outside stacking context)
-    const dimName = dimension.dimension;
+    const dimName = chartKey;
     setTimeout(() => {
         // Remove any existing tooltip
         const existingTooltip = document.getElementById('html-tooltip-' + dimName);
@@ -401,7 +431,7 @@ function renderTrendChart(allIndicators, dimension) {
 
         const valueDiv = document.createElement('div');
         valueDiv.id = 'html-tooltip-value-' + dimName;
-        valueDiv.style.cssText = 'color: #4B3F8F; font-size: 15px; font-weight: 700; letter-spacing: -0.02em;';
+        valueDiv.style.cssText = 'white-space: pre-line; color: #4B3F8F; font-size: 15px; font-weight: 700; letter-spacing: -0.02em;';
 
         tooltip.appendChild(periodDiv);
         tooltip.appendChild(valueDiv);
@@ -826,7 +856,7 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
         }
 
         if (baseName === '% of electricity use matched by solar generated in the borough') {
-            return `Solar panels in Lewisham generated the equivalent of 1.1% of the borough's electricity use in 2024, above London's 0.7%. The share has roughly tripled since 2015 as more panels went up. Solar is the only renewable source with published output for Lewisham.`;
+            return `Solar panels in Lewisham generated the equivalent of 1.1% of the borough's electricity use in 2024, above London's 0.7%. The share has roughly tripled since 2015 as more panels went up and electricity use fell. This counts solar only: Lewisham also has a plant that makes electricity by burning waste, but government figures withhold its output. Across the UK, far more comes from renewables: 50.5% of all electricity generated in 2024, more than half of it from wind. There is no target for local solar. Nationally, the government wants at least 95% of Great Britain's electricity generation to come from clean sources, mainly renewables and nuclear, by 2030.`;
         }
 
         if (baseName === 'Household recycling and composting rate') {

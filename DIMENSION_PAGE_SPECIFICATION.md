@@ -1604,6 +1604,19 @@ is our deduction. The fix was to say what the claim rests on ("the strategy's ma
 reason in the map caption. General rule: a bare "appears" leaves the reader guessing; name the basis and
 the reason, and never remove a hedge that is still true.
 
+**A summary makes sense of the page (Energy harvesting, December 2026).** The first version gave each
+indicator a sentence or two in page order. The user said it "reads very duplicative of the page just more
+condensed, rather than a higher level sense making statement". The rewrite opens with one claim
+("Lewisham could get more out of its own energy and waste"), uses a few figures to support it, and ends on
+who gains and where the test lies. General rule: if the summary can be split into one chunk per indicator,
+it is a condensed page; find the claim that joins them.
+
+**Show who has solved it, and what transfers (Energy harvesting, December 2026).** The page said recycling
+is harder in flats and stopped there; the user asked how places with mostly flats manage. Taipei, Seoul
+and Lambeth answered it. English councils generally can't charge households for rubbish collection, so
+the card says Lambeth is the closest model. General rule: pair a local difficulty with places that have
+managed it, and say which lesson could work here.
+
 **Explain a law in full (Energy harvesting, December 2026).** "Finishing the rollout is now a legal
 matter" left the user asking for the legal context, and "whether the rest is collected separately" left
 them asking what it meant. General rule: name the law, who must do what and since when, and end on an

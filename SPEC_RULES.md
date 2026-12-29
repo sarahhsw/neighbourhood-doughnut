@@ -53,6 +53,7 @@ when you're doing something this file doesn't cover.
 - Every fact in the summary must already be in an indicator text; the summary never introduces anything new. [2.1]
 - Open with the finding and its cause, not a slogan ("cleaner than it was, but not clean"). [2.1]
 - A summary gives the overview and the so-what (who can act, what it changes); no data caveats or designation detail. [2.1]
+- The summary makes sense of the page, it isn't a shorter copy: open with one claim that ties the indicators together, use facts only to support it, and end on what would change it. If it runs indicator by indicator, rewrite it. [2.1]
 
 ## Indicator text ("What this measures") [2.2, 2.5]
 
@@ -74,6 +75,7 @@ when you're doing something this file doesn't cover.
 - Describe benefit recipients, health and disability by circumstance in neutral official terms; no "not expected to..." framing or stigmatising survey labels. [2.5]
 - Give an indicator a numeric `threshold` only when a published target covers the same measure and area; it then sets the doughnut bar. Without one, leave it empty and the bar ignores that indicator. Never derive a local target from a national one. [2.6]
 - Don't leave a bare "appears" or "may": say what the claim rests on ("the strategy's maps imply") and give the reason for the doubt in the caption. Don't delete a hedge that is still true. [2.5]
+- When the page says something is hard locally, the research card should show places that have managed it, and say which lessons could legally and practically work here. [3.2]
 - When a card says something is the law, name the law, who must do what, and since when. [3.2]
 - No standalone "Target: X" line or dashed target on charts; weave benchmarks into the text. [2.6]
 - Spell out acronyms. [7]

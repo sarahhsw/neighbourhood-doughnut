@@ -5046,14 +5046,14 @@
         "source_body": "none_found",
         "has_official_target": false
       },
-      "indicator": "% of steeper ground well covered by plants",
+      "indicator": "% of slopes and riverside land well covered by plants",
       "threshold": {
         "value": null,
         "unit": null,
         "description": null
       },
       "snapshot": {
-        "value": 68,
+        "value": 71,
         "unit": "%",
         "year": "2026",
         "date": "satellite images from May to August 2026"
@@ -5061,43 +5061,10 @@
       "status": "descriptive_only",
       "geography_of_data": "ward",
       "source": {
-        "name": "Our calculation from the Environment Agency's laser-scanned height map (2022 edition) and Copernicus Sentinel-2 satellite images (May to August 2026)",
-        "url": "https://environment.data.gov.uk/survey",
-        "accessed": "2026-12-29",
-        "notes": "Slope from the LIDAR Composite Digital Terrain Model 2022 (2 m, averaged to 10 m squares, buildings and trees removed). Steeper means 7 degrees or more, about 1 in 8. Ladywell: 1,906 of 20,465 squares (9.3% of the ward): 68.0% well covered, 24.0% partly, 8.0% little or none. Lewisham: 23,942 squares (7.2%): 67.5%, 22.5%, 10.0%. By place: Hilly Fields 100% (326 squares), Ladywell Fields 99% (69), streets, gardens and smaller green spaces 60% (1,500). Flatter ground in Ladywell: 44.1% well covered. City Hall's 2022 map puts the same steeper ground at 60.3% green in Ladywell and 63.3% in Lewisham. Includes railway cuttings and embankments. Squares without plants are mostly built over, so this is a measure of protection, not of soil being lost; no erosion rate is published for Ladywell. What healthy soil does (food, carbon, water, flooding, wildlife): Environment Agency, The state of the environment: soil (2019), https://www.gov.uk/government/publications/state-of-the-environment. Sensitivity: 75% at a cut-off of 0.45 and 59% at 0.55, within about a point of Lewisham at both. Erosion on contaminated sites and planting: Forest Research, Erosion control, https://www.forestresearch.gov.uk/tools-and-resources/fthr/urban-regeneration-and-greenspace-partnership/benefits-of-greenspace/erosion-control/. Plant cover: median vegetation index (NDVI, from red and near-infrared light) of four clear Sentinel-2 images in 10 m squares: 25 May, 24 June, 29 July and 13 August 2026. 'Well covered' is 0.5 or more, 'partly covered' 0.3 to 0.5, 'little or no cover' under 0.3. Check against City Hall's 2022 green cover map across Lewisham: squares in the three bands average 76%, 33% and 6% green, the two maps agree on whether a square is at least half green 84% of the time, and the satellite share for the whole ward (46.3%) matches City Hall's 46.6%. Grass browned in late summer, so single dates vary: 72%, 76%, 58% and 53% of steeper ground. Computed by data/pipeline/build_area_maps.py. Summer cover only: winter cover is lower where plants die back. "
-      },
-      "confidence": "medium",
-      "community_notes": []
-    },
-    {
-      "ward": "Ladywell",
-      "ward_code": "E05013725",
-      "lens": "local_ecological",
-      "dimension": "erosion_protection",
-      "target": {
-        "text": "No official GLA or UK Government target established for this dimension.",
-        "source_body": "none_found",
-        "has_official_target": false
-      },
-      "indicator": "% of land beside the Ravensbourne well covered by plants",
-      "threshold": {
-        "value": null,
-        "unit": null,
-        "description": null
-      },
-      "snapshot": {
-        "value": 81,
-        "unit": "%",
-        "year": "2026",
-        "date": "satellite images from May to August 2026"
-      },
-      "status": "descriptive_only",
-      "geography_of_data": "ward",
-      "source": {
-        "name": "Our calculation from Copernicus Sentinel-2 satellite images (May to August 2026) and Ordnance Survey's OS Open Rivers",
+        "name": "Our calculation from Copernicus Sentinel-2 satellite images (May to August 2026), the Environment Agency's laser-scanned height map (2022 edition) and Ordnance Survey's OS Open Rivers",
         "url": "https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-data/sentinel-2",
         "accessed": "2026-12-29",
-        "notes": "Land within 20 m of the Ravensbourne's centre line, in 10 m squares. Ladywell: 662 squares, 81.4% well covered, 9.4% partly, 9.2% little or none; Ladywell Fields 98% (398 squares, 60% of the strip), the rest 56% (264). Lewisham: 3,405 squares, 58.9%, 18.4%, 22.8%. Within 10 m: 86.2% against 64.7%. City Hall's 2022 map gives 73.4% green against 56.6%. The strip includes the water itself where it is wide. Plant cover: median vegetation index (NDVI, from red and near-infrared light) of four clear Sentinel-2 images in 10 m squares: 25 May, 24 June, 29 July and 13 August 2026. 'Well covered' is 0.5 or more, 'partly covered' 0.3 to 0.5, 'little or no cover' under 0.3. Check against City Hall's 2022 green cover map across Lewisham: squares in the three bands average 76%, 33% and 6% green, the two maps agree on whether a square is at least half green 84% of the time, and the satellite share for the whole ward (46.3%) matches City Hall's 46.6%. Grass browned in late summer, so single dates vary: 72%, 76%, 58% and 53% of steeper ground. Computed by data/pipeline/build_area_maps.py. Summer cover only: winter cover is lower where plants die back. "
+        "notes": "One measure since December 2026 (user request), replacing separate slope and riverside indicators. Counts 10 m squares that are 7 degrees or steeper (about 1 in 8), or within 20 m of the Ravensbourne's centre line, or both; squares that are both count once. Ladywell: 2,482 squares (12.1% of the ward): 71.2% well covered, 20.6% partly, 8.1% little or none. Lewisham: 26,899 squares (8.1%): 66.3%, 22.1%, 11.5%. By place: Hilly Fields 100% (326 squares), Ladywell Fields 98% (415), streets, gardens and smaller green spaces 59% (1,730). Parts: steeper ground 68.0% in Ladywell (1,906 squares) and 67.5% in Lewisham (23,942); riverside 81.4% (662) and 58.9% (3,405); both at once, 86 squares in Ladywell. So the lead over Lewisham comes from the riverside, not the slopes. Sensitivity: 78% (Lewisham 73%) at a cut-off of 0.45, 63% (59%) at 0.55. Slope from the LIDAR Composite Digital Terrain Model 2022, https://environment.data.gov.uk/survey (2 m, averaged to 10 m squares, buildings and trees removed); includes railway cuttings and embankments. The riverside strip includes the water itself where it is wide. Squares without plants are mostly built over, so this is a measure of protection, not of soil being lost; no erosion rate is published for Ladywell. What healthy soil does: Environment Agency, The state of the environment: soil (2019), https://www.gov.uk/government/publications/state-of-the-environment. Plant cover: median vegetation index (NDVI, from red and near-infrared light) of four clear Sentinel-2 images in 10 m squares: 25 May, 24 June, 29 July and 13 August 2026. 'Well covered' is 0.5 or more, 'partly covered' 0.3 to 0.5, 'little or no cover' under 0.3. Check against City Hall's 2022 green cover map across Lewisham: squares in the three bands average 76%, 33% and 6% green, the two maps agree on whether a square is at least half green 84% of the time, and the satellite share for the whole ward (46.3%) matches City Hall's 46.6%. Grass browned in late summer, so single dates vary: 72%, 76%, 58% and 53% of steeper ground alone. Computed by data/pipeline/build_area_maps.py. Summer cover only: winter cover is lower where plants die back. "
       },
       "confidence": "medium",
       "community_notes": []
@@ -5130,11 +5097,11 @@
         "name": "Lewisham Council's brownfield land register, via the government's Planning Data platform",
         "url": "https://www.planning.data.gov.uk/dataset/brownfield-land",
         "accessed": "2026-12-29",
-        "notes": "The council's own register file, as collected by planning.data.gov.uk, entries with no end date whose point falls in the ONS ward boundary: 7 sites, 1.53 ha of 204.7 ha (0.75%), up to 195 net homes, 102 of them at PLACE/Ladywell. 2 are marked as approved; 3 permissions have lapsed and 2 sites are Local Plan allocations. Lewisham: 167 sites, 116.6 ha of 3,518 ha (3.3%); 4 have no area given. The platform's combined file is not used: it still shows completed sites as current (such as 93-99 Ladywell Road and 70-70a Loampit Hill). The register covers sites of at least 0.25 ha or able to take at least five homes, judged suitable for housing, so it is not a list of all brownfield land, and it does not say which sites are polluted. No time series: past editions are only partly kept. Soil sealing, industrial contamination: Environment Agency, The state of the environment: soil (2019). Local Plan (adopted July 2025), paragraph 3.26 and Policy SD11 (ground conditions). Contaminated land: the council's land quality searches page (https://lewisham.gov.uk/myservices/environment/contaminated-land/land-quality-searches) says its contaminated land register has no entries; read in a browser on 29 December 2026, as the site blocks automated access. The register records formal action under Part 2A of the Environmental Protection Act 1990, such as remediation notices and special site designations, so land with lesser or uninvestigated pollution would not appear."
+        "notes": "The council's own register file, as collected by planning.data.gov.uk, entries with no end date whose point falls in the ONS ward boundary: 7 sites, 1.53 ha of 204.7 ha (0.75%), up to 195 net homes, 102 of them at PLACE/Ladywell. 2 are marked as approved; 3 permissions have lapsed and 2 sites are Local Plan allocations. Lewisham: 167 sites, 116.6 ha of 3,518 ha (3.3%); 4 have no area given. The platform's combined file is not used: it still shows completed sites as current (such as 93-99 Ladywell Road and 70-70a Loampit Hill). The register covers sites of at least 0.25 ha or able to take at least five homes, judged suitable for housing, so it is not a list of all brownfield land, and it does not say which sites are polluted. No time series: past editions are only partly kept. Soil sealing, industrial contamination: Environment Agency, The state of the environment: soil (2019). Local Plan (adopted July 2025), paragraph 3.26 and Policy SD11 (ground conditions). Contaminated land is not mentioned on the page, because the register is empty (user request, December 2026): the council's land quality searches page (https://lewisham.gov.uk/myservices/environment/contaminated-land/land-quality-searches) says its contaminated land register has no entries; read in a browser on 29 December 2026, as the site blocks automated access. The register records formal action under Part 2A of the Environmental Protection Act 1990, such as remediation notices and special site designations, so land with lesser or uninvestigated pollution would not appear."
       },
       "confidence": "medium",
       "community_notes": []
     }
   ],
-  "generated_at": "2026-12-29T14:46:27+00:00"
+  "generated_at": "2026-12-29T14:50:37+00:00"
 }

@@ -849,7 +849,7 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
 
         // Local ecological: biodiversity support
         if (baseName === '% of land identified for nature recovery (London Local Nature Recovery Strategy)') {
-            return `London's first Local Nature Recovery Strategy, published by the Greater London Authority in March 2026, marks 26.5% of Ladywell's land as a place where nature could be restored, by changing how land is managed or creating new habitat, against 19.5% of Lewisham and 28.4% of London. Most of it in Ladywell is parks and open spaces; woodland, floodplain, lowland meadow, rivers, ponds, scrub and urban mosaic habitat are also flagged. Local planning authorities must take the strategy into account when deciding applications, and it is meant to steer money for nature, including from developers, towards these places.`;
+            return `London's first Local Nature Recovery Strategy, published by the Greater London Authority in March 2026, marks 26.5% of Ladywell's land as a place where nature could be restored, by changing how land is managed or creating new habitat, against 19.5% of Lewisham and 28.4% of London. Most of it in Ladywell is parks and open spaces; woodland, floodplain, lowland meadow, rivers, ponds, scrub and urban mosaic habitat are also flagged. Almost all of it, including Ladywell Fields, Hilly Fields, Lewisham Park and the cemeteries, appears to be already counted as important for nature, so most of the opportunity lies within existing sites. Councils must take the strategy into account when deciding planning applications, and it is meant to steer money for nature, including from developers, towards these places.`;
         }
 
         // Local ecological: energy harvesting
@@ -965,7 +965,7 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                     { name: 'Lewisham Reduction and Recycling Plan - London Datastore (plan and annual updates)', url: 'https://data.london.gov.uk/dataset/lewisham-reduction-and-recycling-plan-ex4rm' },
                     { name: 'Simpler Recycling: household recycling in England - Department for Environment, Food and Rural Affairs', url: 'https://www.gov.uk/guidance/simpler-recycling-household-recycling-in-england' }
                 ],
-                summary: `<p>Lewisham's Reduction and Recycling Plan, drawn up for the Mayor of London, covered 2023 to 2025 and was later extended to 2026. It says recycling is harder for residents in flats, and that Lewisham has a high proportion of flats. It aimed to raise household recycling from 27% to 40% by 2024/25 and cut leftover rubbish per household by about a fifth. Its main action was extending separate food waste collections, already offered on kerbside rounds, to estates, other flats, then flats above shops, so less is burned. The council's November 2025 update reported that 30% of flats on communal collections had a food waste collection in 2023/24, and expected to reach all of them by April 2026, but flats above shops were delayed by limited resources and budgets. In 2024/25 the recycling rate reached 27.2% and leftover rubbish 502 kg per household, so both targets were missed. Since March 2026, the law has required weekly food waste collections from most homes in England.</p>`
+                summary: `<p>Lewisham's Reduction and Recycling Plan, drawn up for the Mayor of London, first covered 2023 to 2025; its latest update runs to 2026. It says recycling is harder for residents in flats, and that Lewisham has a high proportion of flats. It aimed to raise household recycling from 27% to 40% by 2024/25 and cut leftover rubbish per household by about a fifth. Its main action was extending separate food waste collections, already offered on kerbside rounds, to estates, other flats, then flats above shops, so less is burned. The council's November 2025 update reported that 30% of flats on communal collections had a food waste collection in 2023/24, and expected to reach all of them by April 2026, but flats above shops were delayed by limited resources and budgets. In 2024/25 the recycling rate reached 27.2% and leftover rubbish 502 kg per household, so both targets were missed. Since March 2026, the law has required weekly food waste collections from most homes in England.</p>`
             }, {
                 title: 'Local Power Plan: community-owned clean energy',
                 year: 'February 2026',
@@ -1053,7 +1053,7 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                     { name: 'Environmental and economic implications of recovering resources from food waste in a circular economy - Slorach et al., Science of the Total Environment (2019)', url: 'https://doi.org/10.1016/j.scitotenv.2019.07.322' },
                     { name: 'Taking stock of the local impacts of community owned renewable energy - Berka and Creamer, Renewable and Sustainable Energy Reviews (2017)', url: 'https://doi.org/10.1016/j.rser.2017.10.050' }
                 ],
-                summary: `<p>Research on solar, food waste and community ownership shows where local energy helps, and where its limits are. On solar, a 2021 global study found the UK among the costliest countries for generating electricity from rooftops, at about $251 per megawatt-hour against $66 in India. On food waste, a 2019 UK study found that anaerobic digestion, where microbes in sealed tanks turn scraps into gas, produces 50% more electricity per tonne than burning them. It also had the lowest impact on 13 of 19 environmental measures, though it releases more particle pollution than current treatment; composting in enclosed vessels did worst overall. Preventing avoidable food waste would cut emissions far more than any of these treatments. On ownership, a 2017 review of community energy in the UK found strong evidence that it can raise local support for renewables, but little consistent evidence of other direct benefits. The biggest local gains seemed to come later, when projects invested their income in the community.</p>`
+                summary: `<p>A 2021 global study found the UK among the costliest countries for generating electricity from rooftops, at about $251 per megawatt-hour against $66 in India. On food waste, a 2019 UK study found that anaerobic digestion, where microbes in sealed tanks turn scraps into gas, produces 50% more electricity per tonne than burning them. It also had the lowest impact on 13 of 19 environmental measures, though it releases more particle pollution than current treatment; composting in enclosed vessels did worst overall. Preventing avoidable food waste would cut emissions far more than any of these treatments. On ownership, a 2017 review of community energy in the UK found strong evidence that it can raise local support for renewables, but little consistent evidence of other direct benefits. The biggest local gains seemed to come later, when projects invested their income in the community.</p>`
             },
             air_quality_regulation: {
                 title: 'Perspectives from global air quality research',
@@ -2023,6 +2023,8 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
         // (renderHeatVulnerabilityMap, called below after container.innerHTML is set).
         if (baseName === 'Neighbourhoods in the most heat-vulnerable fifth of England') {
             html += '<div class="detail-section"><div id="heat-vulnerability-map"></div></div>';
+        } else if (baseName === '% of land identified for nature recovery (London Local Nature Recovery Strategy)') {
+            html += '<div class="detail-section"><div id="nature-recovery-map"></div></div>';
         } else {
             html += renderTrendChart(indicators, firstIndicator);
             if (firstIndicator.breakdown) html += renderBreakdownChart(firstIndicator);
@@ -2157,6 +2159,56 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
     attachMarkTooltips(container);
     if (document.getElementById('heat-vulnerability-map')) {
         renderHeatVulnerabilityMap();
+    }
+    if (document.getElementById('nature-recovery-map')) {
+        renderNatureRecoveryMap();
+    }
+}
+
+// Data: data/pipeline/build_nature_recovery_map.py. APIB = Areas of Particular Importance for
+// Biodiversity; ACB = Areas that Could Become of particular importance.
+const NATURE_MAP_KINDS = {
+    important: { fill: '#17692C', stroke: '#FFFFFF', label: 'Already important for nature', official: 'Areas of Particular Importance for Biodiversity (APIBs)' },
+    could: { fill: '#E07B1A', stroke: '#7A3E05', label: 'Could become important for nature', official: 'Areas that Could Become of Particular Importance (ACBs)' }
+};
+
+async function renderNatureRecoveryMap() {
+    const container = document.getElementById('nature-recovery-map');
+    if (!container) return;
+    try {
+        const response = await fetch('data/ladywell_nature_recovery_map.json?v=' + Date.now());
+        const data = await response.json();
+
+        // Land outside the ward is faded and has no tooltip; the ward outline sits above it.
+        const outside = data.areas.filter(a => !a.inside).map(a =>
+            `<path d="${a.path}" fill="${NATURE_MAP_KINDS[a.kind].fill}" fill-rule="evenodd" opacity="0.3"/>`
+        ).join('');
+        const inside = data.areas.filter(a => a.inside).map(a => {
+            const kind = NATURE_MAP_KINDS[a.kind];
+            return `<path class="mark-tip" tabindex="0" role="img" aria-label="${a.name}. ${kind.label}." data-tip-title="${a.name}" data-tip-rows="" d="${a.path}" fill="${kind.fill}" fill-rule="evenodd" stroke="${kind.stroke}" stroke-width="0.8"/>`;
+        }).join('');
+        const legend = Object.values(NATURE_MAP_KINDS).map(k => `
+            <div style="display:flex; gap:8px; align-items:flex-start; margin-top:6px;">
+                <span style="flex:none; width:14px; height:14px; margin-top:2px; border-radius:3px; background:${k.fill}; border:1px solid ${k.stroke};"></span>
+                <span><strong>${k.label}</strong><br><span style="opacity:0.7;">${k.official}</span></span>
+            </div>`).join('');
+
+        container.innerHTML = `
+            <h3>Where nature could recover in Ladywell</h3>
+            <svg viewBox="${data.viewBox}" style="width:100%; max-width:480px; height:auto; display:block; background:#E4DCCB; border-radius:4px;">
+                <path d="${data.wardPath}" fill="#FBF6EA"/>
+                ${outside}
+                <path d="${data.riverPath}" fill="none" stroke="#7FB3D5" stroke-width="2" stroke-linecap="round"/>
+                ${inside}
+                <path d="${data.wardPath}" fill="none" stroke="#3A3A3A" stroke-width="1.6" pointer-events="none"/>
+            </svg>
+            <div style="font-size:12.5px; max-width:480px; margin-top:10px;">${legend}</div>
+            <p style="font-size:12.5px; opacity:0.7; margin-top:8px; max-width:480px;">Ladywell is outlined, with the Ravensbourne in blue. Hover over or tap an area to see its name. The open data leaves out local wildlife sites, so the green areas are worked out from the strategy's other layers and may miss some places.</p>
+        `;
+        attachMarkTooltips(container);
+    } catch (e) {
+        console.log('Could not load nature recovery map:', e);
+        container.innerHTML = '';
     }
 }
 

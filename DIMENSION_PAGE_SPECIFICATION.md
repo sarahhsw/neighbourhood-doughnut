@@ -1558,6 +1558,13 @@ places.
 The user then pointed out that the benefits listed missed grid congestion and lower bills. When asked for
 the benefits of something, check the list covers the system, bills and community before trimming to fit.
 
+**Map land-based indicators (Biodiversity, December 2026).** The nature recovery indicator showed one
+percentage. The user asked for a map like the heat one, separating APIBs from ACBs. The open APIB file
+shows nothing in Ladywell because local wildlife sites are left out, which would have read as "nothing
+here matters"; the metadata showed ACBs were made by cutting out every APIB, so the difference reveals
+them. General rule: read the metadata before mapping an empty layer, and say on the map if a category
+is inferred.
+
 **A research card covers the dimension, and a plan near its end date needs a successor check (Energy
 harvesting, December 2026).** The card was "Perspectives from global solar research" on a page also
 about recycling and local ownership; the user asked why it was limited to solar. It now takes one

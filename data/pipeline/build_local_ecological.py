@@ -201,7 +201,9 @@ def build_biodiversity_support():
                 "Areas of Particular Importance for Biodiversity (APIB) in the open layer cover 0% of Ladywell (3.2% of Lewisham, "
                 "6.2% of London), but the open layer includes only nationally designated sites, Local Nature Reserves and ancient "
                 "woodland: Local Wildlife Sites (SINCs) are excluded for licensing reasons (GiGL metadata, 7 April 2026), so local "
-                "sites in Ladywell are not counted. The 'Areas that could become of particular importance' layer covers 1.9 ha (0.9%). "
+                "sites in Ladywell are not counted. The 'Areas that could become of particular importance' (ACB) layer covers 1.9 ha (0.9%). "
+                "GiGL made the ACB layer from the potential measures minus APIBs; we infer this was the full APIB layer, with confirmed and proposed Local Wildlife Sites, so 52.0 ha "
+                "(96%) is treated as APIB already (build_nature_recovery_map.py); the inference is not confirmed site by site. "
                 "Potential measure locations are opportunities, not designations."
             ),
         ),

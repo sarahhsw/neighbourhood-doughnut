@@ -947,7 +947,13 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                     { name: 'Lewisham Local Plan - Green infrastructure chapter (Regulation 19 pre-submission version, 2023)', url: 'https://consultation.lewisham.gov.uk/planning/reg19consultation/user_uploads/green-infrastructure-chapter.pdf' },
                     { name: 'Adopted Lewisham Local Plan 2020-2040 - planning.data.gov.uk record', url: 'https://www.planning.data.gov.uk/entity/3801532' }
                 ],
-                summary: `<p>Lewisham's Local Plan, adopted in July 2025, sets the planning rules for new development until 2040. Its pre-submission text treats trees as part of the borough's urban forest and notes that many of them grow in private gardens, where the council has limited control. In its pre-submission (Regulation 19) version of 2023, the plan's urban greening policy requires major developments to reach the London Plan's Urban Greening Factor, a score for the amount and quality of greening on a site, unless shown not to be feasible: 0.4 for mainly residential schemes and 0.3 for commercial ones. Developments must keep existing trees where possible, plant more, especially in streets and town centres, and replace trees that can't be kept; the council will refuse the removal of protected trees. Major schemes must show they have looked at green roofs and walls.</p>`
+                summary: `<p>Lewisham's Local Plan, adopted in July 2025, sets the planning rules for new development until 2040. The 2023 pre-submission version, which may have changed on adoption, treats trees as part of an urban forest, many of them in private gardens where the council has limited control. It asks developers to:</p>
+                    <ul>
+                        <li><strong>Keep and replace trees</strong> - existing trees must stay where possible, and any that can't be kept must be replaced. The council will refuse the removal of protected trees.</li>
+                        <li><strong>Plant more</strong> - new trees should go especially in streets and town centres.</li>
+                        <li><strong>Meet a greening score</strong> - major developments must reach the London Plan's Urban Greening Factor, which scores the amount and quality of greening on a site, unless shown not to be feasible: 0.4 for mainly residential schemes and 0.3 for commercial ones.</li>
+                        <li><strong>Consider roofs and walls</strong> - major schemes must show they have looked at green roofs and walls.</li>
+                    </ul>`
             }];
         }
 
@@ -1014,7 +1020,14 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                 title: 'Lewisham Air Quality Action Plan 2022-2027',
                 year: '2022-2027',
                 url: 'https://airquality.lewisham.gov.uk/uploads/reports/air-quality-action-plan-2022-2027-67ab7e945e046781227819.pdf',
-                summary: `<p>Lewisham's Air Quality Action Plan, approved in July 2022, sets out what the council will do about air pollution until 2027, with progress reported each year. It replaced a 2016-2021 plan whose priorities were cutting car use, reducing children's exposure, including anti-idling work at schools, and cleaner deliveries and construction. The new plan lists ten priorities, the first being public health awareness: promoting the Mayor's pollution alerts and the Lewisham app to GPs, care homes, nurseries and people with asthma or lung disease. Others cover schools, emissions from new developments, electric vehicle charging, walking and cycling, construction, energy-efficiency retrofits, car-free days, a cleaner council fleet and smoke control zones.</p>`
+                summary: `<p>Lewisham's Air Quality Action Plan, approved in July 2022, sets out what the council will do about air pollution until 2027. Its ten priorities include:</p>
+                    <ul>
+                        <li><strong>Warning people most at risk</strong> - this comes first, by promoting the Mayor's pollution alerts and the Lewisham app to GPs, care homes, nurseries and people with asthma or lung disease.</li>
+                        <li><strong>Cleaner travel</strong> - it supports walking, cycling, car-free days and electric vehicle charging, and a cleaner council fleet.</li>
+                        <li><strong>Cleaner building</strong> - it aims to cut emissions from new developments and construction, and to retrofit homes and workplaces to use less energy.</li>
+                        <li><strong>Schools and smoke</strong> - it covers air quality around schools, and smoke control zones.</li>
+                    </ul>
+                    <p>It replaced a 2016-2021 plan that focused on car use, children's exposure, and deliveries and construction. Progress is reported each year.</p>`
             }];
         }
 
@@ -1026,7 +1039,13 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                     { name: 'Climate Emergency Action Plan 2024 - Lewisham Council (copy held in mySociety\'s database of council climate plans)', url: 'https://cape.mysociety.org/media/data/plans/london-borough-of-lewisham-68e3182.pdf' },
                     { name: 'South London council approves £470m retrofit strategy - Inside Housing (March 2025)', url: 'https://www.insidehousing.co.uk/news/south-london-council-approves-470m-retrofit-strategy-91039' }
                 ],
-                summary: `<p>Lewisham Council declared a climate emergency in 2019 and approved a plan to tackle it in 2020. The 2024 edition keeps the ambition of a net zero borough by 2030. The council's own operations produce only about 2% of the borough's direct emissions and its housing another 5%, so most of the change depends on residents, businesses, the Mayor of London and national government. The plan committed the council to inspecting shared rented homes for cold, helping low-income residents cut heating costs, using its Local Plan to make new buildings net zero, and closing more roads outside schools at drop-off and pick-up times. To cope with a changing climate, it promised more trees, shade on council land and drainage that soaks up rain. Paying for it is harder. In March 2025 the council put the cost of fully decarbonising its own 19,000 homes at £470 million, and approved a draft strategy to do this in phases without committing to meet the full cost.</p>`
+                summary: `<p>Lewisham Council declared a climate emergency in 2019. Its action plan, in its 2024 edition, aims for a net zero borough by 2030. The council's own operations produce only about 2% of the borough's direct emissions and its housing another 5%, so most of the change depends on residents, businesses, the Mayor of London and national government. The plan promised:</p>
+                    <ul>
+                        <li><strong>Warmer, cheaper homes</strong> - inspecting shared rented homes for cold, and helping low-income residents cut heating costs.</li>
+                        <li><strong>Cleaner building and travel</strong> - using the Local Plan to make new buildings net zero, and closing more roads outside schools at drop-off and pick-up times.</li>
+                        <li><strong>Preparing for heat and floods</strong> - more trees, shade on council land and drainage that soaks up rain.</li>
+                    </ul>
+                    <p>Paying for it is harder. In March 2025 the council put the cost of fully decarbonising its own 19,000 homes at £470 million, and approved a draft strategy to do it in phases, without committing to meet the full cost.</p>`
             }, {
                 title: 'Heat Ready London: the capital\'s first heat plan',
                 year: 'June 2026',
@@ -1034,7 +1053,13 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                     { name: 'Getting London heat ready - Mete Çoban, Deputy Mayor of London for Environment and Energy (Green Alliance, September 2026)', url: 'https://greenallianceblog.org.uk/2026/09/08/getting-london-heat-ready-how-were-building-a-fairer-and-more-resilient-city/' },
                     { name: 'London mayor unveils capital\'s first heat plan - Hackney Citizen (June 2026)', url: 'https://www.hackneycitizen.co.uk/2026/06/25/sadiq-khan-heat-ready-london-plan/' }
                 ],
-                summary: `<p>Heat Ready London, published in June 2026 by the Mayor of London with London Councils, aims to move the city from reacting to each heatwave as a one-off emergency to preparing for hotter summers. Around one million London homes may be at high risk of overheating. The plan's main measures include retrofitting the homes most at risk, widening access to cool spaces and public drinking water, planting more trees, and making it easier to swim safely and spend time by water. The Deputy Mayor for environment presents it as a matter of fairness: Londoners on lower incomes often face the greatest risks, and some people go home to homes that trap heat long into the night. The Green Party's environment lead on the London Assembly welcomed the plan but said it lacks the funding and timelines needed. It is a framework for councils, health services, businesses and others to act on together, so what changes locally depends on them.</p>`
+                summary: `<p>Around one million London homes may be at high risk of overheating. Heat Ready London, published in June 2026 by the Mayor of London with London Councils, aims to prepare the city for hotter summers instead of treating each heatwave as a one-off emergency. Its main measures include:</p>
+                    <ul>
+                        <li><strong>Cooler homes</strong> - retrofitting those most at risk.</li>
+                        <li><strong>Places to cool down</strong> - widening access to cool spaces, drinking water and safe swimming.</li>
+                        <li><strong>Greener streets</strong> - planting more trees.</li>
+                    </ul>
+                    <p>The Deputy Mayor for environment presents it as a matter of fairness, because Londoners on lower incomes often face the greatest risks. The Green Party's environment lead on the London Assembly welcomed the plan but said it lacks the funding and timelines needed. It relies on councils, health services, businesses and others acting together, so what changes locally depends on them.</p>`
             }];
         }
 
@@ -1046,7 +1071,12 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                     { name: 'Lewisham Local Plan - Green infrastructure chapter (Regulation 19 pre-submission version, 2023)', url: 'https://consultation.lewisham.gov.uk/planning/reg19consultation/user_uploads/green-infrastructure-chapter.pdf' },
                     { name: 'Adopted Lewisham Local Plan 2020-2040 - planning.data.gov.uk record', url: 'https://www.planning.data.gov.uk/entity/3801532' }
                 ],
-                summary: `<p>Lewisham's Local Plan, adopted in July 2025, protects the borough's open spaces from development. In its pre-submission (Regulation 19) version of 2023, which may have changed on adoption, the plan's open space policy gives Metropolitan Open Land and Local Green Space the same protection as Green Belt. It allows the loss of strategic open space only in exceptional cases, such as replacement nearby of at least the same amount and better quality. Neighbourhood open space can be reshaped only with no net loss; a net loss is allowed only for a wider public benefit, keeping the loss to a minimum. Major developments must include new publicly accessible open space where feasible, favouring green space, especially where access is poor, or pay towards it elsewhere.</p>`
+                summary: `<p>Lewisham's Local Plan, adopted in July 2025, protects the borough's open spaces from development. The 2023 pre-submission version, which may have changed on adoption, sets different rules for:</p>
+                    <ul>
+                        <li><strong>Spaces with the strongest protection</strong> - Metropolitan Open Land and Local Green Space get the same protection as Green Belt. Strategic open space can be lost only in exceptional cases, such as replacement nearby of at least the same amount and better quality.</li>
+                        <li><strong>Neighbourhood spaces</strong> - these can be reshaped only with no net loss, unless there is a wider public benefit and the loss is kept to a minimum.</li>
+                        <li><strong>New developments</strong> - major schemes must include new public open space where feasible, favouring green space, especially where access is poor, or pay towards it elsewhere.</li>
+                    </ul>`
             }];
         }
 
@@ -1062,7 +1092,14 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                     { name: 'New data to drive action to improve England\'s rivers and lakes - Environment Agency (August 2026)', url: 'https://www.gov.uk/government/news/new-data-to-drive-action-to-improve-englands-rivers-and-lakes' },
                     { name: 'State of the water environment indicator B3: supporting evidence - Environment Agency (May 2025)', url: 'https://www.gov.uk/government/publications/state-of-the-water-environment-indicator-b3-supporting-evidence/state-of-the-water-environment-indicator-b3-supporting-evidence' }
                 ],
-                summary: `<p>A river's health reflects how its whole catchment uses and drains water. In the Environment Agency's 2025 classification, published in August 2026, only 14.3% of England's surface waters reached good ecological status. Its earlier evidence named agriculture and the water industry, through sewage and wastewater, as the sectors affecting most water bodies, at 45% and 44%, with towns, cities and transport affecting 18%. It also notes that many lowland rivers have been straightened, dredged or enclosed in culverts, to drain farmland, reduce flood risk and make space for homes and roads. The Ravensbourne's shortfall from good status is shared by most English waters.</p>`
+                summary: `<p>A river's health reflects how the land around it uses and drains water. Only 14.3% of England's surface waters reached good ecological status in the Environment Agency's 2025 classification. Its earlier evidence names what holds them back:</p>
+                    <ul>
+                        <li><strong>Farming</strong> - it affects 45% of water bodies.</li>
+                        <li><strong>Sewage and wastewater</strong> - the water industry affects 44%.</li>
+                        <li><strong>Towns, cities and transport</strong> - these affect 18%.</li>
+                        <li><strong>Reshaped rivers</strong> - many lowland rivers have been straightened, dredged or enclosed in culverts, to drain farmland, reduce flood risk and make space for homes and roads.</li>
+                    </ul>
+                    <p>The Ravensbourne's shortfall from good status is shared by most English waters.</p>`
             },
             carbon_sequestration: {
                 title: 'Perspectives from global urban forest research',
@@ -1105,14 +1142,16 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                     { name: 'Cooling cities through urban green infrastructure: a health impact assessment of European cities - Iungman et al., The Lancet (2023)', url: 'https://doi.org/10.1016/S0140-6736(22)02585-5' },
                     { name: 'The role of urban trees in reducing land surface temperatures in European cities - Schwaab et al., Nature Communications (2021)', url: 'https://www.nature.com/articles/s41467-021-26768-w' }
                 ],
-                summary: `<p>High temperatures harm health and cause early deaths, and cities trap heat. A study of 93 European cities, published in The Lancet in 2023, estimated that urban heat raised summer temperatures by 1.5°C on average in 2015. It linked that extra heat to about 6,700 early deaths, around 4% of all summer deaths. Raising tree cover to 30% would have cooled those cities by 0.4°C on average and prevented about 2,600 of those deaths. A satellite study of 293 European cities, in Nature Communications in 2021, found that in Central Europe areas covered by trees had summer surface temperatures 8 to 12°C lower than dense built-up areas, and that grass and other treeless green space cooled two to four times less than trees.</p>`
+                summary: `<p>Trees cool cities, and that can save lives. Built-up areas trap heat, and high temperatures cause early deaths. A 2023 study of 93 European cities in The Lancet linked the extra heat that cities create to about 6,700 early deaths in the summer of 2015, around 4% of all summer deaths.</p>
+                    <p>Raising tree cover to 30% would have cooled those cities by 0.4°C on average and prevented about 2,600 of those deaths, the study estimated. Grass helps less: a 2021 satellite study of 293 European cities, in Nature Communications, found that green space without trees cooled surfaces two to four times less than trees did.</p>`
             },
             wellbeing: {
                 title: 'Perspectives from global nature and health research',
                 sources: [
                     { name: 'Spending at least 120 minutes a week in nature is associated with good health and wellbeing - White et al., Scientific Reports (2019)', url: 'https://www.nature.com/articles/s41598-019-44097-3' }
                 ],
-                summary: `<p>Time in natural environments can benefit health and wellbeing. A study of nearly 20,000 people in England, published in Scientific Reports in 2019, found that people who spent at least two hours a week in nature were significantly more likely to report good health and high wellbeing than those who spent none, with the benefit levelling off at about three to five hours. It made no difference whether the two hours came in one long visit or several short ones, and the pattern held for older adults and people with long-term health conditions. The link held after allowing for how much green space surrounded people's homes.</p>`
+                summary: `<p>People who spend two hours a week in nature tend to report better health and wellbeing. A study of nearly 20,000 people in England, published in Scientific Reports in 2019, found that people who spent at least that long were significantly more likely to report good health and high wellbeing than those who spent none. The benefit levelled off at about three to five hours.</p>
+                    <p>It made no difference whether the time came in one long visit or several short ones, and the pattern held for older adults and people with long-term health conditions. How green people's own neighbourhood was did not explain the link.</p>`
             }
         };
         if (ECO_RESEARCH[dimensionName]) {
@@ -1210,19 +1249,34 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                         { name: 'Lewisham Food Justice Action Plan - Update Report (Health & Wellbeing Board)', url: 'https://lewisham.moderngov.co.uk/documents/s123350/6%20Food%20Justice%20action%20plan%20update%20REPORT.pdf' },
                         { name: 'Lewisham Health & Wellbeing Strategy 2025-2030', url: 'https://lewisham.gov.uk/-/media/mayor-and-council/about-us/strategies/health-and-wellbeing-strategy-2025-2030.pdf' }
                     ],
-                    summary: `<p>Lewisham launched its Food Justice Action Plan in April 2023 as food bank demand rose sharply after the pandemic and into the cost-of-living crisis, and has since become a Sustainable Food Places Silver Award borough and passed a motion to become a "Right to Food" borough. Its Community Food Justice Grants funded 19 local organisations reaching over 20,000 people between April 2023 and March 2025, with a further funding round in November 2025 bringing the total to 31 organisations; the programme - now funded to April 2027 - sits formally under the council's Whole Systems Approach to Obesity as part of the wider food environment.</p>`
+                    summary: `<p>Lewisham launched its Food Justice Action Plan in April 2023, as food bank demand rose sharply after the pandemic and into the cost-of-living crisis. Since then:</p>
+                    <ul>
+                        <li><strong>Grants</strong> - Community Food Justice Grants funded 19 local organisations, reaching over 20,000 people between April 2023 and March 2025. A further round in November 2025 brought the total to 31.</li>
+                        <li><strong>Recognition</strong> - Lewisham won a Sustainable Food Places Silver Award.</li>
+                        <li><strong>Commitment</strong> - it passed a motion to become a "Right to Food" borough.</li>
+                    </ul>
+                    <p>The programme is funded to April 2027. It is part of the council's work on obesity, which includes the food available around people.</p>`
                 },
                 {
                     title: 'Lewisham Whole Systems Approach to Obesity and weight management medication',
                     year: '2026',
                     url: 'https://lewisham.moderngov.co.uk/documents/s123840/06b.%20Systems%20Approach%20to%20Obesity%20and%20weight%20management%20medication.pdf',
-                    summary: `<p>Lewisham's Whole Systems Approach to Obesity (WSAO), running since 2016, is the council's system-wide response to a borough where 21.8% of Reception children and 39% of Year 6 children carry excess weight, and where obesity-related hospital admissions run three times the national rate (62 vs 20 per 100,000, 2019-20). Its most recent focus is integrating new weight-loss medications (Wegovy, Mounjaro) into wider prevention work rather than a standalone fix - both are limited to patients with a BMI over 35 and a weight-related condition, referred through specialist NHS services, since unsupported use tends to see weight regained within two years of stopping. The council frames type 2 diabetes prevention as a direct benefit of this work.</p>`
+                    summary: `<p>In Lewisham, 21.8% of Reception children and 39% of Year 6 children carry excess weight. In 2019-20, obesity-related hospital admissions ran at three times the national rate. The council's Whole Systems Approach to Obesity, running since 2016, brings services together to respond. Its latest focus is new weight-loss medicines, Wegovy and Mounjaro:</p>
+                    <ul>
+                        <li><strong>Who can get them on the NHS</strong> - they are limited to patients with a body mass index over 35 and a weight-related condition, referred through specialist NHS services.</li>
+                        <li><strong>Why support matters</strong> - without it, people tend to regain weight within two years of stopping.</li>
+                        <li><strong>Where they fit</strong> - the council wants them to be part of wider prevention, not a fix on their own.</li>
+                    </ul>
+                    <p>It sees preventing type 2 diabetes as a direct benefit of this work.</p>`
                 },
                 {
                     title: 'Perspectives from global food research',
-                    summary: `<p>On food insecurity, research from bodies like the UN Food and Agriculture Organization finds that in high-income countries, insecurity is overwhelmingly an income/access problem rather than a food-availability one - food banks treat the symptom, while income support treats the cause. On diet quality, an emerging body of nutrition research, built around the NOVA classification system developed at the University of São Paulo and already written into Brazil's and Uruguay's national dietary guidelines, links ultra-processed food consumption to poor health outcomes independent of a food's individual nutrient content - though critics argue NOVA's categories are too broad and the mostly observational evidence can't yet prove processing itself, rather than a food's fat, sugar or salt content, is what causes harm. Packaged, industrially formulated products still make up more than half of UK dietary energy intake. Both strands point toward food-system fixes over individual willpower: the World Cancer Research Fund's "NOURISHING" framework proposes fiscal tools like sugar taxes, marketing restrictions, reformulation targets and food labelling.</p>`,
+                    summary: `<p>Research suggests that eating well depends more on money and on what is on sale than on willpower. In high-income countries, people who go without food do so mainly because of low wages, insecure work, thin social protection and costly housing, not because there isn't enough to go round. Food banks treat the symptom, not the cause.</p>
+                    <p>What is on sale matters too. Ultra-processed products make up around half or more of the energy in UK diets, and a growing body of research links them to poor health. Critics say the category is too broad, and that the evidence can't yet show whether processing itself does the harm, or the fat, sugar and salt.</p>
+                    <p>Both point to changing the food system. The World Cancer Research Fund's "NOURISHING" framework proposes sugar taxes, limits on marketing, healthier recipes and clearer labels.</p>`,
                     sources: [
-                        { name: 'The State of Food Security and Nutrition in the World - UN FAO', url: 'https://openknowledge.fao.org/server/api/core/bitstreams/5277b379-0acb-4d97-a6a3-602774104629/content' },
+                        { name: 'Food insecurity in 34 high-income countries: a 5-year review - BMC Public Health (2023)', url: 'https://link.springer.com/article/10.1186/s12889-023-17139-9' },
+                        { name: 'Ultra-processed foods, diet quality, and health - Monteiro et al., UN Food and Agriculture Organization (2019)', url: 'https://openknowledge.fao.org/server/api/core/bitstreams/5277b379-0acb-4d97-a6a3-602774104629/content' },
                         { name: 'Ultra-processed foods and calorie intake in the UK - Medical Research Council Epidemiology Unit, Cambridge', url: 'https://www.mrc-epid.cam.ac.uk/blog/2024/07/17/upf-two-thirds-calorie-intake-uk-adolescents/' },
                         { name: 'NOURISHING policy framework - World Cancer Research Fund International', url: 'https://www.wcrf.org/research-policy/policy/nutrition-policy/nourishing-framework/' },
                         { name: 'A critical review of the NOVA classification system - Proceedings of the Nutrition Society', url: 'https://www.cambridge.org/core/journals/proceedings-of-the-nutrition-society/article/are-all-ultraprocessed-foods-bad-a-critical-review-of-the-nova-classification-system/16D07B81A1587340B3EE847F3C662E60' }
@@ -1253,11 +1307,19 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                     title: "The London Plan — Policy SI5 (Water infrastructure)",
                     year: '2021',
                     url: 'https://www.london.gov.uk/programmes-strategies/planning/london-plan/the-london-plan-2021-online/chapter-9-sustainable-infrastructure',
-                    summary: `<p>Because Thames Water's area is seriously water-stressed, the Mayor of London's London Plan requires new homes to be built water-efficient rather than relying on the water company alone to close the gap: Policy SI5 sets a maximum of 105 litres of mains water per person per day for new residential development (110 including a small allowance), and requires major non-residential schemes to meet the BREEAM "excellent" standard for water use. As the local planning authority, Lewisham Council applies this standard - alongside smart metering, water-saving fittings, and retrofit measures - to development it approves, while the Mayor separately holds water companies to account on leakage and demand reduction through the London Environment Strategy.</p>`
+                    summary: `<p>Thames Water's area is seriously water-stressed, so the London Plan sets rules to save water in Policy SI5:</p>
+                    <ul>
+                        <li><strong>New homes</strong> - they must be designed to use no more than 105 litres of mains water per person per day, or 110 including a small allowance.</li>
+                        <li><strong>Other large buildings</strong> - major non-residential schemes must meet the "excellent" water standard of BREEAM, a rating for sustainable buildings.</li>
+                        <li><strong>Fittings</strong> - smart meters, water-saving fittings and retrofit measures are also expected.</li>
+                    </ul>
+                    <p>Lewisham Council applies these rules when it approves development. The Mayor of London also presses water companies to cut leaks and demand, through the London Environment Strategy.</p>`
                 },
                 {
                     title: 'Perspectives from global water research',
-                    summary: `<p>Global water stress is being pushed up by three forces largely outside any single utility's control: climate change, which is shifting when and how much rain falls rather than just annual totals; population growth; and rising economic demand as agriculture, industry and households all draw more water. That pressure lands unevenly - the World Resources Institute's Aqueduct tool measures stress as water withdrawn relative to how much renewable supply is actually available in a catchment, not total rainfall, which is why a moderately dry but densely populated, high-demand region like South East England registers as more water-stressed than many drier-looking but sparsely populated places. Within that structural pressure, though, international comparisons show real headroom on the supply side: the UK loses around 20% of treated water to leaking pipes, roughly the international middle, while Tokyo - a comparably dense city - has brought its leakage down to around 3% through sustained investment in pipe replacement and leak detection, proof that high leakage reflects investment choices, not an unavoidable cost of an old, dense network.</p>`,
+                    summary: `<p>Pressure on water is rising worldwide, but how much leaks away depends partly on investment. Climate change is shifting when and how much rain falls, while growing populations, farms and industry all draw more.</p>
+                    <p>Stress depends on demand as well as rain. The World Resources Institute measures it by comparing how much water is taken with how much is naturally replaced. That is why South East England, with many people and high demand, counts as more stressed than some drier but emptier places.</p>
+                    <p>Leaks are one part that can be fixed. The UK loses around 20% of its treated water through leaking pipes. Tokyo had cut its losses to about 2% by 2013, by steadily replacing pipes and finding leaks early.</p>`,
                     sources: [
                         { name: 'Aqueduct 4.0 - Updated Decision-Relevant Global Water Risk Indicators - World Resources Institute', url: 'https://www.wri.org/research/aqueduct-40-updated-decision-relevant-global-water-risk-indicators' },
                         { name: '25 Countries, Housing One-Quarter of the Population, Face Extremely High Water Stress - World Resources Institute', url: 'https://www.wri.org/insights/highest-water-stressed-countries' },
@@ -1276,18 +1338,39 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                 {
                     title: 'Lewisham Transport Strategy and Local Implementation Plan 2019-2041 (LIP3)',
                     year: '2019-2041',
-                    url: 'https://lewisham.gov.uk/myservices/roads-and-transport/transport-strategy-and-programmes',
-                    summary: `<p>LIP3 is Lewisham's primary transport strategy, adopted locally in support of the Mayor's Transport Strategy. It commits the borough to the same 80%-by-2041 sustainable mode share goal citywide policy sets, alongside a target for residents to do at least 20 minutes of active travel a day. It also set a shorter-term ambition to cut borough car ownership from 77,715 vehicles in 2019 to 75,100 by 2021. Public Transport Accessibility Levels feed directly into where the strategy - and the Lewisham Local Plan it sits alongside - directs new homes and density: better-connected areas near stations, including the area around Ladywell station itself, are prioritised for growth, while lower-PTAL areas further from it are not.</p>`
+                    sources: [
+                        { name: 'Transport strategy and programmes - Lewisham Council', url: 'https://lewisham.gov.uk/myservices/roads-and-transport/transport-strategy-and-programmes' },
+                        { name: 'Vehicle licensing statistics, table VEH0105 - Department for Transport', url: 'https://www.gov.uk/government/statistical-data-sets/vehicle-licensing-statistics-data-tables' }
+                    ],
+                    summary: `<p>This Local Implementation Plan is Lewisham's main transport strategy, adopted in support of the Mayor's Transport Strategy. It aims for:</p>
+                    <ul>
+                        <li><strong>Fewer car trips</strong> - 80% of trips made on foot, by bike or by public transport by 2041, the same goal as London.</li>
+                        <li><strong>More active travel</strong> - residents doing at least 20 minutes of active travel a day.</li>
+                        <li><strong>Fewer cars</strong> - cars registered in the borough falling from 77,715 in 2019 to 75,100 by 2021. That was narrowly missed, at about 75,300. The number dropped to about 73,400 by the end of 2023, but has since crept up to about 74,400.</li>
+                    </ul>
+                    <p>Public transport also shapes where homes are built. The strategy and the Lewisham Local Plan steer growth towards well-connected places near stations, including the area around Ladywell station, rather than places further away.</p>`
                 },
                 {
                     title: 'Lewisham Council - Sustainable Streets Programme',
                     year: '2024-',
-                    url: 'https://lewisham.gov.uk/myservices/roads-and-transport/sustainable-streets-programme',
-                    summary: `<p>Sustainable Streets is the council's current delivery vehicle for the LIP3 mode-share goal: a rolling programme of low-traffic neighbourhood measures - banned turns, modal filters, and similar traffic management - designed to cut car journeys and make walking, cycling, and bus use more attractive, alongside School Streets closures outside schools at pick-up and drop-off. Lewisham had the highest proportion of School Streets in London for the second year running in 2025, at a record 56.7% of eligible schools, even as its wider sustainable mode share fell - a reminder that individual scheme successes have not yet been enough to reverse the borough-wide trend.</p>`
+                    sources: [
+                        { name: 'Sustainable Streets programme - Lewisham Council', url: 'https://lewisham.gov.uk/myservices/roads-and-transport/sustainable-streets-programme' },
+                        { name: 'Lewisham promotes greenery and clean mobility - EU Urban Mobility Observatory (February 2023)', url: 'https://urban-mobility-observatory.transport.ec.europa.eu/news-events/news/programme-london-borough-lewisham-promotes-greenery-and-clean-mobility-2023-02-08_en' },
+                        { name: 'Healthy Streets Scorecard 2026', url: 'https://www.healthystreetsscorecard.london/' }
+                    ],
+                    summary: `<p>About 60% of road space in Lewisham is taken up by car parking, though half of residents don't own a car. The Sustainable Streets programme, first announced in 2023, aims to use that space differently, alongside School Streets:</p>
+                    <ul>
+                        <li><strong>Parking</strong> - permits give priority to local residents and businesses, and parking is restricted around junctions to make them safer.</li>
+                        <li><strong>Greener streets</strong> - the space makes room for more trees, bike hangars and electric vehicle charging points.</li>
+                        <li><strong>School Streets</strong> - roads outside schools close to traffic at pick-up and drop-off. In 2026 Lewisham had the highest proportion in London for the third year running, at 66% of eligible schools.</li>
+                    </ul>
+                    <p>Even so, 71.6% of residents' trips are made on foot, by bike or by public transport, still short of the 80% goal for 2041.</p>`
                 },
                 {
                     title: 'Perspectives from global mobility research',
-                    summary: `<p>Transport research distinguishes accessibility - whether people can actually reach jobs, healthcare, education and amenities - from transport infrastructure itself. The UK's own foundational research here, the government's 2003 "Making the Connections" report, found this gap falls hardest on disabled people, older residents and people on low incomes: good transport coverage on a map doesn't mean much if the people most likely to need it can't actually use it to reach the things that matter.</p><p>On sustainable travel, transport economics has a well-replicated finding for why simply adding road capacity doesn't relieve congestion: "induced demand" research, most influentially Duranton and Turner's study across US cities, finds new road capacity gets filled by new traffic almost one-for-one. Investment in public transport and cycling infrastructure runs into a different problem: reviews of these schemes consistently find they mostly attract people who'd otherwise have walked, cycled or used transit anyway, with real reductions in driving only appearing when better alternatives are paired with something that makes driving itself less convenient, like road pricing or reduced parking. Shifting trips away from cars usually needs both a pull toward alternatives and a push away from driving, not either alone.</p>`,
+                    summary: `<p>Good transport is about whether people can reach what they need, not how much of it there is. The UK government's 2003 "Making the Connections" report found that poor access to jobs, healthcare and education falls hardest on disabled people, older residents and people on low incomes.</p>
+                    <p>Building more roads doesn't fix congestion. A study of US cities by Duranton and Turner found that new motorway space fills with new traffic almost one-for-one. Adding public transport didn't cut driving there either.</p>
+                    <p>That doesn't make buses, trains and safe walking routes less important. For people without a car, they decide which jobs, schools and doctors are within reach.</p>`,
                     sources: [
                         { name: 'Making the Connections: Final Report on Transport and Social Exclusion - UK Social Exclusion Unit (2003)', url: 'https://www.ilo.org/media/312721/download' },
                         { name: 'The Fundamental Law of Road Congestion - Duranton & Turner, American Economic Review (2011)', url: 'https://www.nber.org/papers/w15376' }
@@ -1311,13 +1394,24 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                     title: "Lewisham Council's Poverty Reduction Approach (report to Overview and Scrutiny)",
                     year: 'February 2025',
                     url: 'https://councilmeetings.lewisham.gov.uk/mgConvert2PDF.aspx?ID=119344',
-                    summary: `<p>In early 2025, Lewisham's plan to tackle poverty was still being built. A February 2025 report to councillors sets out where it stands: one in three residents lived in poverty after housing costs in 2021/22, and the council wants to move beyond crisis support to a longer-term, council-wide approach. Since September 2022, its Cost-of-Living Programme has given residents in crisis support, mainly through a cash-first approach, alongside longer-term help through voluntary and community groups. Commitments on the Living Wage, apprenticeships, procurement and progression for Black, Asian and minority ethnic staff, grouped in the Lewisham Deal that grew out of the 2017 Poverty Commission, now run through the Lewisham Strategic Partnership. Public health evidence points the new approach to three priorities: maximising income, help with essential costs, and financial resilience and debt management.</p>`
+                    summary: `<p>In early 2025, Lewisham's plan to tackle poverty was still being built. A February 2025 report to councillors says one in three residents lived in poverty after housing costs in 2021/22, and that the council wants to move beyond crisis support to a longer-term approach across all its work. The report covers:</p>
+                    <ul>
+                        <li><strong>Help in a crisis</strong> - since September 2022, the Cost-of-Living Programme has supported residents mainly with cash, alongside longer-term help through voluntary and community groups.</li>
+                        <li><strong>Fair work</strong> - commitments on the Living Wage, apprenticeships, procurement and progression for Black, Asian and minority ethnic staff grew out of the 2017 Poverty Commission. They now run through the Lewisham Strategic Partnership.</li>
+                        <li><strong>What comes next</strong> - public health evidence points to three priorities: raising incomes, helping with essential costs, and helping people manage debt and become financially resilient.</li>
+                    </ul>`
                 },
                 {
                     title: 'Inclusive Talent Strategy (Mayor of London and London Councils)',
                     year: '2025',
                     url: 'https://data.london.gov.uk/blog/the-inclusive-talent-strategy',
-                    summary: `<p>London's plan for skills and jobs, launched in October 2025 by the Mayor and London Councils as part of the London Growth Plan, sets two headline targets: lift London's employment rate to 80%, and raise the real weekly income, after housing costs, of the lowest-earning fifth of Londoners by 20% by 2035. It aims to join up jobs, skills, health and careers services, help Londoners facing barriers to work into quality jobs, and make London a centre of excellence for fair pay and good work, tracking how many Londoners earn below the London Living Wage. Its evidence base names caring responsibilities, insecure or expensive housing, a lack of flexible work and limited transport as barriers that keep people out of work or stop them taking on more hours. GLA Economics estimates that equalising employment rates across ethnic groups would add 290,000 Londoners to the workforce, worth £17.4 billion in salaries.</p>`,
+                    summary: `<p>London's plan for skills and jobs, launched in October 2025 by the Mayor and London Councils, has two headline targets: an employment rate of 80%, and a 20% rise by 2035 in the real weekly income, after housing costs, of the lowest-earning fifth of Londoners. It aims to:</p>
+                    <ul>
+                        <li><strong>Join up services</strong> - link jobs, skills, health and careers support.</li>
+                        <li><strong>Remove barriers</strong> - help people who face barriers into quality jobs. The evidence points to caring responsibilities, insecure or expensive housing, a lack of flexible work and limited transport.</li>
+                        <li><strong>Improve pay</strong> - make London a centre of excellence for fair pay, tracking how many people earn below the London Living Wage.</li>
+                    </ul>
+                    <p>The gains could be large. The Mayor's economists estimate that equal employment rates across ethnic groups would add 290,000 Londoners to the workforce, worth £17.4 billion in salaries.</p>`,
                     sources: [
                         { name: 'The Inclusive Talent Strategy - GLA summary of the evidence base (London Datastore, November 2025)', url: 'https://data.london.gov.uk/blog/the-inclusive-talent-strategy' },
                         { name: 'Inclusive Talent Strategy - consultation summary (GLA, 2025)', url: 'https://data.london.gov.uk/download/e70mq/qdx/Inclusive%20Talent%20Strategy%20-%20Consultation%20summary.pdf' }
@@ -1325,7 +1419,9 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                 },
                 {
                     title: 'Perspectives from global equality research',
-                    summary: `<p>Wealth gaps between ethnic groups in Britain are wide and slow to close. Resolution Foundation research finds that in 2016-18 the typical Black African adult had £23,700 in family wealth, about an eighth of the typical White British adult's £197,000, and at least half of people of Black African, Bangladeshi and Black Caribbean ethnicity had under £1,000 in savings. Gains in the value of homes and other assets, together with falling interest rates, have helped sustain these gaps, and unequal inheritance is likely to carry them forward: the average White British person inherits 50% more than someone from the next highest-inheriting group, while the average Black African, Chinese, Bangladeshi or Pakistani person inherits nothing.</p><p>On gender, the Child Penalty Atlas, covering 134 countries, finds that women's and men's employment track each other until a first child, then diverge sharply and persistently, by very different amounts from place to place.</p>`,
+                    summary: `<p>Inequality builds up over a lifetime and passes between generations. Resolution Foundation research found that in 2016-18 the typical Black African adult in Britain had £23,700 in family wealth, about an eighth of the typical White British adult's £197,000.</p>
+                    <p>Rising values of homes and other assets, together with falling interest rates, have helped sustain these gaps, and inheritance is likely to carry them forward. The average White British person inherits 50% more than someone from the next highest-inheriting group, while the average Black African, Chinese, Bangladeshi or Pakistani person inherits nothing.</p>
+                    <p>Having children widens another gap. The Child Penalty Atlas, covering 134 countries, finds that women's and men's employment track each other until a first child, then diverge sharply and persistently, by very different amounts from place to place.</p>`,
                     sources: [
                         { name: "A gap that won't close - Resolution Foundation", url: 'https://www.resolutionfoundation.org/app/uploads/2020/12/A-gap-that-wont-close.pdf' },
                         { name: 'The Child Penalty Atlas - Kleven et al., NBER', url: 'https://www.nber.org/papers/w31649' }
@@ -1365,14 +1461,23 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                     title: 'Strategic Review of Engagement',
                     year: '2024-',
                     url: 'https://councilmeetings.lewisham.gov.uk/mgConvert2PDF.aspx?ID=117853',
-                    summary: `<p>For many years Lewisham ran a ward-based Assembly Programme - one assembly per ward, each supported by a council coordinator - as its main structured channel for residents to help shape local decisions and access community engagement and development support. When Mayor and Cabinet cut its funding as part of the council's wider budget savings, ending council-funded assembly activity entirely, the Mayor commissioned this Strategic Review of Engagement to work out what should replace it. The review distinguishes between engagement (involving residents in decisions the council is already making) and community development (building a community's own capacity to act independently of the council), and argues Lewisham's political leadership needs to take a more active convening role given the loss of the assemblies' standing infrastructure. It is the clearest local acknowledgement that the borough's main civic-participation structure was removed for budget reasons before a replacement was in place.</p>`
+                    summary: `<p>For many years Lewisham ran an assembly in each ward, supported by a council coordinator, as its main way for residents to help shape local decisions. Mayor and Cabinet then ended their funding to save money, and the Mayor commissioned this review to work out what should replace them. It looks at:</p>
+                    <ul>
+                        <li><strong>Engagement</strong> - involving residents in decisions the council is already making.</li>
+                        <li><strong>Community development</strong> - helping communities build the ability to act for themselves, independently of the council.</li>
+                        <li><strong>Leadership</strong> - the review argues that Lewisham's political leaders need to take a more active role in bringing people together now that the assemblies have gone.</li>
+                    </ul>
+                    <p>The borough's main channel for taking part was removed before a replacement was in place.</p>`
                 },
                 {
                     title: 'Perspectives from global political voice research',
-                    summary: `<p>Political scientists have long explained why local election turnout runs lower than national turnout almost everywhere through "second-order election" theory: voters correctly see less at stake politically in local elections, since they don't determine who runs national government, which depresses participation regardless of how well local democracy is actually run - even though local government controls much of what shapes daily life directly, from bins to social care to schools. A separate body of research points to another driver: the UK has lost over 290 local newspaper titles since 2005, and their closure is consistently linked to falling local turnout in the areas affected, since residents lose the everyday coverage of council decisions and candidates that informed voting depends on, with social media not filling the gap with anything comparably reliable.</p><p>Research on political efficacy adds a second, more actionable layer to why people do or don't get involved beyond voting: willingness to participate locally depends heavily on "external efficacy" - whether people believe the system would actually respond if they did - meaning participation tends to track trust that engagement is worth it as much as it tracks interest itself.</p>`,
+                    summary: `<p>People are more likely to take part when it seems to matter, when they know what is going on, and when they trust that someone is listening. Political scientists explain low turnout at local elections partly by what is at stake: voters see less riding on them than on a national vote, even though councils run much of daily life, from bins to social care.</p>
+                    <p>Knowing what is going on has become harder. The UK has lost over 290 local newspaper titles since 2005, and a 2020 study for the government found that places where more people read local papers have higher turnout at local elections.</p>
+                    <p>Trust matters too. Research finds that people's willingness to get involved locally depends heavily on whether they believe the system would respond. Taking part follows trust that it is worth it as much as interest.</p>`,
                     sources: [
                         { name: 'Second-order election - overview', url: 'https://en.wikipedia.org/wiki/Second-order_election' },
-                        { name: 'UK local newspaper closures tracker - Press Gazette', url: 'https://pressgazette.co.uk/news/uk-local-newspaper-closures-at-least-265-local-newspaper-titles-gone-since-2005-but-pace-of-decline-has-slowed/' }
+                        { name: 'UK local newspaper closures tracker - Press Gazette', url: 'https://pressgazette.co.uk/publishers/regional-newspapers/local-newspaper-closures-uk-2022-to-2024/' },
+                        { name: 'Recent dynamics of the press sector in the UK - Plum Consulting for the Department for Digital, Culture, Media and Sport (2020)', url: 'https://assets.publishing.service.gov.uk/media/5f7b4673e90e070dec5d9e29/Plum_DCMS_press_sector_dynamics_-_Final_Report_v4.pdf' }
                     ]
                 }
             ];
@@ -1387,11 +1492,18 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                 title: 'Validated Outcomes 2024 Standards Report — Primary and Secondary Schools',
                 year: 'April 2025',
                 url: 'https://councilmeetings.lewisham.gov.uk/mgConvert2PDF.aspx?ID=119735',
-                summary: `<p>Lewisham's April 2025 standards report found that two in three pupils got a grade 4 in English and Maths in 2024, in line with the England average. Progress 8, which compares pupils' progress with similar pupils nationally, was above the England average but below London and similar boroughs. Its priorities include narrowing the gap for Black pupils at the end of Reception, and for pupils on free school meals and Black and Mixed-heritage pupils in early phonics, and reducing uneven results between secondary schools. For secondary schools, its plan is to spread what works through head teacher meetings and new networks for senior leaders, and to raise the share of pupils getting a stronger grade 5 in English and Maths.</p>`
+                summary: `<p>Lewisham's April 2025 standards report found that two in three pupils got a grade 4 in English and Maths in 2024, in line with England. Pupils made more progress than similar pupils across England, but less than in London and similar boroughs. The report's priorities include:</p>
+                    <ul>
+                        <li><strong>Closing early gaps</strong> - it wants to narrow the gap for Black pupils at the end of Reception, and in early phonics for pupils on free school meals and Black and Mixed-heritage pupils.</li>
+                        <li><strong>Evening out secondary schools</strong> - head teacher meetings and new networks for senior leaders are meant to spread what works, because results vary between schools.</li>
+                        <li><strong>Raising grades</strong> - it aims for more pupils to get a stronger grade 5 in English and Maths.</li>
+                    </ul>`
             },
             {
                 title: 'Perspectives from global education research',
-                summary: `<p>International research separates two different questions about attainment gaps: how early they open, and how big they get by the end of school. The OECD's International Early Learning and Child Well-being Study finds socioeconomic gaps in foundational skills are measurable by around age 5, before most formal schooling has even started. Its PISA study, testing 15-year-olds across many countries, finds these early gaps typically persist rather than narrow by the end of compulsory schooling - though some school systems manage a much flatter socioeconomic gradient than others, showing the gap isn't inevitable. That early opening is why OECD research finds the most cost-effective lever is early: high-quality early childhood education and care closes gaps before they become entrenched. The catch is that access to good early years provision is itself unequal - children from lower-income families are both less likely to attend, and more likely to attend lower-quality provision when they do.</p>`,
+                summary: `<p>Gaps in attainment between richer and poorer children open early and tend to last. An early learning study by the Organisation for Economic Co-operation and Development (OECD) found gaps in basic skills by around age 5, before most formal schooling has started. Its international tests of 15-year-olds show that they typically persist to the end of compulsory schooling.</p>
+                    <p>They are not inevitable: some countries' school systems have much smaller gaps than others. OECD research points to high-quality early education and care as the most cost-effective way to close them before they become entrenched.</p>
+                    <p>Access is itself unequal, though. Children from lower-income families are less likely to attend early years provision, and more likely to be in lower-quality settings when they do.</p>`,
                 sources: [
                     { name: 'Building Strong Foundations for Life - OECD International Early Learning and Child Well-being Study', url: 'https://www.oecd.org/en/publications/building-strong-foundations-for-life_02bf8efe-en/full-report/equity-gaps-in-early-learning-and-development_326c1b3e.html' },
                     { name: 'Reducing Inequalities by Investing in Early Childhood Education and Care - OECD', url: 'https://www.oecd.org/en/publications/reducing-inequalities-by-investing-in-early-childhood-education-and-care_b78f8b25-en/full-report.html' }
@@ -1410,7 +1522,12 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                     title: 'Lewisham Digital Infrastructure',
                     year: '2026',
                     url: 'https://lewisham.gov.uk/myservices/lewisham-digital-infrastructure',
-                    summary: `<p>Lewisham Council has been removing planning and highways barriers that previously slowed fibre providers from reaching residential streets, scaling up full fibre rollout to homes and businesses across the borough in partnership with network operators. More than 70,000 homes and businesses can already upgrade to Openreach full fibre, though Openreach reports only around 30% of them had actually switched over, illustrating that availability and take-up are two different gaps. Alongside fixed broadband, the council has agreements with BT, Ontix, Freshwave and BAI Communications to install small-cell mobile equipment to improve 4G/5G signal, with installations completed in New Cross and further sites planned across the borough.</p>`
+                    summary: `<p>Lewisham Council works with network operators to bring faster connections to homes and businesses:</p>
+                    <ul>
+                        <li><strong>Full fibre broadband</strong> - it has been removing planning and highways barriers that slowed fibre providers from reaching residential streets.</li>
+                        <li><strong>Mobile signal</strong> - it has agreements with BT, Ontix, Freshwave and BAI Communications to install small equipment that improves 4G and 5G. Installations are complete in New Cross, with more sites planned.</li>
+                        <li><strong>Take-up</strong> - more than 70,000 homes and businesses can upgrade to Openreach full fibre, but Openreach reports that only around 30% of them have switched.</li>
+                    </ul>`
                 },
                 {
                     title: 'Digital Access for All (Mayor of London Digital Inclusion Service)',
@@ -1420,7 +1537,8 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                 },
                 {
                     title: 'Perspectives from global connectivity research',
-                    summary: `<p>Digital-divide research distinguishes three separate levels of exclusion, and finds they compound rather than substitute for each other: a "first-level" divide in physical access to infrastructure, a "second-level" divide in the skills, confidence and devices needed to actually use it, and a "third-level" divide in whether people convert use into real educational, economic or civic benefit. The practical implication: rolling out full broadband and 5G coverage closes only the first gap. Ofcom's own research finds most people who remain offline say it's because they're not interested or don't see the need for it, though a substantial share also cite cost or a lack of skills and confidence - meaning coverage statistics alone can overstate how "connected" an area really is.</p>`,
+                    summary: `<p>Being connected takes more than a signal. Research on the digital divide describes three gaps, each building on the last: whether people can get a connection, whether they have the skills, confidence and devices to use it, and whether using it improves their education, work or civic life.</p>
+                    <p>Rolling out broadband and 5G closes only the first gap. Ofcom's research finds that most people who remain offline say they are not interested or don't see the need, while a substantial share point to cost or a lack of skills and confidence. An area can therefore have excellent coverage and still have residents who are left out.</p>`,
                     sources: [
                         { name: 'The three levels of the urban digital divide - ScienceDirect', url: 'https://www.sciencedirect.com/science/article/pii/S0016718521001378' },
                         { name: 'Digital Exclusion Review 2022 - Ofcom', url: 'https://www.ofcom.org.uk/siteassets/resources/documents/research-and-data/media-literacy-research/adults/adults-media-use-and-attitudes-2022/digital-exclusion-review-2022.pdf' }
@@ -1474,17 +1592,29 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                     title: 'We Are Lewisham — A Cultural Strategy for Lewisham 2023-2028',
                     year: '2023-2028',
                     url: 'https://lewisham.gov.uk/-/media/in-my-area/arts-and-culture/we-are-lewisham-a-cultural-strategy-for-lewisham-2023-2028.pdf',
-                    summary: `<p>Lewisham's cultural strategy finds that cultural and creative spaces cluster unevenly across the borough - grouped into named cultural quarters such as Deptford Creekside, New Cross and Forest Hill, with fewer dedicated venues in the south - and that affordable creative workspace remains hard to secure for many practitioners. Its own residents' and visitors' survey found parks and open spaces (89%), outdoor events (66%) and libraries (61%) were the local cultural venues people actually attended, ahead of more traditional "cultural infrastructure" categories. The strategy sits behind the council's Arts & Culture Fund, which channels most of its budget through a single "cultural anchor" organisation (The Albany) alongside smaller grants to a handful of others - a deliberately targeted rather than broad-based funding model.</p>`
+                    summary: `<p>Lewisham's cultural strategy finds that culture is spread unevenly across the borough:</p>
+                    <ul>
+                        <li><strong>Where venues are</strong> - cultural and creative spaces cluster in areas such as Deptford Creekside, New Cross and Forest Hill, with fewer dedicated venues in the south.</li>
+                        <li><strong>Where people go</strong> - in the strategy's survey, 89% of residents and visitors had been to parks and open spaces, 66% to outdoor events and 61% to libraries.</li>
+                        <li><strong>Space to work</strong> - affordable creative workspace remains hard to secure for many artists and makers.</li>
+                    </ul>
+                    <p>The council's separate Arts & Culture Fund gave its largest grant, nearly two-fifths of the budget, to The Albany. For 2026-29 that fund has ended, and arts grants have moved into the council's general voluntary sector funding.</p>`
                 },
                 {
                     title: 'Cultural Infrastructure Plan — A Call to Action (Mayor of London)',
                     year: '2019',
                     url: 'https://www.london.gov.uk/sites/default/files/cultural_infrastructure_plan_online.pdf',
-                    summary: `<p>The Mayor's Cultural Infrastructure Plan responds to what the GLA describes as a "worrying decline" in London's cultural spaces, with grassroots music venues and LGBT+ venues losing significant numbers over the preceding decade before recently stabilising. It set out a policy "toolbox" for boroughs and developers to protect and grow cultural space through planning decisions, and underpins the Cultural Infrastructure Map that catalogues venues borough by borough - including Lewisham's - to track where infrastructure is being lost or added over time. The plan treats venue density as a planning and land-use issue as much as a cultural-policy one: once a cultural space is lost to redevelopment, it rarely returns.</p>`
+                    summary: `<p>The Mayor's Cultural Infrastructure Plan responds to what City Hall called a "worrying decline" in London's cultural spaces. Grassroots music venues and LGBT+ venues had closed in significant numbers over the previous decade, before stabilising. The plan offers:</p>
+                    <ul>
+                        <li><strong>Planning tools</strong> - a "toolbox" helps boroughs and developers protect cultural space, and create more of it, through planning decisions.</li>
+                        <li><strong>A map of venues</strong> - the Cultural Infrastructure Map lists venues in every borough, including Lewisham, to track where they are being lost or added.</li>
+                    </ul>
+                    <p>The plan treats keeping venues open as a question of planning and land, not only of arts funding.</p>`
                 },
                 {
                     title: 'Perspectives from global culture research',
-                    summary: `<p>Cultural policy research distinguishes two different goals that arts investment can pursue, and cautions against treating them as the same thing: "democratization of culture" - getting more people through the doors of existing institutions - versus "cultural democracy" - recognising and resourcing the culture people already make and do themselves, from community choirs to informal music nights, rather than only the venues that get counted in official statistics. Both forms of engagement carry a benefit research increasingly documents: a major evidence review commissioned by WHO's European Region, synthesising over 900 studies worldwide, found engaging with the arts has a measurable relationship with health - helping prevent mental and physical ill health and supporting recovery once someone is unwell - whether that engagement happens in a gallery or a front room.</p>`,
+                    summary: `<p>Culture is more than what happens in official venues. Research on cultural policy separates two goals: getting more people through the doors of existing institutions, and recognising and funding the culture people already make themselves, from community choirs to informal music nights.</p>
+                    <p>Both matter for health. An evidence review for the World Health Organization's European Region, drawing on over 3,000 studies, found that taking part in the arts can help prevent mental and physical ill health and support recovery.</p>`,
                     sources: [
                         { name: 'Cultural Democracy vs. the Democratization of High Culture - Americans for the Arts', url: 'https://www.americansforthearts.org/by-program/reports-and-data/legislation-policy/naappd/cultural-democracy-vs-the-democratization-of-high-culture' },
                         { name: 'What is the evidence on the role of the arts in improving health and well-being? - WHO Health Evidence Network', url: 'https://www.who.int/europe/publications/i/item/9789289054553' }
@@ -1562,7 +1692,12 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                     title: 'Lewisham Community Action Plan 2024 (Lewisham Strategic Partnership)',
                     year: '2024-2030',
                     url: 'https://lewisham.gov.uk/-/media/0-mayor-and-council/strategic-partnership/lewisham-community-action-plan-2024---print-file.pdf',
-                    summary: `<p>Lewisham's Strategic Partnership - the council working alongside the NHS, the Metropolitan Police, London Fire Brigade, Goldsmiths University of London, Phoenix Community Housing and voluntary-sector partners including Lewisham Local - launched a Community Action Plan in July 2024, shaped by engagement with over 1,000 residents and building on an earlier borough-wide "Lewisham 2030" listening campaign. It sets six long-term objectives running to 2030; two of them are improving residents' health, wellbeing and housing, and celebrating the borough's diverse communities while challenging inequality based on race, disability, sexuality, gender and other characteristics. Lewisham Local, the charity behind the borough's volunteering and community-group infrastructure (500+ groups supported, 4,000+ volunteering hours facilitated a year), is a named delivery partner.</p>`
+                    summary: `<p>The Lewisham Strategic Partnership brings together the council, the NHS, the Metropolitan Police, London Fire Brigade, Goldsmiths, Phoenix Community Housing and voluntary groups. Its Community Action Plan, launched in July 2024, was shaped by over 1,000 residents. Its six objectives, running to 2030, include:</p>
+                    <ul>
+                        <li><strong>Better lives</strong> - improving residents' health, wellbeing and housing.</li>
+                        <li><strong>Diversity and fairness</strong> - celebrating the borough's diverse communities, while challenging inequality based on race, disability, sexuality, gender and other characteristics.</li>
+                    </ul>
+                    <p>Lewisham Local, the charity that supports volunteering and more than 500 community groups in the borough, is a named delivery partner.</p>`
                 },
                 {
                     title: 'Lewisham Health & Wellbeing Strategy — Going further with prevention',
@@ -1604,8 +1739,11 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
             },
             {
                 title: 'Perspectives from global peace & justice research',
-                summary: `<p>Criminology offers two different, complementary lenses on why crime happens where it does. The structural lens - relative deprivation - finds income inequality within an area predicts violent crime more reliably than how poor the area is overall, a pattern replicated across countries with very different income levels and welfare systems. A separate, situational lens - routine activity theory - explains not who commits crime but when and where: it happens when a motivated offender, a suitable target, and the absence of anyone able to intervene converge in the same place at the same time, regardless of the wider deprivation context. The World Health Organization's INSPIRE framework for preventing violence against children reflects both lenses directly in its seven strategies: "income and economic strengthening" addresses the structural driver, while "safe environments" - better street lighting, reducing access to weapons in high-risk locations - addresses the situational one routine activity theory points to.</p>`,
+                summary: `<p>Violent crime depends partly on inequality and partly on opportunity. A study covering 39 countries over 30 years found that murder and robbery rates tend to be higher where the gap between rich and poor is wider, even after allowing for other causes.</p>
+                    <p>Opportunity explains when and where it happens. "Routine activity theory" says a crime needs three things in the same place at the same time: someone motivated to commit it, a target, and nobody around to step in.</p>
+                    <p>The World Health Organization's INSPIRE framework for preventing violence against children acts on both. Its seven strategies include strengthening families' incomes, and making the places children spend time in safer.</p>`,
                 sources: [
+                    { name: 'Inequality and Violent Crime - Fajnzylber, Lederman and Loayza, Journal of Law and Economics (2002)', url: 'https://doi.org/10.1086/338347' },
                     { name: 'Routine Activity Theory - overview', url: 'https://www.ebsco.com/research-starters/law/routine-activity-theory' },
                     { name: 'INSPIRE: Seven Strategies for Ending Violence Against Children - WHO/PAHO', url: 'https://www.paho.org/en/topics/violence-against-children/inspire-seven-strategies-ending-violence-against-children' }
                 ]

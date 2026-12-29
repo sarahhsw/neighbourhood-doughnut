@@ -54,7 +54,7 @@ PROCESS_RE = re.compile(
 # A date that has passed, next to a word that treats it as ahead, needs the outcome beside it
 MONTHS = "January February March April May June July August September October November December".split()
 DATE_RE = re.compile(r"\bby (?:the end of )?(?:(" + "|".join(MONTHS) + r") )?(20\d\d)\b")
-AHEAD_RE = re.compile(r"\b(aim\w*|expect\w*|plan\w*|target\w*|due|will|commit\w*|pledge\w*|should|must)\b", re.I)
+AHEAD_RE = re.compile(r"\b(aim\w*|ambition\w*|goal\w*|expect\w*|plan\w*|target\w*|due|will|commit\w*|pledge\w*|should|must)\b", re.I)
 OUTCOME_RE = re.compile(r"\b(reached|met|missed|missing|fell|rose|still|completed|achieved|delivered|not yet)\b", re.I)
 MAX_CARD_PARAGRAPH = 100
 

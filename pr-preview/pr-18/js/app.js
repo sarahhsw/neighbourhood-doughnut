@@ -2211,6 +2211,7 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
         } else {
             html += renderTrendChart(indicators, firstIndicator);
             if (firstIndicator.breakdown) html += renderBreakdownChart(firstIndicator);
+            if (AREA_MAPS[baseName]) html += `<div class="detail-section"><div class="area-map" data-indicator="${baseName}"></div></div>`;
         }
 
         // Add source line for this group
@@ -2346,6 +2347,7 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
     if (document.getElementById('nature-recovery-map')) {
         renderNatureRecoveryMap();
     }
+    container.querySelectorAll('.area-map').forEach(renderAreaMap);
 }
 
 // Data: data/pipeline/build_nature_recovery_map.py. APIB = Areas of Particular Importance for
@@ -2412,6 +2414,83 @@ async function renderNatureRecoveryMap() {
         attachMarkTooltips(container);
     } catch (e) {
         console.log('Could not load nature recovery map:', e);
+        container.innerHTML = '';
+    }
+}
+
+// Maps built by data/pipeline/build_area_maps.py, shown under the indicator's trend chart.
+// `bands` runs in the order of each area's `band` number.
+const AREA_MAPS = {
+    '% tree canopy coverage': {
+        file: 'trees',
+        title: "Where Ladywell's trees are",
+        bands: [['#1F5A33', 'Woodland'], ['#4C8F4A', 'Groups of trees'], ['#8DBB6A', 'Single trees']],
+        caption: "Ladywell is outlined, with the Ravensbourne in blue. Hover over or tap a park, a cemetery or the streets around them to see how much of it is woodland or under trees. The map draws on different surveys from the 25% above: laser scans from 2018 and 2020 for street and garden trees, and a 2025 map of larger woods."
+    },
+    'Annual average air pollution, micrograms per cubic metre': {
+        file: 'air',
+        title: 'Nitrogen dioxide street by street, 2022',
+        bands: [['#FBE9C0', 'Under 21'], ['#F5CC86', '21 to 22'], ['#E9A055', '22 to 24'], ['#CF6B38', '24 to 30'], ['#9E3527', '30 to 40'], ['#560A14', 'Over 40, the legal limit']],
+        caption: "Micrograms per cubic metre of air, averaged over 2022 and modelled for every 20-metre square. Pollution follows the main roads, but every part of the ward was above the World Health Organization's guideline of 10. Hover over or tap a main road to see its level. These figures include each road's own traffic, so don't compare them with the background figure above."
+    },
+    '% of households within a 15-minute walk of green or blue space': {
+        file: 'doorstep',
+        title: 'Who has a green space on the doorstep',
+        bands: [['#E9DFC9', 'None'], ['#C5DBA6', 'Under a quarter'], ['#8DBB6A', 'A quarter to a half'], ['#4C8F4A', 'Half to three quarters'], ['#1F5A33', 'Three quarters or more']],
+        caption: "The share of homes within a 200-metre walk of a public green space of at least half a hectare, roughly two thirds of a football pitch. Ladywell's seven neighbourhoods are outlined, with the Ravensbourne in blue. Hover over or tap a group of streets to see its homes."
+    },
+    '% households in fuel poverty': {
+        file: 'fuel',
+        title: 'Fuel poverty across Lewisham, 2024',
+        bands: [['#F3E1DC', 'Under 8%'], ['#DDB3B5', '8 to 9%'], ['#BC7E8F', '10 to 11%'], ['#8A4A6B', '12 to 13%'], ['#4F1F47', '14% or more']],
+        caption: "The share of households in fuel poverty in each Lewisham neighbourhood, with Ladywell outlined. The highest shares are mostly in the south of the borough, around Downham, Bellingham and Catford. Hover over or tap a neighbourhood to see its figure. These are modelled estimates, so small differences between neighbours may not be real."
+    },
+    'Digital exclusion risk score (0-10 scale)': {
+        file: 'digital',
+        title: 'Digital exclusion risk across Lewisham, 2021',
+        bands: [['#DCE8EC', 'Under 2.0'], ['#A9CAD6', '2.0 to 2.4'], ['#6BA0B8', '2.5 to 2.9'], ['#346F90', '3.0 to 3.4'], ['#123F5E', '3.5 or more']],
+        caption: "Risk scores out of 10 for each Lewisham neighbourhood, with Ladywell outlined. A higher score means residents are more likely to be left out as services move online. In Ladywell, the risk is highest in the south and south-east. Hover over or tap a neighbourhood to see its score."
+    }
+};
+
+async function renderAreaMap(container) {
+    const map = AREA_MAPS[container.dataset.indicator];
+    try {
+        const response = await fetch(`data/maps/${map.file}.json?v=${Date.now()}`);
+        const data = await response.json();
+        const tip = (name, rows) => `class="mark-tip" tabindex="0" role="img" aria-label="${name}. ${rows.replace(/\|/g, '. ')}" data-tip-title="${name}" data-tip-rows="${rows}"`;
+        // Shapes with a name are the ones a reader can hover over or tap; `inside: false` with
+        // no name is surrounding context, so it is faded.
+        const areas = data.areas.map(a => {
+            const outlined = a.inside !== undefined;
+            return `<path ${a.name ? tip(a.name, a.rows) : ''} d="${a.path}" fill="${map.bands[a.band][0]}" fill-rule="evenodd" ${outlined ? 'stroke="#FBF6EA" stroke-width="0.7"' : ''} ${outlined && !a.name ? 'opacity="0.35"' : ''}/>`;
+        }).join('');
+        const zones = (data.zones || []).map(z =>
+            `<path ${tip(z.name, z.rows)} d="${z.path}" fill="transparent" fill-rule="evenodd"/>`).join('');
+        const lines = (data.lines || []).map(l =>
+            `<path d="${l.path}" fill="none" stroke="#3A3A3A" stroke-width="0.8" opacity="0.6" pointer-events="none"/>
+             <path ${tip(l.name, l.rows)} d="${l.path}" fill="none" stroke="transparent" stroke-width="14" pointer-events="stroke"/>`).join('');
+        const legend = map.bands.map(([colour, label]) => `
+            <span style="display:inline-flex; align-items:center; gap:6px;">
+                <span style="flex:none; width:14px; height:14px; border-radius:3px; background:${colour}; border:1px solid rgba(58,58,58,0.35);"></span>${label}
+            </span>`).join('');
+
+        container.innerHTML = `
+            <h3>${map.title}</h3>
+            <svg viewBox="${data.viewBox}" style="width:100%; max-width:480px; height:auto; display:block; background:#E4DCCB; border-radius:4px;">
+                ${data.zones ? `<path d="${data.wardPath}" fill="#FBF6EA"/>` : ''}
+                ${areas}
+                <path d="${data.riverPath}" fill="none" stroke="#7FB3D5" stroke-width="2" stroke-linecap="round" pointer-events="none"/>
+                ${zones}${lines}
+                <path d="${data.wardPath}" fill="none" stroke="#3A3A3A" stroke-width="1.8" pointer-events="none"/>
+            </svg>
+            <div style="display:flex; flex-wrap:wrap; gap:6px 14px; font-size:12.5px; max-width:480px; margin-top:10px;">${legend}</div>
+            <p style="font-size:12.5px; opacity:0.7; margin-top:8px; max-width:480px;">${map.caption}</p>
+            <p style="font-size:11px; opacity:0.6; margin-top:4px; max-width:480px;">Map data: ${data.source}</p>
+        `;
+        attachMarkTooltips(container);
+    } catch (e) {
+        console.log(`Could not load the ${map.file} map:`, e);
         container.innerHTML = '';
     }
 }

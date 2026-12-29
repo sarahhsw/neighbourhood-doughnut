@@ -602,5 +602,13 @@
     "indicator": "% of land beside the Ravensbourne well covered by plants",
     "source_url": "https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-data/sentinel-2",
     "granularity": "Ward"
+  },
+  {
+    "lens": "local_ecological",
+    "dimension": "erosion_protection",
+    "category": "Erosion protection",
+    "indicator": "Previously built-on land listed for new homes (hectares)",
+    "source_url": "https://www.planning.data.gov.uk/dataset/brownfield-land",
+    "granularity": "Ward"
   }
 ]

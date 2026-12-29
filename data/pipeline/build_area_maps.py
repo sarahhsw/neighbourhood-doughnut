@@ -9,6 +9,7 @@ Builds the maps drawn by renderAreaMap() in site/js/app.js, one JSON file each i
     flood.json      flood risk from rivers and surface water, High/Medium/Low (Environment Agency, late 2026)
     slopes.json     plant cover on ground steeper than 7 degrees (Environment Agency LiDAR 2022, Sentinel-2 summer 2026)
     riverside.json  plant cover within 20 m of the Ravensbourne (Sentinel-2 summer 2026)
+    brownfield.json sites on the council's brownfield land register (planning.data.gov.uk)
     digital.json    Digital Exclusion Risk Index v1.5 score (GMCA), by 2011 LSOA, whole borough
 
 The flood maker also prints the share of properties at risk that the Water page's headline uses; slopes and
@@ -602,11 +603,47 @@ def riverside(ward):
               f"Plant cover: {COPERNICUS}. River: Ordnance Survey, OS Open Rivers, Open Government Licence v3")
 
 
+# The council's own file, as collected by planning.data.gov.uk (a new edition gets a new address: see the
+# "resources" for Lewisham at planning.data.gov.uk/dataset/brownfield-land). The platform's combined
+# brownfield-land.csv is not used because it still shows completed sites as current.
+BROWNFIELD_CSV = ("https://files.planning.data.gov.uk/brownfield-land-collection/collection/resource/"
+                  "2fb833c24dfbbad6c1f93501d0fcf0647dc986171084b0426aab7b200292b595")
+
+
+def brownfield(ward):
+    borough = fetch_geojson(WARDS_URL, where="LAD25CD='E09000023'").union_all()
+    d = pd.read_csv(cached("lewisham_brownfield.csv", BROWNFIELD_CSV))
+    d.columns = [c.replace("\n", "") for c in d.columns]
+    d = d[d.EndDate.isna()]
+    swapped = d.GeoX > 50  # some rows have latitude and longitude the wrong way round
+    x, y = d.GeoX.where(~swapped, d.GeoY), d.GeoY.where(~swapped, d.GeoX)
+    d = gpd.GeoDataFrame(d, geometry=gpd.points_from_xy(x, y), crs=4326).to_crs(27700)
+    here = d[d.within(ward)].sort_values("Hectares", ascending=False)
+    print(f"  Ladywell: {len(here)} sites, {here.Hectares.sum():.2f} ha ({here.Hectares.sum() / ward.area * 1e6:.2f}% of the ward), "
+          f"{here.NetDwellingsRangeTo.sum():.0f} homes; Lewisham: {len(d)} sites, {d.Hectares.sum():.1f} ha "
+          f"({d.Hectares.sum() / borough.area * 1e6:.1f}%), {d.Hectares.isna().sum()} with no area given")
+    f = Frame(ward, 60)
+    fetch_zip(GREENSPACE_ZIP, CACHE / "greenspace")
+    g = gpd.read_file(next((CACHE / "greenspace").rglob("*GreenspaceSite.shp")), bbox=ward.bounds)
+    parks = g[g.distName1.isin([s for sites in PLACES.values() for s in sites])].make_valid().union_all().intersection(ward)
+    areas = [{"band": 2, "path": f.path(parks)}]
+    for _, s in here.iterrows():
+        permitted = str(s.PA1Status).strip() == "Approved site"  # lapsed permissions do not count
+        name = s.SiteNameAddress.strip().replace(" (remainder of site)", "").replace("323 Lewisham High Street, Ravensbourne Arms", "Ravensbourne Arms, 323 Lewisham High Street")
+        rows = f"Size: {s.Hectares:g} hectares|Homes: {s.NetDwellingsRangeTo:.0f}|Planning permission: {'yes' if permitted else 'none in force'}"
+        print(f"  {name}: {rows}")
+        areas.append({"band": 0 if permitted else 1, "path": f.path(s.geometry.buffer(38), 0.5), "name": name, "rows": rows, "inside": True})
+    save("brownfield", {
+        "source": "Lewisham Council, brownfield land register, via planning.data.gov.uk, and Ordnance Survey, OS Open Greenspace and OS Open Rivers, Open Government Licence v3" + BOUNDARY_CREDIT,
+        "wardPath": f.path(ward), "riverPath": river(f), "areas": areas, "zones": [],
+    })
+
+
 def main():
     CACHE.mkdir(parents=True, exist_ok=True)
     wards = fetch_geojson(WARDS_URL, where="LAD25CD='E09000023'")
     ward = wards[wards.WD25CD == WARD].union_all()
-    makers = {"trees": trees, "air": air, "doorstep": doorstep, "fuel": fuel, "digital": digital, "flood": flood, "slopes": slopes, "riverside": riverside}
+    makers = {"trees": trees, "air": air, "doorstep": doorstep, "fuel": fuel, "digital": digital, "flood": flood, "slopes": slopes, "riverside": riverside, "brownfield": brownfield}
     for name in sys.argv[1:] or makers:
         makers[name](ward)
 

@@ -189,6 +189,8 @@ source can't be fetched, leave the old indicator alone and flag it to the user r
 shipping a weaker number, and when you revisit any inherited indicator whose notes say "primary
 source not yet queried", fetch it first.
 
+**Count from the council's own register, not a platform's combined copy (brownfield land, December 2026).** The first count of brownfield sites in Ladywell used planning.data.gov.uk's combined file and gave 10. Three of those had been completed or dropped from the register: the platform hadn't carried over their end dates. The council's own file, linked from the same platform, gives 7. The general rule: when a national platform republishes local registers, use it to find the council's file, then count from that file.
+
 ### 1.5 Data Interpretation
 - **Gender-specific data handling**:
   - If male and female data are similar, use an average figure without explicitly mentioning gender

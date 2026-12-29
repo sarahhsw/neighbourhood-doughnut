@@ -18,6 +18,7 @@ when you're doing something this file doesn't cover.
 - Join points into one line only when they share geography and method; otherwise give each a `series` label (drawn as a separate coloured line). [2.5]
 - Small-area modelled estimates (e.g. DESNZ LSOA fuel poverty) aren't for tracking one area over time; don't claim a local trend from them. [2.5]
 - Use the most granular real geography; set `geography_of_data` honestly from the 2.7 taxonomy. [2.7]
+- When a national platform republishes a council's register, count from the council's own file: the combined copy can still show finished entries as current. [1.4]
 - Match spreadsheet rows by ONS/GSS code, never by name; check for suppressed cells. [1.6]
 - "I couldn't fetch it" must never become "it doesn't exist" in reader-facing copy. [2.5]
 - Before removing an indicator, check whether another dimension shares its name. [2.5]

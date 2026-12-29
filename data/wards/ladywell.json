@@ -3899,7 +3899,7 @@
       "lens": "local_ecological",
       "dimension": "water_provisioning",
       "target": {
-        "text": "Good ecological status by 2027 (Environment Agency objective for this water body, low confidence); good overall status by 2063.",
+        "text": "Good ecological status by 2027 (current 2022 plan, low confidence; also proposed in the draft 2026 plan).",
         "source_body": "Environment Agency - Thames River Basin Management Plan objectives (Catchment Data Explorer)",
         "has_official_target": true
       },
@@ -3912,16 +3912,16 @@
       "snapshot": {
         "value": "Moderate",
         "unit": null,
-        "year": "2022",
-        "date": "Cycle 3 classification"
+        "year": "2025",
+        "date": "Cycle 4 classification"
       },
       "status": "overshoot",
       "geography_of_data": "water_body",
       "source": {
         "name": "Environment Agency - Catchment Data Explorer, Ravensbourne (Catford to Deptford) water body GB106039023270",
         "url": "https://environment.data.gov.uk/catchment-planning/WaterBody/GB106039023270",
-        "accessed": "2026-11-19",
-        "notes": "Classifications CSV (data updated 17 March 2025). The EA published 2025 classifications on 6 August 2026, but as of 20 November 2026 the Catchment Data Explorer still shows 2022 as the latest year for this water body. The water body's geometry was intersected with the ONS 2022 ward boundary: it runs through Ladywell (Ladywell Fields); the upstream Keston-to-Catford water body (GB106039023260) does not. Ecological status: 2009 Poor, 2010 Poor, 2011 Bad, 2012 Bad, 2013 Poor (cycle 2; cycle 1 rated 2013 Moderate), 2014 Moderate, 2015 Moderate, 2016 Moderate, 2019 Moderate, 2022 Moderate. Classification methods change between planning cycles (cycle 1 to 2009-15, cycle 3 for 2019 and 2022), so no line is drawn. In 2022: fish Bad, invertebrates Moderate, macrophytes Poor, phosphate Poor, dissolved oxygen and ammonia High. Chemical status failed in 2019 (PFOS and PBDEs); in 2022 it is listed as 'does not require assessment'. Designated heavily modified. Reasons for not achieving good status (cycle 3) include physical modification (flood protection structures, barriers to fish, urbanisation), sewage discharges, leaking sewers and misconnected household drains (confirmed for invertebrates). Objectives CSV: ecological Good by 2027 (low confidence), overall Good by 2063."
+        "accessed": "2026-12-29",
+        "notes": "Classifications, reasons and objectives CSVs, 2025 classification (published by the EA on 6 August 2026; read 29 December 2026). The water body's geometry was intersected with the ONS 2022 ward boundary: it runs through Ladywell (Ladywell Fields); the upstream Keston-to-Catford water body (GB106039023260) does not. Ecological status: 2009 Poor, 2010 Poor, 2011 Bad, 2012 Bad, 2013 Poor (cycle 2; cycle 1 rated 2013 Moderate), 2014 Moderate, 2015 Moderate, 2016 Moderate, 2019 Moderate, 2022 Moderate, 2025 Moderate (cycles 3 and 4). Classification methods change between planning cycles, so no line is drawn. In 2025: fish Bad (rolled forward from 2016), invertebrates Moderate (from 2022), macrophytes Poor (from 2019), phosphate Poor, ammonia Good, dissolved oxygen High. Chemical status failed in 2025 (PFOS and PBDE), as in 2019; 2022 is listed as 'does not require assessment'. Designated heavily modified. Reasons for not achieving good status (draft 2026 plan data): barriers (fish, confirmed), land drainage structures (fish, probable), flood protection and urbanisation (confirmed), sewage discharges, incidents and leaking sewers (probable), and misconnected household drains (confirmed for invertebrates, probable for phosphate). Objectives: ecological Good by 2027 in the current 2022 plan (low confidence) and in the draft 2026 plan published 21 December 2026, which gives overall Good by 2063."
       },
       "confidence": "high",
       "community_notes": []
@@ -5145,7 +5145,40 @@
       },
       "confidence": "medium",
       "community_notes": []
+    },
+    {
+      "ward": "Ladywell",
+      "ward_code": "E05013725",
+      "lens": "local_ecological",
+      "dimension": "erosion_protection",
+      "target": {
+        "text": "No official GLA or UK Government target established for this dimension.",
+        "source_body": "none_found",
+        "has_official_target": false
+      },
+      "indicator": "Previously built-on land listed for new homes (hectares)",
+      "threshold": {
+        "value": null,
+        "unit": null,
+        "description": null
+      },
+      "snapshot": {
+        "value": 1.5,
+        "unit": "hectares",
+        "year": "2025",
+        "date": "latest entries dated December 2025"
+      },
+      "status": "descriptive_only",
+      "geography_of_data": "ward",
+      "source": {
+        "name": "Lewisham Council's brownfield land register, via the government's Planning Data platform",
+        "url": "https://www.planning.data.gov.uk/dataset/brownfield-land",
+        "accessed": "2026-12-29",
+        "notes": "The council's own register file, as collected by planning.data.gov.uk, entries with no end date whose point falls in the ONS ward boundary: 7 sites, 1.53 ha of 204.7 ha (0.75%), up to 195 net homes, 102 of them at PLACE/Ladywell. 2 are marked as approved; 3 permissions have lapsed and 2 sites are Local Plan allocations. Lewisham: 167 sites, 116.6 ha of 3,518 ha (3.3%); 4 have no area given. The platform's combined file is not used: it still shows completed sites as current (such as 93-99 Ladywell Road and 70-70a Loampit Hill). The register covers sites of at least 0.25 ha or able to take at least five homes, judged suitable for housing, so it is not a list of all brownfield land, and it does not say which sites are polluted. No time series: past editions are only partly kept. Soil sealing, industrial contamination: Environment Agency, The state of the environment: soil (2019). Local Plan (adopted July 2025), paragraph 3.26 and Policy SD11 (ground conditions). Contaminated land: no indicator, because Lewisham's register of formally contaminated sites is on the council's website, which could not be read, and the Environment Agency's special sites download was broken on 29 December 2026."
+      },
+      "confidence": "medium",
+      "community_notes": []
     }
   ],
-  "generated_at": "2026-12-29T11:20:55+00:00"
+  "generated_at": "2026-12-29T12:06:54+00:00"
 }

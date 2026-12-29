@@ -947,13 +947,13 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
 
         if (dimensionName === 'temperature_regulation') {
             return [{
-                title: 'Lewisham Local Plan 2020-2040: emissions and heat (Policies SD2, SD3 and SD5)',
-                year: 'Adopted July 2025',
+                title: 'Lewisham\'s Climate Emergency Action Plan',
+                year: '2024 edition',
                 sources: [
-                    { name: 'Lewisham Local Plan - Proposed Submission Document, chapter 11 (Regulation 19 pre-submission version, 2023)', url: 'https://consultation.lewisham.gov.uk/planning/reg19consultation/supporting_documents/Lewishan%20Local%20Plan%20%20Proposed%20Submission%20Document%20reduced%20file%20size.pdf' },
-                    { name: 'Adopted Lewisham Local Plan 2020-2040 - planning.data.gov.uk record', url: 'https://www.planning.data.gov.uk/entity/3801532' }
+                    { name: 'Climate Emergency Action Plan 2024 - Lewisham Council (copy held in mySociety\'s database of council climate plans)', url: 'https://cape.mysociety.org/media/data/plans/london-borough-of-lewisham-68e3182.pdf' },
+                    { name: 'South London council approves £470m retrofit strategy - Inside Housing (March 2025)', url: 'https://www.insidehousing.co.uk/news/south-london-council-approves-470m-retrofit-strategy-91039' }
                 ],
-                summary: `<p>Lewisham's Local Plan, adopted in July 2025, sets the planning rules for new building until 2040, including how it should cut emissions and cope with heat. In its pre-submission version of 2023, which may have changed on adoption, large developments must be net zero carbon, paying into the council's carbon offset fund or cutting carbon elsewhere if they fall short on site. On heat, the plan explains that built-up areas absorb and hold warmth, a significant health risk for older people and those with certain health conditions. New buildings must be designed to reduce overheating and the need for air conditioning, and large schemes with public space should provide shade, with planting as the priority. These rules mostly shape what gets built next. Homes are the borough's largest source of emissions, yet for existing ones the plan mainly encourages insulation and other improvements rather than requiring them.</p>`
+                summary: `<p>Lewisham Council declared a climate emergency in 2019 and approved a plan to tackle it in 2020. The 2024 edition keeps the ambition of a net zero borough by 2030. The council's own operations produce only about 2% of the borough's direct emissions and its housing another 5%, so most of the change depends on residents, businesses, the Mayor of London and national government. The plan committed the council to inspecting shared rented homes for cold, helping low-income residents cut heating costs, using its Local Plan to make new buildings net zero, and closing more roads outside schools at drop-off and pick-up times. To cope with a changing climate, it promised more trees, shade on council land and drainage that soaks up rain. Paying for it is harder. In March 2025 the council put the cost of fully decarbonising its own 19,000 homes at £470 million, and approved a draft strategy to do this in phases without committing to meet the full cost.</p>`
             }, {
                 title: 'Heat Ready London: the capital\'s first heat plan',
                 year: 'June 2026',

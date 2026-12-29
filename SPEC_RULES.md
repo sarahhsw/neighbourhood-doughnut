@@ -101,6 +101,7 @@ when you're doing something this file doesn't cover.
 
 - Every dimension needs at least one local or London policy card as well as the research card. [3.1]
 - At most 3 documents including the global research card; 2 is often enough.
+- A policy the page's text relies on for a target or cause needs its own card; at the limit of 3, replace the card least tied to the text. [2.5]
 - One document per distinct policy area; read the actual document and confirm it's the latest version.
 - If a card's document is more than about five years old, look for the programme or strategy that superseded it. [3.1]
 - Structure a council-plan card as problem, response, takeaway; end with the one thing the reader should remember. [3.2]

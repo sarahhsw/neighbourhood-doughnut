@@ -479,7 +479,7 @@ def build_temperature_regulation():
         ),
         geography=GeographyLevel.BOROUGH_INHERITED,
         confidence=Confidence.HIGH,
-        target_text="Net zero: Lewisham's Climate Emergency Action Plan (approved 2020) aims for a carbon-neutral borough by 2030 (Lewisham Air Quality Action Plan 2022-2027 foreword); the Mayor's target for London is 2030 (he said on 21 May 2026 that London is not on course); the Climate Change Act 2008 sets UK net zero by 2050.",
+        target_text="Net zero: Lewisham's Climate Emergency Action Plan (approved 2020; 2024 edition) aims for a net zero borough by 2030; the Mayor's target for London is 2030 (he said on 21 May 2026 that London is not on course); the Climate Change Act 2008 sets UK net zero by 2050.",
         trend=(
             [{"period": str(y), "value": v, "series": "Lewisham"} for y, v in zip(yrs,
                 [3.75, 3.80, 3.49, 3.15, 3.10, 2.58, 2.55, 2.32, 2.17, 2.12])]

@@ -1516,6 +1516,14 @@ says the index has no target and gives the one proposed by the government's advi
 for each indicator look for a local, London and national target; state the nearest one with whether
 it is on course, and call a proposal a proposal.
 
+**A plan named in the text needs its context card (Temperature regulation, December 2026).** The text
+cited Lewisham's Climate Emergency Action Plan for the 2030 target, but the page had no card on it; the
+user pointed out the gap. With three cards already there, the plan replaced the Local Plan card, and its
+link to the Local Plan is one sentence inside the new card. General rule: if the text relies on a policy
+for a target or cause, give that policy a card; at the limit, replace the card least tied to the text.
+mySociety's CAPE database (cape.mysociety.org) holds copies of council climate plans when the council's
+own site can't be read.
+
 **On phones, charts fill the column and legends go underneath (December 2026).** Trend charts kept
 their desktop 600px layout on phones, so the plot shrank beside its legend with tiny labels and
 blank space above and below. The user asked for full-width charts with the legend under them.

@@ -4776,7 +4776,7 @@
       "lens": "local_ecological",
       "dimension": "temperature_regulation",
       "target": {
-        "text": "Net zero: Lewisham's Climate Emergency Action Plan (approved 2020) aims for a carbon-neutral borough by 2030 (Lewisham Air Quality Action Plan 2022-2027 foreword); the Mayor's target for London is 2030 (he said on 21 May 2026 that London is not on course); the Climate Change Act 2008 sets UK net zero by 2050.",
+        "text": "Net zero: Lewisham's Climate Emergency Action Plan (approved 2020; 2024 edition) aims for a net zero borough by 2030; the Mayor's target for London is 2030 (he said on 21 May 2026 that London is not on course); the Climate Change Act 2008 sets UK net zero by 2050.",
         "source_body": "Lewisham Council; Mayor of London; UK Climate Change Act 2008",
         "has_official_target": true
       },
@@ -5116,5 +5116,5 @@
       "community_notes": []
     }
   ],
-  "generated_at": "2026-12-29T06:57:29+00:00"
+  "generated_at": "2026-12-29T07:03:01+00:00"
 }

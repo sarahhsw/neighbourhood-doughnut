@@ -1524,6 +1524,13 @@ for a target or cause, give that policy a card; at the limit, replace the card l
 mySociety's CAPE database (cape.mysociety.org) holds copies of council climate plans when the council's
 own site can't be read.
 
+**Say what a partial measure leaves out, and add the national picture (Energy harvesting, December
+2026).** The text said solar was "the only renewable source with published output". The user asked
+whether other sources were pulled too, then asked for the UK renewable share on the same chart. The
+text now names the waste-burning plant whose output is withheld, and the chart has a "UK renewables,
+% of generation" line. General rule: name the missing source in the copy, and when a context line uses a
+different measure, say so in its label and in `source.notes`.
+
 **On phones, charts fill the column and legends go underneath (December 2026).** Trend charts kept
 their desktop 600px layout on phones, so the plot shrank beside its legend with tiny labels and
 blank space above and below. The user asked for full-width charts with the legend under them.

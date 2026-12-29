@@ -252,7 +252,7 @@ def build_energy_harvesting():
         indicator="% of electricity use matched by solar generated in the borough",
         snapshot=Snapshot(value=1.1, unit="%", year="2024"),
         source=Source(
-            name="DESNZ - Regional Renewable Statistics: renewable electricity by local authority 2014-2025 (September 2026); Total final energy consumption 2005-2024",
+            name="DESNZ - Regional Renewable Statistics: renewable electricity by local authority 2014-2025 (September 2026); Total final energy consumption 2005-2024; Digest of UK Energy Statistics, Table 6.2 (July 2026)",
             url="https://www.gov.uk/government/statistics/regional-renewable-statistics",
             accessed=ACCESSED,
             notes=(
@@ -263,17 +263,23 @@ def build_energy_harvesting():
                 "is suppressed ([X]) from 2019 for confidentiality, so a full renewable share cannot be calculated. 2025 is not used: "
                 "DESNZ notes many 2025 installations could not yet be assigned to a local authority, and 2025 consumption is not "
                 "published. London series uses the sum of London local authority rows (installations not assigned to any authority "
-                "are excluded)."
+                "are excluded). UK line, for context: all renewable generation as a share of total UK "
+                "electricity generation, DUKES 2026 Table 6.2 (July 2026), e.g. 2024: 144,485 of 286,028 GWh = 50.5%, of which wind "
+                "83,618 GWh. It is a share of generation, not of use, so it is not the same measure as the local lines."
             ),
         ),
         geography=GeographyLevel.BOROUGH_INHERITED,
         confidence=Confidence.MEDIUM,
-        target_text="No local target for renewable electricity share.",
+        target_text="No local target for renewable electricity share. National: clean sources to produce at least 95% of Great Britain's generation by 2030 (Clean Power 2030 Action Plan, December 2024).",
         trend=(
-            [{"period": str(y), "value": v, "series": "Lewisham"} for y, v in zip(range(2015, 2025),
-                [0.36, 0.44, 0.46, 0.52, 0.68, 0.50, 0.72, 0.99, 0.97, 1.10])]
-            + [{"period": str(y), "value": v, "series": "London"} for y, v in zip(range(2015, 2025),
+            # London first, so Lewisham's line is drawn on top where the two nearly touch
+            [{"period": str(y), "value": v, "series": "London"} for y, v in zip(range(2015, 2025),
                 [0.19, 0.24, 0.27, 0.31, 0.43, 0.33, 0.47, 0.62, 0.63, 0.70])]
+            + [{"period": str(y), "value": v, "series": "Lewisham"} for y, v in zip(range(2015, 2025),
+                [0.36, 0.44, 0.46, 0.52, 0.68, 0.50, 0.72, 0.99, 0.97, 1.10])]
+            # Context line, a different measure: renewables (all types) as a share of UK generation
+            + [{"period": str(y), "value": v, "series": "UK renewables, % of generation"} for y, v in zip(range(2015, 2025),
+                [24.6, 24.5, 29.2, 33.0, 36.6, 43.1, 39.8, 41.6, 46.7, 50.5])]
         ),
     )
 

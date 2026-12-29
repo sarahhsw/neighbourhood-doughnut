@@ -95,6 +95,7 @@ when you're doing something this file doesn't cover.
 - Give a change over time a yardstick: the same-period change for London and England, and any target (or say that the obvious target measures something else). [2.2]
 - For each indicator, state the nearest target (local, London, UK) and whether it is on course, or say there isn't one; call a proposal a proposal. [2.5]
 - A map tooltip names the place in words, with no area code; leave the explanation to the text. [2.5]
+- If a measure leaves something out, name what is missing; if a chart's context line uses a different measure, its label must say so. [2.5]
 - On phones, charts fill the column and legends sit under them; use `chartFrame()` and `chartLegend()`. [2.5]
 
 ## Context cards [3]

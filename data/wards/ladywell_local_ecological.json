@@ -455,7 +455,7 @@
       "lens": "local_ecological",
       "dimension": "energy_harvesting",
       "target": {
-        "text": "No local target for renewable electricity share.",
+        "text": "No local target for renewable electricity share. National: clean sources to produce at least 95% of Great Britain's generation by 2030 (Clean Power 2030 Action Plan, December 2024).",
         "source_body": "none_found",
         "has_official_target": false
       },
@@ -474,14 +474,64 @@
       "status": "descriptive_only",
       "geography_of_data": "borough_inherited",
       "source": {
-        "name": "DESNZ - Regional Renewable Statistics: renewable electricity by local authority 2014-2025 (September 2026); Total final energy consumption 2005-2024",
+        "name": "DESNZ - Regional Renewable Statistics: renewable electricity by local authority 2014-2025 (September 2026); Total final energy consumption 2005-2024; Digest of UK Energy Statistics, Table 6.2 (July 2026)",
         "url": "https://www.gov.uk/government/statistics/regional-renewable-statistics",
         "accessed": "2026-11-19",
-        "notes": "Solar PV generation in Lewisham (MWh) divided by Lewisham's electricity consumption from the total final energy consumption tables (ktoe x 11.63). 2024: 7,078 MWh of 641.7 GWh = 1.1%. Installed solar capacity rose from 3.3 MW (2015) to 9.9 MW (2024) and 11.0 MW (2025). Solar is the only renewable source with published Lewisham generation: the borough also has 35 MW of municipal solid waste (energy-from-waste) capacity, whose generation is suppressed ([X]) from 2019 for confidentiality, so a full renewable share cannot be calculated. 2025 is not used: DESNZ notes many 2025 installations could not yet be assigned to a local authority, and 2025 consumption is not published. London series uses the sum of London local authority rows (installations not assigned to any authority are excluded)."
+        "notes": "Solar PV generation in Lewisham (MWh) divided by Lewisham's electricity consumption from the total final energy consumption tables (ktoe x 11.63). 2024: 7,078 MWh of 641.7 GWh = 1.1%. Installed solar capacity rose from 3.3 MW (2015) to 9.9 MW (2024) and 11.0 MW (2025). Solar is the only renewable source with published Lewisham generation: the borough also has 35 MW of municipal solid waste (energy-from-waste) capacity, whose generation is suppressed ([X]) from 2019 for confidentiality, so a full renewable share cannot be calculated. 2025 is not used: DESNZ notes many 2025 installations could not yet be assigned to a local authority, and 2025 consumption is not published. London series uses the sum of London local authority rows (installations not assigned to any authority are excluded). UK line, for context: all renewable generation as a share of total UK electricity generation, DUKES 2026 Table 6.2 (July 2026), e.g. 2024: 144,485 of 286,028 GWh = 50.5%, of which wind 83,618 GWh. It is a share of generation, not of use, so it is not the same measure as the local lines."
       },
       "confidence": "medium",
       "community_notes": [],
       "trend": [
+        {
+          "period": "2015",
+          "value": 0.19,
+          "series": "London"
+        },
+        {
+          "period": "2016",
+          "value": 0.24,
+          "series": "London"
+        },
+        {
+          "period": "2017",
+          "value": 0.27,
+          "series": "London"
+        },
+        {
+          "period": "2018",
+          "value": 0.31,
+          "series": "London"
+        },
+        {
+          "period": "2019",
+          "value": 0.43,
+          "series": "London"
+        },
+        {
+          "period": "2020",
+          "value": 0.33,
+          "series": "London"
+        },
+        {
+          "period": "2021",
+          "value": 0.47,
+          "series": "London"
+        },
+        {
+          "period": "2022",
+          "value": 0.62,
+          "series": "London"
+        },
+        {
+          "period": "2023",
+          "value": 0.63,
+          "series": "London"
+        },
+        {
+          "period": "2024",
+          "value": 0.7,
+          "series": "London"
+        },
         {
           "period": "2015",
           "value": 0.36,
@@ -534,53 +584,53 @@
         },
         {
           "period": "2015",
-          "value": 0.19,
-          "series": "London"
+          "value": 24.6,
+          "series": "UK renewables, % of generation"
         },
         {
           "period": "2016",
-          "value": 0.24,
-          "series": "London"
+          "value": 24.5,
+          "series": "UK renewables, % of generation"
         },
         {
           "period": "2017",
-          "value": 0.27,
-          "series": "London"
+          "value": 29.2,
+          "series": "UK renewables, % of generation"
         },
         {
           "period": "2018",
-          "value": 0.31,
-          "series": "London"
+          "value": 33.0,
+          "series": "UK renewables, % of generation"
         },
         {
           "period": "2019",
-          "value": 0.43,
-          "series": "London"
+          "value": 36.6,
+          "series": "UK renewables, % of generation"
         },
         {
           "period": "2020",
-          "value": 0.33,
-          "series": "London"
+          "value": 43.1,
+          "series": "UK renewables, % of generation"
         },
         {
           "period": "2021",
-          "value": 0.47,
-          "series": "London"
+          "value": 39.8,
+          "series": "UK renewables, % of generation"
         },
         {
           "period": "2022",
-          "value": 0.62,
-          "series": "London"
+          "value": 41.6,
+          "series": "UK renewables, % of generation"
         },
         {
           "period": "2023",
-          "value": 0.63,
-          "series": "London"
+          "value": 46.7,
+          "series": "UK renewables, % of generation"
         },
         {
           "period": "2024",
-          "value": 0.7,
-          "series": "London"
+          "value": 50.5,
+          "series": "UK renewables, % of generation"
         }
       ]
     },

@@ -858,7 +858,7 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
 
         // Local ecological: biodiversity support
         if (baseName === '% of land identified for nature recovery (London Local Nature Recovery Strategy)') {
-            return `London's first Local Nature Recovery Strategy marks 26.5% of Ladywell's land as a place where nature could be restored, by changing how land is managed or creating new habitat, against 19.5% of Lewisham and 28.4% of London. In Ladywell, most is parks and open spaces, with woodland, floodplain, meadow, river and other habitats. Healthy habitats give wildlife a home, cool the city, reduce flooding, help clean the air and support physical and mental health. Almost all of this land appears to be counted as important for nature already, so most opportunity lies within existing sites. The council lists Ladywell Fields, Hilly Fields and the cemeteries as wildlife sites. Councils must take the strategy into account in planning decisions, and it is meant to steer money for nature towards these places.`;
+            return `London's first Local Nature Recovery Strategy marks 26.5% of Ladywell's land as a place where nature could be restored, by changing how land is managed or creating new habitat, against 19.5% of Lewisham and 28.4% of London. In Ladywell, most is parks and open spaces, with woodland, floodplain, meadow, river and other habitats. Healthy habitats give wildlife a home, cool the city, reduce flooding, help clean the air and support physical and mental health. Almost all of this land already counts as important for nature, so most of the opportunity lies in improving existing sites. The council lists Ladywell Fields, Hilly Fields and the cemeteries as wildlife sites. Councils must take the strategy into account in planning decisions, and it is meant to steer money for nature towards these places.`;
         }
 
         // Local ecological: energy harvesting
@@ -2402,7 +2402,7 @@ async function renderNatureRecoveryMap() {
                 <path d="${data.wardPath}" fill="none" stroke="#3A3A3A" stroke-width="1.6" pointer-events="none"/>
             </svg>
             <div style="font-size:12.5px; max-width:480px; margin-top:10px;">${legend}</div>
-            <p style="font-size:12.5px; opacity:0.7; margin-top:8px; max-width:480px;">Ladywell is outlined, with the Ravensbourne in blue. Hover over or tap an area to see what the strategy suggests there and how it would help. Suggestions may suit only part of an area. The green areas are our estimate from the strategy's maps, because its open data leaves out local wildlife sites. The council's Local Plan lists the cemeteries, Ladywell Fields, St Mary's Churchyard and Hilly Fields as wildlife sites.</p>
+            <p style="font-size:12.5px; opacity:0.7; margin-top:8px; max-width:480px;">Ladywell is outlined, with the Ravensbourne in blue. Hover over or tap an area to see what the strategy suggests there and how it would help. Suggestions may suit only part of an area. The open data leaves out local wildlife sites, so we worked out the green areas: they are the suggested land that the strategy doesn't mark as "could become important". The council's Local Plan lists the cemeteries, Ladywell Fields, St Mary's Churchyard and Hilly Fields as wildlife sites.</p>
         `;
         attachMarkTooltips(container);
     } catch (e) {

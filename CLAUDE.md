@@ -58,6 +58,12 @@ A subagent started via the `Agent` tool (anything other than a `fork`) does not 
 
 ## Working through Todoist tasks
 
-`/do-tasks` (`.claude/skills/do-tasks/SKILL.md`) runs this whole routine.
+The user's account-level `do-tasks` skill runs the general routine (`/do-tasks:do-tasks`, or "work through my todoist tasks"). What is specific to this site:
+
+- Do the tasks under the copy quality gate above. A task that corrects something on a page is a correction, so close the loop on it too.
+- Bump the `?v=` number in `site/ward.html` for each script or stylesheet you change; otherwise browsers keep showing the old one.
+- Run `node scripts/render_check.js` on the changed dimensions and look at them at desktop and phone width.
+- If the working branch's pull request has merged, restart the branch from the latest `master` before starting.
+- Check a task off only once the preview serves the new `?v=` number.
 
 The user's preference: after finishing a block of tasks from Todoist (e.g. the "Claude 🦀" project), give them one preview link for the whole block, not one per task. Previews are built only for pull requests: `.github/workflows/pr-preview.yml` publishes `site/` to `https://sarahhsw.github.io/neighbourhood-doughnut/pr-preview/pr-<number>/`. So the preview link needs an open PR from the working branch against `master`. Link to `.../pr-preview/pr-<number>/ward.html` and name the dimension card to click, since dimension pages have no URL of their own. The preview deploys a minute or two after each push; check the PR's preview comment before sharing the link. When reporting back, just say it's done and give the preview link: no summary of changes or process notes unless the user asks.

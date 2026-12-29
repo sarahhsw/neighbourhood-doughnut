@@ -858,7 +858,7 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
 
         // Local ecological: biodiversity support
         if (baseName === '% of land identified for nature recovery (London Local Nature Recovery Strategy)') {
-            return `London's first Local Nature Recovery Strategy marks 26.5% of Ladywell's land as a place where nature could be restored, by changing how land is managed or creating new habitat, against 19.5% of Lewisham and 28.4% of London. In Ladywell, most of it is parks and open spaces, with woodland, floodplain, meadow, river and other habitats. Healthy habitats give wildlife a home, cool the city, reduce flooding, help clean the air and support physical and mental health. Almost all of this land, including Ladywell Fields, Hilly Fields, Lewisham Park and the cemeteries, appears to be already counted as important for nature, so most of the opportunity lies within existing sites. Councils must take the strategy into account in planning decisions, and it is meant to steer money for nature towards these places.`;
+            return `London's first Local Nature Recovery Strategy marks 26.5% of Ladywell's land as a place where nature could be restored, by changing how land is managed or creating new habitat, against 19.5% of Lewisham and 28.4% of London. In Ladywell, most is parks and open spaces, with woodland, floodplain, meadow, river and other habitats. Healthy habitats give wildlife a home, cool the city, reduce flooding, help clean the air and support physical and mental health. Almost all of this land, including Ladywell Fields, Hilly Fields, Lewisham Park and the cemeteries, appears to be counted as important for nature already, so most of the opportunity lies within existing sites. Councils must take the strategy into account in planning decisions, and it is meant to steer money for nature towards these places.`;
         }
 
         // Local ecological: energy harvesting
@@ -965,14 +965,14 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                 ],
                 summary: `<p>The UK is one of the most nature-depleted countries in the world. London's first Local Nature Recovery Strategy sets out how the city can help reverse that, guided by six principles:</p>
                     <ul>
-                        <li><strong>Help people enjoy nature</strong> - make it easier to connect with, while protecting the most sensitive places.</li>
+                        <li><strong>Help people enjoy nature</strong> - while protecting the most sensitive places.</li>
                         <li><strong>Bigger, better, more connected, and more habitats</strong> - create, improve and join up a mix of them.</li>
                         <li><strong>Boost wildlife populations</strong> - increase numbers, especially of native and threatened species.</li>
-                        <li><strong>Help pollinators and minibeasts thrive</strong> - support bees, butterflies and other invertebrates.</li>
-                        <li><strong>Support healthy soils</strong> - restore soils and fungi, and disturb them less.</li>
-                        <li><strong>Protect wildlife from invasive species and disease</strong> - keep both under control.</li>
+                        <li><strong>Help pollinators and minibeasts thrive</strong> - including bees and butterflies.</li>
+                        <li><strong>Support healthy soils</strong> - restore and protect soils and fungi.</li>
+                        <li><strong>Protect wildlife from invasive species and disease</strong> - to safeguard valuable habitats.</li>
                     </ul>
-                    <p>Councils must have regard to the strategy in planning, and developers, who must leave habitat at least 10% better than they found it, earn 15% more credit for habitat that delivers its measures. Community groups can use its map to plan projects and attract funding.</p>`
+                    <p>Its priorities turn these into action: nest boxes on buildings, wilder parks, green corridors, woodland, rivers, wetland, meadows, and deadwood for beetles. Councils must have regard to the strategy in planning, and developers, who must leave habitat at least 10% better than they found it, earn 15% more credit for delivering its measures. Community groups can use its map to seek funding.</p>`
             }];
         }
 

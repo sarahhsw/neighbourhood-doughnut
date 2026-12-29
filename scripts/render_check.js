@@ -48,6 +48,9 @@ const server = http.createServer((req, res) => {
     const text = await page.$eval('#detail-container', e => e.innerText);
     const bad = (text.match(/\bundefined\b|\bNaN\b/g) || []).length;
     if (bad) failed = true;
+    const readouts = await page.$$eval('.value-readout', els => els.map(e => e.innerText.replace(/\s+/g, ' ')));
+    const twice = readouts.filter(r => /%.*(\s%|\(%|% of )/.test(r.replace(/^[\d.,]+% of /, '%')));
+    if (twice.length) { failed = true; console.log(`${dim}: "%" repeated beside the value: ${JSON.stringify(twice)}`); }
     console.log(`${dim}: ${charts} chart(s); headlines ${JSON.stringify(values)}${bad ? `; ${bad} undefined/NaN` : ''}`);
     if (shotDir) {
       fs.mkdirSync(shotDir, { recursive: true });

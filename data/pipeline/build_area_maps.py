@@ -15,6 +15,7 @@ Builds the maps drawn by renderAreaMap() in site/js/app.js, one JSON file each i
 The flood maker also prints the share of properties at risk that the Water provisioning page's headline uses; slopes and
 riverside print the shares that the Erosion Protection page's headlines use.
 
+Each map's `source` credit is shown on site/credits.html, not under the map: update that page when a source changes.
 All sources are under the Open Government Licence, except the Sentinel-2 images (free, full and open Copernicus licence). City Hall's own tree canopy and green cover shapes
 (Datastore 2w4m3 and e56n0) are "All Rights Reserved", so they are not used here.
 

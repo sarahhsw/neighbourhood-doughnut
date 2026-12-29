@@ -183,6 +183,7 @@ def build_water_provisioning():
             url="https://www.gov.uk/government/publications/water-and-sewerage-companies-in-england-environmental-performance-report-2025/thames-water-epa-data-report-2025",
             accessed="2026-12-29",
             notes=(
+                "Shown inside the river status section of the page (user request, December 2026), because sewage is a probable reason for that status. "
                 "Total pollution incidents (sewerage), categories 1 to 3, calendar years. The target tightens each year (223 in 2024, 256 in 2021). "
                 "Per 10,000 km of sewer: 35, against 41 for the sector. Adding 85 incidents from water supply pipes and works gives 464. "
                 "Serious incidents (categories 1 and 2, all assets): 24 in 2025, 33 in 2024, 14 in 2023; the most of any company. "

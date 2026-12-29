@@ -2295,6 +2295,22 @@ combine them: "there are too many indicators on the page". Household use stayed,
 its text now says the area is seriously water-stressed and what that allows. General rule: a one-off
 classification explains why a measure matters, so fold it in and link both sources.
 
+**A cause and its effect can share a section (Water provisioning, December 2026).** Asked to combine
+sewage pollution incidents with river status "if it makes sense": it did, because the Environment Agency
+lists sewage as a probable reason the Ravensbourne falls short of good. Both headline values stay, with
+one chart, one text and both sources. The local figure leads, and the text says the other covers the
+whole company area.
+
+**Don't show the same sign twice (December 2026).** The flood headline read "32% % of properties in areas
+at long-term flood risk". The user: "unnecessarily 2 % signs I have mentioned this before". It had not
+been written down, so it came back. General rule: the value carries the unit; the label beside it doesn't.
+
+**Keep source lines short (December 2026).** The flood map had a five-line licence statement directly
+above a source line naming the same data. The user: "so many data source reference, consolidate or make
+more concise?" The Open Government Licence requires credits but allows a link to a page holding them, so
+they moved to `site/credits.html`. Source lines now give publisher and dataset; table numbers and release
+dates stay in the data files.
+
 **Two measures of one story make one indicator, led by the one with a trend (Water, December
 2026).** The water page had separate cards for households in water poverty (one year of data) and
 customers with a discounted bill (five years). The user said they tell the same story and asked for

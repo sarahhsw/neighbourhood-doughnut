@@ -226,6 +226,61 @@ function chartLegend(items) {
         `<span><i style="background:${i.color}"></i>${i.label}</span>`).join('')}</div>`;
 }
 
+// The headline value already carries its "%", so don't repeat the sign in the label beside it:
+// "32%" + "% of properties at risk" reads "32% of properties at risk".
+function labelBesideValue(label, unit) {
+    if (!unit || !unit.startsWith('%')) return label;
+    return label
+        .replace(` (${unit})`, '')
+        .replace(`(${unit}, `, '(')
+        .replace(/^% /, '')
+        .replace('% of', 'share of');
+}
+
+// Source lines name the publisher and dataset only. Table numbers, release dates and secondary
+// releases stay in the data files' full source names and notes.
+const SHORT_SOURCE_NAMES = {
+    "DLUHC / MHCLG Statutory Homelessness - Detailed Local Authority Level Tables (Table TA1)": "MHCLG - Statutory homelessness tables",
+    "ONS Annual Survey of Hours and Earnings (ASHE) Table 8 - place of residence by local authority": "ONS - Annual Survey of Hours and Earnings",
+    "OCSI - Extreme Heat Vulnerability Index (August 2026), LSOA scores and ranks": "OCSI - Extreme Heat Vulnerability Index, August 2026",
+    "OHID Fingertips Diabetes Profile - QOF prevalence, 17+": "OHID - Diabetes profile",
+    "Environment Agency - Water Resources Management Plan (WRMP) Annual Review Data, with 2017/18 to 2019/20 leakage from Thames Water's Annual Performance Report 2025/26": "Environment Agency - Water resources annual review; Thames Water annual report 2025/26",
+    "Environment Agency - Water Resources Management Plan (WRMP) Annual Review Data, published December 2026": "Environment Agency - Water resources annual review, December 2026",
+    "Environment Agency - Catchment Data Explorer, Ravensbourne (Catford to Deptford) water body GB106039023270": "Environment Agency - Catchment Data Explorer",
+    "Environment Agency - Thames Water Environmental Performance Assessment data report 2025 (November 2026)": "Environment Agency - Thames Water performance report, 2025",
+    "Environment Agency - Risk of Flooding from Rivers and Sea (December 2026) and Risk of Flooding from Surface Water (November 2026)": "Environment Agency - Flood risk maps, November and December 2026",
+    "thinkbroadband Local Broadband Statistics (Lewisham), derived from Ofcom's postcode-level open coverage data": "thinkbroadband - Local broadband statistics, from Ofcom data",
+    "Ofcom Connected Nations data (January 2026), via ONS 'Explore local statistics' - 5G coverage (Lewisham)": "Ofcom Connected Nations, January 2026, via ONS",
+    "Lewisham Council: Main Grants Programme Allocations 2026-2029 (Mayor & Cabinet, 21 Jan 2026); Main Grants and Arts and Culture Grants Programme Allocations 2022-25 (Mayor & Cabinet, 2 Feb 2022)": "Lewisham Council - Main grants and arts grants allocations, 2022 and 2026",
+    "DCMS Community and Engagement Survey 2025/26 - Arts (data tables I7 and I8); DCMS Participation Survey annual reports 2022/23-2024/25": "DCMS - Community and Engagement Survey 2025/26 and Participation Survey",
+    "Department for Education - Participation in education, training and NEET age 16 to 17 by local authority, 2025-26": "Department for Education - Participation in education and training, 2025-26",
+    "Ofsted - Childcare providers and inspections: management information (as at 30 June 2026); ONS mid-year population estimates": "Ofsted - Childcare providers, June 2026; ONS population estimates",
+    "ONS - Energy Performance Certificate (EPC) Band C or above, England and Wales (March 2025 edition, released 28 October 2025), MSOA Table 3a; household weights from DESNZ Sub-regional fuel poverty 2026 (2024 data), Table 4": "ONS - Energy Performance Certificates, March 2025; DESNZ household numbers",
+    "DESNZ - Sub-regional fuel poverty statistics, 2026 (2024 data) and earlier LILEE releases (2019-2023 data), LSOA and local authority tables": "DESNZ - Sub-regional fuel poverty statistics, 2026 and earlier",
+    "Metropolitan Police Service - MPS Recorded Crime: Geographic Breakdown (London Datastore); ONS small-area population estimates (Nomis)": "Metropolitan Police - Recorded crime; ONS population estimates",
+    "Community and Engagement Survey 2025/26 - Civic engagement (Table A3, by local authority); Community Life Survey 2024/25 annual data tables (Timeseries, Table X1c)": "DCMS - Community and Engagement Survey 2025/26; Community Life Survey 2024/25",
+    "Community and Engagement Survey 2025/26 - Influencing local decisions (Table B3, by local authority); Community Life Survey 2024/25 annual data tables (Timeseries, Table B5c)": "DCMS - Community and Engagement Survey 2025/26; Community Life Survey 2024/25",
+    "Community and Engagement Survey 2025/26 - Loneliness (Table C3, by local authority); Community Life Survey 2024/25 annual data tables (Timeseries, Table A1c)": "DCMS - Community and Engagement Survey 2025/26; Community Life Survey 2024/25",
+    "Community and Engagement Survey 2025/26 - Neighbourhood and community (Table D15, by local authority); Community Life Survey 2024/25 annual data tables (Timeseries, Table B6c)": "DCMS - Community and Engagement Survey 2025/26; Community Life Survey 2024/25",
+    "Community and Engagement Survey 2025/26 - Volunteering and charitable giving (Table G13, by local authority); Community Life Survey 2024/25 annual data tables (Table C1c(F))": "DCMS - Community and Engagement Survey 2025/26; Community Life Survey 2024/25",
+    "ONS Annual Population Survey via NOMIS (dataset NM_17_5) - employment rates by sex, ethnicity and disability": "ONS - Annual Population Survey, via Nomis",
+    "OHID National Dental Epidemiology Programme (NDEP) - oral health surveys of 5-year-olds and Year 6 children": "OHID - National Dental Epidemiology Programme",
+    "Greater London Authority - Tree Canopy Cover, 2024 edition, based mainly on 2022 aerial images (ward and borough statistics)": "Greater London Authority - Tree canopy cover, 2024 edition",
+    "Greater London Authority - Green Cover, 2024 edition, based mainly on 2022 aerial images (ward and borough statistics)": "Greater London Authority - Green cover, 2024 edition",
+    "Greater London Authority / GiGL - London Local Nature Recovery Strategy (LNRS) open data layers (April 2026)": "Greater London Authority / GiGL - London Local Nature Recovery Strategy data",
+    "DESNZ - Total final energy consumption at regional and local authority level: 2005 to 2024 (July 2026)": "DESNZ - Local energy consumption, 2005 to 2024",
+    "DESNZ - Regional Renewable Statistics: renewable electricity by local authority 2014-2025 (September 2026); Digest of UK Energy Statistics, Table 6.2 (July 2026)": "DESNZ - Regional Renewable Statistics; Digest of UK Energy Statistics",
+    "Defra - Local authority collected waste management: annual results 2024/25 (March 2026), Tables 3 and 3a": "Defra - Local authority waste statistics, 2024/25",
+    "Defra - Air quality compliance assessment 2025: modelled data and reports (CMAQ-Urban); UK-AIR PCM background maps, 2015-2024": "Defra - Air quality assessment 2025 and UK-AIR background maps",
+    "DESNZ - UK local authority and regional greenhouse gas emissions statistics, 2005 to 2024 (June 2026), Table 1.1": "DESNZ - Local greenhouse gas emissions, 2005 to 2024",
+    "Defra - Access to green and blue space in England (official statistics in development, March 2026)": "Defra - Access to green and blue space in England, March 2026",
+    "Our calculation from the Environment Agency's laser-scanned height map (2022 edition) and Copernicus Sentinel-2 satellite images (May to August 2026)": "Our calculation from Environment Agency height data and Copernicus satellite images, 2026",
+    "Our calculation from Copernicus Sentinel-2 satellite images (May to August 2026) and Ordnance Survey's OS Open Rivers": "Our calculation from Copernicus satellite images, 2026, and Ordnance Survey rivers"
+};
+function sourceLabel(name) {
+    return SHORT_SOURCE_NAMES[name] || name;
+}
+
 function renderTrendChart(allIndicators, dimension) {
     console.log('renderTrendChart called with:', allIndicators, dimension);
 
@@ -604,6 +659,15 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
         indicatorGroups[baseName].push(ind);
     });
 
+    // An indicator that helps explain another is shown inside that one's section: both headline
+    // values, one chart, one text and both sources.
+    const foldedInto = { 'Sewage pollution incidents, Thames Water area': 'River water body status (Ravensbourne, Catford to Deptford)' };
+    Object.entries(foldedInto).forEach(([from, to]) => {
+        if (!indicatorGroups[from] || !indicatorGroups[to]) return;
+        indicatorGroups[to].push(...indicatorGroups[from]);
+        delete indicatorGroups[from];
+    });
+
     // Custom descriptions for specific dimensions
     const dimensionDescriptions = {
         'health': "Healthy life expectancy in Lewisham sits below London's average of 62.9 years and has fallen from 65 years just over a decade ago, with most of the drop coming since the pandemic began. The gap is deprivation-linked: as of 2022-24, men in Lewisham's least deprived areas lived 8.8 years longer than men in the most deprived areas. These health inequalities shape how long residents can expect to live without serious illness or disability.",
@@ -707,9 +771,6 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
             return `About a third (32%) of Ladywell's homes and businesses are in areas at risk of flooding, against about 28% across Lewisham. About 11% are in areas at high risk, nearly twice Lewisham's 6%. High risk means at least a 1 in 30 chance of flooding each year. River flooding accounts for most of that gap. Heavy rain is the more widespread risk, because roofs and roads shed water faster than drains can take it. Rain gardens and green roofs slow it down. A flood can harm people long after the water has gone: in an English study, a fifth of those flooded at home had probable depression a year later. Climate change is expected to put more homes at risk.`;
         }
 
-        if (baseName === 'Sewage pollution incidents, Thames Water area') {
-            return `Thames Water's sewers and sewage works caused 379 pollution incidents in 2025; the Environment Agency's target was 212 or fewer. Most did minor damage, but the worst can kill many fish. Blocked sewers are the biggest cause. Incidents jumped in 2024, when a very wet year strained poorly maintained sewers and closer inspection found more failings, then fell in a drier 2025. The Agency gave the company one star out of four in both years. In 2025, 43 of its sewage works broke new limits on phosphorus, which feeds algae in rivers, because upgrades were late. Closer to home, one monitored storm overflow empties upstream of Ladywell, into a stream that feeds the Ravensbourne. It released untreated sewage mixed with rain four times in 2025, down from 12 in 2024.`;
-        }
 
         if (baseName === 'Water used per household (litres a day)') {
             return `The average household in Thames Water's area, which includes Lewisham, used about 379 litres a day in 2025/26. With 2.7 people in a typical home, that is about 139 litres each, above the national target of 122 litres by 2038. The government classes the area as seriously water-stressed: household demand is, or is likely to become, high compared with the rainfall available to meet it. That lets Thames Water consider making meters compulsory. People with a meter use about 127 litres a day, against 160 without one. Use jumped in 2020/21, when the pandemic kept people at home, and is now only about 3% lower than in 2019/20. This water comes from rivers and natural stores underground, so using less leaves more for wildlife and makes shortages less likely.`;
@@ -852,7 +913,7 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
         }
 
         if (baseName === 'River water body status (Ravensbourne, Catford to Deptford)') {
-            return `In 2025 the Environment Agency rated the Ravensbourne between Catford and Deptford, the stretch through Ladywell Fields, as moderate on a five-step scale from high to bad: short of the good status it aims for by 2027, an aim its current plan rates as low confidence. Its fish were rated bad when last assessed, in 2016, and phosphate, a nutrient that feeds algae, is rated poor. The Agency's listed reasons include barriers that block fish, sewage discharges, leaking sewers and household drains wrongly connected to the river. Thames21, the charity restoring the river in Ladywell Fields, says runoff from urban areas also affects its water quality. The river is classed as heavily modified, reshaped by flood protection and urban development. It has been rated moderate in every assessment since 2014.`;
+            return `The Ravensbourne through Ladywell Fields was rated moderate in 2025, as in every assessment since 2014. The Environment Agency aims for good ecological health by 2027, with low confidence. What holds it back includes barriers that block fish, household waste pipes wrongly connected to the river and, probably, sewage. Across its whole area, Thames Water's sewers and works caused 379 pollution incidents in 2025, against a target of 212 or fewer. Most did minor damage, but the worst can kill fish. Blocked sewers are the biggest cause. Incidents jumped in 2024, when a very wet year strained poorly maintained sewers and closer inspection found more, then fell in a drier 2025. Upstream of Ladywell, one monitored overflow released untreated sewage and rain into a tributary four times in 2025.`;
         }
 
         // Local ecological: carbon sequestration and air quality (shared canopy indicator)
@@ -2309,7 +2370,8 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
             ? ' · <a href="https://www.ccw.org.uk/publication/analysis-of-water-poverty/" target="_blank">Consumer Council for Water / University of York - Analysis of water poverty (2024/25)</a>'
             : baseName === 'Water used per household (litres a day)'
             ? ` · <a href="https://www.gov.uk/government/publications/water-stressed-areas-2021-classification" target="_blank">Environment Agency / Defra - Water stressed areas: 2021 classification</a>`
-            : '';
+            : indicators.filter(ind => foldedInto[ind.indicator] === baseName)
+                .map(ind => ` · <a href="${ind.source.url}" target="_blank">${sourceLabel(ind.source.name)}</a>`).join('');
 
         indicatorsToShow.forEach((ind, idx) => {
             const formattedValue = typeof ind.snapshot.value === 'number'
@@ -2318,9 +2380,10 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
             const value = ind.snapshot.value !== null
                 ? `${formattedValue}${ind.snapshot.unit ? (ind.snapshot.unit.startsWith('%') ? '' : ' ') + ind.snapshot.unit : ''}`
                 : 'No data';
-            const label = indicatorsToShow.length > 1
+            const fullLabel = indicatorsToShow.length > 1 && ind.indicator !== baseName && !foldedInto[ind.indicator]
                 ? ind.indicator.replace(baseName, '').trim().replace(/^\(|\)$/g, '')  // Extract gender/type suffix
                 : ind.indicator;
+            const label = labelBesideValue(fullLabel, ind.snapshot.unit);
 
             html += `
                 <div class="value-readout">
@@ -2344,11 +2407,16 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
             if (AREA_MAPS[baseName]) html += `<div class="detail-section"><div class="area-map" data-indicator="${baseName}"></div></div>`;
         }
 
-        // Add source line for this group
-        const geoLabel = geographyLabel(firstIndicator.geography_of_data);
+        // Add source line for this group. Licences require credits for the map data: the full
+        // statements are on credits.html, so each map only needs a link to it.
+        const hasMap = AREA_MAPS[baseName]
+            || baseName === 'Neighbourhoods in the most heat-vulnerable fifth of England'
+            || baseName === '% of land identified for nature recovery (London Local Nature Recovery Strategy)';
+        const geoLabel = [...new Set([firstIndicator, ...indicators.filter(ind => foldedInto[ind.indicator] === baseName)]
+            .map(ind => geographyLabel(ind.geography_of_data)).filter(Boolean))].join('; ');
         html += `
             <div class="source-line">
-                ${extraSource ? 'Sources' : 'Source'}: <a href="${firstIndicator.source.url}" target="_blank">${firstIndicator.source.name}</a>${extraSource}${geoLabel ? ` · <span class="geography-label" title="Resolution of the underlying data - see What this measures below">${geoLabel}</span>` : ''} · last updated ${firstIndicator.source.accessed || 'recently'}
+                ${extraSource ? 'Sources' : 'Source'}: <a href="${firstIndicator.source.url}" target="_blank">${sourceLabel(firstIndicator.source.name)}</a>${extraSource}${geoLabel ? ` · <span class="geography-label" title="Resolution of the underlying data - see What this measures below">${geoLabel}</span>` : ''} · last updated ${firstIndicator.source.accessed || 'recently'}${hasMap ? ' · <a href="credits.html">Map credits</a>' : ''}
             </div>
         `;
 
@@ -2669,7 +2737,6 @@ async function renderAreaMap(container, picked = 0) {
             </svg>
             <div style="display:flex; flex-wrap:wrap; gap:6px 14px; font-size:12.5px; max-width:480px; margin-top:10px;">${legend}</div>
             <p style="font-size:12.5px; opacity:0.7; margin-top:8px; max-width:480px;">${map.caption}</p>
-            <p style="font-size:11px; opacity:0.6; margin-top:4px; max-width:480px;">Map data: ${data.source}</p>
         `;
         attachMarkTooltips(container);
         const buttons = container.querySelectorAll('.map-switch button');

@@ -1430,13 +1430,16 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                 },
                 {
                     title: 'Global research on cutting leaks and sewer blockages',
-                    summary: `<p>Leaks and sewer blockages often build up out of sight. Tokyo and Dublin cut them by tackling the source: leak-prone pipes and kitchen grease.</p>
-                    <p>Tokyo lost 10.2% of its water in 1992 and 3.5% in 2024. It has replaced nearly all its lead pipes, which corroded and leaked, and crews check the network block by block, listening at night for hidden leaks. About 97% of repairs are on the small pipes that serve individual buildings. Customers own these, but the city usually fixes them for free up to the water meter.</p>
-                    <p>Dublin began licensing food outlets in 2008, inspecting them about three times a year on average. By 2014 the share with suitable grease traps had risen from 14% to 80%. Grease blockages fell from over 1,000 a year to under 100.</p>
-                    <p>Thames Water has over 70,000 sensors listening for leaks. Its food outlet inspections are targeted at some businesses, while Dublin's programme covered them all.</p>`,
+                    summary: `<p>Tokyo and Dublin cut leaks and sewer blockages by tackling the source: leak-prone pipes and kitchen grease.</p>
+                    <p>Tokyo lost 10.2% of its water in 1992 and 3.5% in 2024. It has replaced nearly all its lead pipes, which often leaked, and crews check the network block by block, listening at night for leaks. About 97% of repairs are on the small pipes that serve individual buildings. Customers own these, but the city usually fixes them for free up to the water meter.</p>
+                    <p>Dublin began licensing food outlets in 2008, inspecting them about three times a year on average. Licence fees paid for the work. By 2014 the share with suitable grease traps had risen from 14% to 80%. Grease blockages fell from over 1,000 a year to under 100.</p>
+                    <p>Thames Water has over 70,000 sensors listening for leaks. It made over 19,000 visits to food businesses in a year. But it doesn't normally license restaurants and takeaways, so no fees pay for regular checks.</p>`,
                     sources: [
                         { name: 'Prevention of leakage in Tokyo - Tokyo Metropolitan Government Bureau of Waterworks (2025)', url: 'https://www.english.metro.tokyo.lg.jp/documents/d/english/knowledge_and_tech_r07rousui' },
                         { name: 'International evolution of fat, oil and grease waste management: a review - Wallace and others, Journal of Environmental Management (2017)', url: 'https://doi.org/10.1016/j.jenvman.2016.11.003' },
+                        { name: 'Management and recovery of fats, oils and greases - Arthur and Blanc, Centre of Expertise for Waters (2013)', url: 'https://www.crew.ac.uk/sites/www.crew.ac.uk/files/publication/CREW_FOG.pdf' },
+                        { name: 'Trade effluent - Thames Water', url: 'https://www.thameswater.co.uk/wholesale/trade-effluent' },
+                        { name: 'Food business outreach helps prevent thousands of fatbergs - Thames Water (September 2026)', url: 'https://www.thameswater.co.uk/news/2026/sep/food-business-outreach-helps-prevent-thousands-of-fatbergs' },
                         { name: 'Annual Performance Report 2025/26 - Thames Water', url: 'https://www.thameswater.co.uk/media-library/2upd1y40/apr-2025-26.pdf' }
                     ]
                 }

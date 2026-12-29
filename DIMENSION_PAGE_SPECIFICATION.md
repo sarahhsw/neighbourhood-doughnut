@@ -1531,6 +1531,15 @@ text now names the waste-burning plant whose output is withheld, and the chart h
 % of generation" line. General rule: name the missing source in the copy, and when a context line uses a
 different measure, say so in its label and in `source.notes`.
 
+**Prefer what the borough can build to a share that is always tiny (Energy harvesting, December 2026).**
+Solar output as a share of electricity use (1.1%) sat flat beside a UK line at 50%. The user replaced it
+with local renewable generation capacity, set in the context of the government's Local Power Plan, and
+asked for the benefit of local generation over the national grid. General rule: when a comparison swamps
+the local figure, use a measure the area can act on, and say why it matters. Two checks caught errors:
+the 8 GW target quoted for the plan is only in a 2024 statement, not the final plan, so read the plan;
+and the DESNZ local authority series isn't comparable before 2021, so check "unallocated" rows before
+claiming growth.
+
 **On phones, charts fill the column and legends go underneath (December 2026).** Trend charts kept
 their desktop 600px layout on phones, so the plot shrank beside its legend with tiny labels and
 blank space above and below. The user asked for full-width charts with the legend under them.

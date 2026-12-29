@@ -518,7 +518,7 @@
     "lens": "local_ecological",
     "dimension": "energy_harvesting",
     "category": "Energy harvesting",
-    "indicator": "% of electricity use matched by solar generated in the borough",
+    "indicator": "Local renewable generation capacity (megawatts)",
     "source_url": "https://www.gov.uk/government/statistics/regional-renewable-statistics",
     "granularity": "LA"
   },

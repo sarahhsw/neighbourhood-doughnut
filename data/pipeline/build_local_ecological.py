@@ -246,42 +246,42 @@ def build_energy_harvesting():
         ),
     )
 
-    solar = create_descriptive_dimension(
+    local_power = create_descriptive_dimension(
         ward=WARD, ward_code=WARD_CODE, lens=ECO,
         dimension_name="energy_harvesting",
-        indicator="% of electricity use matched by solar generated in the borough",
-        snapshot=Snapshot(value=1.1, unit="%", year="2024"),
+        indicator="Local renewable generation capacity (megawatts)",
+        snapshot=Snapshot(value=46.0, unit="MW", year="2025"),
         source=Source(
-            name="DESNZ - Regional Renewable Statistics: renewable electricity by local authority 2014-2025 (September 2026); Total final energy consumption 2005-2024; Digest of UK Energy Statistics, Table 6.2 (July 2026)",
+            name="DESNZ - Regional Renewable Statistics: renewable electricity by local authority 2014-2025 (September 2026); Digest of UK Energy Statistics, Table 6.2 (July 2026)",
             url="https://www.gov.uk/government/statistics/regional-renewable-statistics",
-            accessed=ACCESSED,
+            accessed="2026-12-29",
             notes=(
-                "Solar PV generation in Lewisham (MWh) divided by Lewisham's electricity consumption from the total final energy "
-                "consumption tables (ktoe x 11.63). 2024: 7,078 MWh of 641.7 GWh = 1.1%. Installed solar capacity rose from 3.3 MW "
-                "(2015) to 9.9 MW (2024) and 11.0 MW (2025). Solar is the only renewable source with published Lewisham generation: "
-                "the borough also has 35 MW of municipal solid waste (energy-from-waste) capacity, whose generation "
-                "is suppressed ([X]) from 2019 for confidentiality, so a full renewable share cannot be calculated. 2025 is not used: "
-                "DESNZ notes many 2025 installations could not yet be assigned to a local authority, and 2025 consumption is not "
-                "published. London series uses the sum of London local authority rows (installations not assigned to any authority "
-                "are excluded). UK line, for context: all renewable generation as a share of total UK "
-                "electricity generation, DUKES 2026 Table 6.2 (July 2026), e.g. 2024: 144,485 of 286,028 GWh = 50.5%, of which wind "
-                "83,618 GWh. It is a share of generation, not of use, so it is not the same measure as the local lines."
+                "Installed capacity at the end of each year, all technologies. Lewisham 2025: 45.98 MW = solar 10.98 + municipal solid waste "
+                "35 (one site, the SELCHP energy-from-waste plant; no wind, hydro or other renewables). The 35 MW is the whole plant: DUKES 6.2 "
+                "notes that around half of municipal waste is biodegradable and so counts as renewable. Solar per household uses the "
+                "household counts in the same table: Lewisham 10.98 MW / 122,400 = 90 W; London, sum of 33 authorities, 386.6 MW / 3,423,700 = "
+                "113 W (the table repeats the same household counts for 2022-2025). Solar growth 2021-2025: Lewisham 6.77 to 10.98 (+62%), London 236.1 to 386.6 (+64%). Starts at 2021 because earlier years "
+                "aren't comparable: 134,195 solar sites in Great Britain had no local authority in 2018, against 1,158 in 2019, and the 2020 capacity figures "
+                "drop below 2019 (Lewisham 5.49 to 3.94 MW) while the number of sites rises. 2025 is slightly low: 31,900 "
+                "of 1.93 million UK solar sites not yet assigned to an authority. UK renewable share of generation 2025: 52.1% (DUKES 6.2). "
+                "Benefits of local generation: Local Power Plan and its evidence annex, sections 4.2.1, 5.2.1 and 5.2.2 (February 2026), "
+                "which adds that losses can rise if power is exported across local networks."
             ),
         ),
         geography=GeographyLevel.BOROUGH_INHERITED,
-        confidence=Confidence.MEDIUM,
-        target_text="No local target for renewable electricity share. National: clean sources to produce at least 95% of Great Britain's generation by 2030 (Clean Power 2030 Action Plan, December 2024).",
-        trend=(
-            # London first, so Lewisham's line is drawn on top where the two nearly touch
-            [{"period": str(y), "value": v, "series": "London"} for y, v in zip(range(2015, 2025),
-                [0.19, 0.24, 0.27, 0.31, 0.43, 0.33, 0.47, 0.62, 0.63, 0.70])]
-            + [{"period": str(y), "value": v, "series": "Lewisham"} for y, v in zip(range(2015, 2025),
-                [0.36, 0.44, 0.46, 0.52, 0.68, 0.50, 0.72, 0.99, 0.97, 1.10])]
-            # Context line, a different measure: renewables (all types) as a share of UK generation
-            + [{"period": str(y), "value": v, "series": "UK renewables, % of generation"} for y, v in zip(range(2015, 2025),
-                [24.6, 24.5, 29.2, 33.0, 36.6, 43.1, 39.8, 41.6, 46.7, 50.5])]
-        ),
+        confidence=Confidence.HIGH,
+        target_text="No local capacity target. Local Power Plan (February 2026): over 1,000 local and community energy projects supported by 2030. The 8 GW in the Great British Energy founding statement (July 2024) is not repeated in the plan.",
     )
+    local_power.breakdown = {
+        "title": "Renewable generation capacity in Lewisham (megawatts)",
+        "unit": "MW",
+        "note": "Capacity is the most a site can generate at full output. The waste figure is for the whole plant, though only around half of such waste counts as renewable.",
+        "periods": ["2021", "2022", "2023", "2024", "2025"],
+        "parts": [
+            {"label": "Solar panels", "values": [6.77, 7.71, 8.86, 9.89, 10.98]},
+            {"label": "Burning waste", "values": [35, 35, 35, 35, 35]},
+        ],
+    }
 
     years = ["2015/16", "2016/17", "2017/18", "2018/19", "2019/20", "2020/21", "2021/22", "2022/23", "2023/24", "2024/25"]
     recycling = create_targeted_dimension(
@@ -317,7 +317,7 @@ def build_energy_harvesting():
                 [43.0, 43.7, 43.2, 43.5, 43.8, 42.3, 42.5, 41.7, 42.3, 42.0])]
         ),
     )
-    return [energy, solar, recycling]
+    return [energy, local_power, recycling]
 
 
 def build_air_quality_regulation():

@@ -576,7 +576,7 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
         'biodiversity_support': "London's first Local Nature Recovery Strategy marks about a quarter (26.5%) of Ladywell's land as a place where nature could recover, more than across Lewisham (19.5%). Most of it is parks and open spaces, with woodland, lowland meadow, floodplain and river habitat also identified. The map gives these places weight: planning decisions must take the strategy into account, and it is meant to steer money for nature towards them.",
         'energy_harvesting': "Energy used in Lewisham works out at about 10.1 megawatt-hours per resident a year, less than London's 14.0, mainly because it has fewer workplaces for its size; home use per resident is close to London's. Very little energy is harvested locally: solar panels in the borough generated the equivalent of 1.1% of its electricity use in 2024. Household recycling reached 27.2% in 2024/25, missing the council's 40% target; its recycling plan says recycling is harder in flats, and the borough has a high proportion of them.",
         'air_quality_regulation': "Across London, the Greater London Authority largely attributes nitrogen dioxide's fall from 2019 to 2022 to the Ultra Low Emission Zone's expansion to inner London and cleaner vehicles. Ladywell's modelled background nitrogen dioxide, away from the busiest roads, was 13.3 micrograms per cubic metre of air in 2025, well under the legal limit of 40 but still about a third above the World Health Organization's guideline of 10.",
-        'temperature_regulation': "Lewisham's greenhouse gas emissions have more than halved since 2005, to about 2.1 tonnes per resident, below London's 3.0. Homes are the largest source, at 45%, and the biggest fall since 2015 came from landfill. Greenhouse gases drive climate change, and hotter summers can be deadly: heat was linked to an estimated 5,258 deaths in England in summer 2026. Three of Ladywell's seven neighbourhoods are among the most vulnerable in England to extreme heat. The biggest difference from the rest of the ward is their housing, scored on overcrowding, energy efficiency and private outdoor space. Parks and water close by lower the risk in most of the ward.",
+        'temperature_regulation': "Lewisham's greenhouse gas emissions have more than halved since 2005, to about 2.1 tonnes per resident, below London's 3.0. The council's target is a carbon-neutral borough by 2030. Homes are the largest source, at 45%, and the biggest fall in the past decade came from landfill. Greenhouse gases drive climate change, and hotter summers can be deadly: heat was linked to an estimated 5,258 deaths in England in summer 2026. Three of Ladywell's seven neighbourhoods are among the most vulnerable in England to extreme heat. The biggest difference from the rest of the ward is their housing, scored on overcrowding, energy efficiency and private outdoor space. Parks and water close by lower the risk in most of the ward.",
         'wellbeing': "Almost every Ladywell household (99.8%) lives within a 15-minute walk of green or blue space, against 63.4% across Lewisham. Most can also reach a river, lake or large pond, but small green spaces right by home are rarer: only a quarter of households have one. Time in nature matters: people who spend at least two hours a week in nature are more likely to report good health and wellbeing.",
     };
 
@@ -841,11 +841,11 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
 
         // Local ecological: temperature regulation
         if (baseName === 'Territorial greenhouse gas emissions per resident (tonnes CO2e)') {
-            return `Lewisham emitted about 2.1 tonnes of greenhouse gases per resident in 2024, measured in carbon dioxide equivalent, against 3.0 across London. Its total, about 637,000 tonnes, is 54% lower than in 2005. Homes produced 45% and transport 28%; the biggest fall since 2015 came from landfill, where emissions from rotting rubbish dropped by nearly nine-tenths. Greenhouse gases trap heat and drive climate change. These are emissions released within the borough, with electricity counted where it is used; they leave out emissions from making goods bought from elsewhere. Lewisham's Climate Emergency Action Plan, approved in 2020, aims for a carbon-neutral borough by 2030.`;
+            return `Lewisham emitted about 2.1 tonnes of greenhouse gases per resident in 2024, measured in carbon dioxide equivalent, against 3.0 across London. Its total, about 637,000 tonnes, is 54% lower than in 2005. Homes produced 45% and transport 28%; the biggest fall since 2015 came from landfill, where emissions from rotting rubbish dropped by nearly nine-tenths. Greenhouse gases drive climate change. These figures count the electricity the borough uses and the waste it produces, but not making goods bought from elsewhere. The target is net zero, where any emissions left are balanced by removals. Lewisham's Climate Emergency Action Plan aims for this by 2030. The Mayor of London set the same date, but said in May 2026 that London isn't on course. UK law sets 2050.`;
         }
 
         if (baseName === 'Neighbourhoods in the most heat-vulnerable fifth of England') {
-            return `Three of Ladywell's seven neighbourhoods are among the fifth of England's neighbourhoods most vulnerable to extreme heat; the other four sit in the middle fifth. Across Lewisham, 63% of neighbourhoods are in that most vulnerable fifth. The biggest difference between them is housing, scored on overcrowding, energy efficiency and private outdoor space. All seven score badly on their outdoor environment, which covers tree cover, air quality and the expected rise in very hot days. Parks and water close by lower the risk in six of them. The index also counts residents' age and health, and their ability to prepare. Heat kills: an estimated 5,258 deaths in England were linked to it in summer 2026. Older people, young children, pregnant women and people with health conditions are at greater risk.`;
+            return `Three of Ladywell's seven neighbourhoods are in the fifth of England most vulnerable to extreme heat; the other four sit in the middle fifth. Across Lewisham, 63% are in that most vulnerable fifth. The three differ most from the other four on housing: overcrowding, energy efficiency and private outdoor space. All seven score badly outdoors, on tree cover, air quality and the expected rise in very hot days. Nearby parks and water lower the risk in six. Residents' age, health and ability to prepare also count. Heat was linked to an estimated 5,258 deaths in England in summer 2026; older people and young children are at greater risk. The index has no target, but government advisers proposed one: by 2050, protect the most vulnerable and stop most homes overheating.`;
         }
 
         // Local ecological: wellbeing
@@ -2151,11 +2151,7 @@ async function renderHeatVulnerabilityMap() {
             : '';
         const polygons = data.lsoas.map(l => {
             const band = ehviBand(l.ehviRank);
-            const rows = [
-                l.raises.length ? `Raises the risk: ${l.raises.join(', ')}` : '',
-                l.lowers.length ? `Lowers the risk: ${l.lowers.join(', ')}` : ''
-            ].filter(Boolean).join('|');
-            return `<path class="mark-tip" tabindex="0" role="img" aria-label="${band.label}. ${rows.replace('|', '. ')}" data-tip-title="${band.label}" data-tip-rows="${rows}" d="${l.path}" fill="${band.color}" stroke="#FFFFFF" stroke-width="2"/>`;
+            return `<path class="mark-tip" tabindex="0" role="img" aria-label="${l.area}, ${l.name}. ${band.label}." data-tip-title="${l.area}" data-tip-rows="${l.name}" d="${l.path}" fill="${band.color}" stroke="#FFFFFF" stroke-width="2"/>`;
         }).join('');
 
         const legendStrip = EHVI_BANDS.map(b => `<span style="flex:1; background:${b.color};"></span>`).join('');
@@ -2172,7 +2168,7 @@ async function renderHeatVulnerabilityMap() {
                 <span>Most vulnerable fifth nationally</span>
                 <span>Least vulnerable fifth</span>
             </div>
-            <p style="font-size:12.5px; opacity:0.7; margin-top:8px;">Ladywell's 7 neighbourhoods (coloured), shown against the rest of Lewisham (grey) and the Ravensbourne, for context. Hover over or tap a neighbourhood to see what raises or lowers its risk.</p>
+            <p style="font-size:12.5px; opacity:0.7; margin-top:8px;">Ladywell's 7 neighbourhoods (coloured), shown against the rest of Lewisham (grey) and the Ravensbourne, for context. Hover over or tap a neighbourhood to see its name.</p>
         `;
         attachMarkTooltips(container);
     } catch (e) {

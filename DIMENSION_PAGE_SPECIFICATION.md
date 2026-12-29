@@ -1584,6 +1584,13 @@ benefit, as the strategy's own map does. The tooltip now gives both, translated 
 woodland management (M6)") into plain actions ("thin crowded trees") and from official benefit headings
 into what they mean ("lower flood risk"). General rule: when the source holds area-specific detail, show it.
 
+**Explain the benefit, and give a strategy's own principles (Biodiversity, December 2026).** The page said
+how much land was marked for nature recovery, and what planners must do about it, but not why recovery
+matters or what the strategy is trying to achieve. The user asked for the benefits, and expected the
+strategy's six principles somewhere on the page, because they explain why it exists. The card had spent its
+words on counts (30 priorities, 378 species) and legal status. General rule: say what the thing measured
+does for people and wildlife, and list a strategy's stated principles before its powers.
+
 **On phones, charts fill the column and legends go underneath (December 2026).** Trend charts kept
 their desktop 600px layout on phones, so the plot shrank beside its legend with tiny labels and
 blank space above and below. The user asked for full-width charts with the legend under them.

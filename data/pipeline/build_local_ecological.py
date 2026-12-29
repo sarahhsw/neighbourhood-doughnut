@@ -669,8 +669,8 @@ def build_erosion_protection():
                 "(such as 93-99 Ladywell Road and 70-70a Loampit Hill). The register covers sites of at least 0.25 ha or able to take at least five homes, judged suitable for "
                 "housing, so it is not a list of all brownfield land, and it does not say which sites are polluted. No time series: past editions are only partly kept. "
                 "Soil sealing, industrial contamination: Environment Agency, The state of the environment: soil (2019). Local Plan (adopted July 2025), paragraph 3.26 and "
-                "Policy SD11 (ground conditions). Contaminated land: no indicator, because Lewisham's register of formally contaminated sites is on the council's website, which "
-                "could not be read, and the Environment Agency's special sites download was broken on 29 December 2026."
+                "Policy SD11 (ground conditions). Contaminated land: the council's land quality searches page (https://lewisham.gov.uk/myservices/environment/contaminated-land/land-quality-searches) says its "
+                "contaminated land register has no entries; read in a browser on 29 December 2026, as the site blocks automated access. The register records formal action under Part 2A of the Environmental Protection Act 1990, such as remediation notices and special site designations, so land with lesser or uninvestigated pollution would not appear."
             ),
         ),
         geography=GeographyLevel.WARD,

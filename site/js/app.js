@@ -872,7 +872,7 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
         }
 
         if (baseName === 'Previously built-on land listed for new homes (hectares)') {
-            return `Covering soil with buildings or paving stops it soaking up rain and storing carbon. Reusing land that has been built on before, known as brownfield, spares soil elsewhere, and the council's Local Plan puts it first for development to protect green spaces. Its register lists 7 sites in Ladywell as suitable for new homes. They cover 1.5 hectares, less than 1% of the ward, against about 3% of Lewisham. There is room for up to 195 homes, about half of them on the former leisure centre site. Industry, waste and chemicals can leave soil polluted. Where that is suspected, or the planned use is sensitive, developers must check the ground and, if needed, clean it up before anyone moves in.`;
+            return `Covering soil with buildings or paving stops it soaking up rain and storing carbon. Reusing land that has been built on before, known as brownfield, spares soil elsewhere, and the council's Local Plan prioritises it to protect green spaces. Its register lists 7 sites in Ladywell as suitable for new homes. They cover 1.5 hectares, less than 1% of the ward, against about 3% of Lewisham. There is room for up to 195 homes, about half of them on the former leisure centre site. Industry, waste and chemicals can leave soil polluted. The council's contaminated land register has no entries, but that doesn't prove all soil is clean. Where pollution is suspected, developers must check and, if needed, clean up before anyone moves in.`;
         }
 
         // Local ecological: biodiversity support

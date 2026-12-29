@@ -1606,6 +1606,12 @@ what a reader would learn that the page doesn't already tell them; keep the one 
 answer and explain how they worked. This replaces the advice to match the card to all the indicators'
 themes (Energy harvesting, above), which still holds as a check that the best theme wasn't overlooked.
 
+**Leave out a midpoint that doesn't change the lesson (Water, December 2026).** The Tokyo example read
+"lost 10.2% of its water in 1992 and 3.5% in 2024, after a low of 2% in 2012". The low had been added so
+the fall didn't look steady. The user: "this feels unnecessary extra noise? doesn't really add to the
+narrative". It was cut. General rule: a before and an after carry the point; keep the detour in the
+claims log unless leaving it out would make the claim wrong.
+
 **A map says what is specific to each area (Biodiversity, December 2026).** The nature recovery map's
 tooltips first gave only place names. The user asked for what is suggested in each area and for what
 benefit, as the strategy's own map does. The tooltip now gives both, translated from codes ("Tree and

@@ -2253,6 +2253,14 @@ river status, flood risk, land cover), with the context and Get Involved cards s
 General rule: on a social page, choose measures of what people experience; on an ecological page,
 measures of the living system and the pressure on it. Give each its own indicators and cards.
 
+**Two measures of one story make one indicator, led by the one with a trend (Water, December
+2026).** The water page had separate cards for households in water poverty (one year of data) and
+customers with a discounted bill (five years). The user said they tell the same story and asked for
+them to be combined, or for only the discounted bill to be kept because it has trend data. The card
+now charts discounted bills, and its text gives the water poverty rate as the need the discount is
+meant to meet, with both sources linked. General rule: when two indicators describe the same
+problem from two sides, make one card. Chart the one with a trend and use the other in the text.
+
 **Context cards: priorities and strategies, not how the map or method works (Biodiversity,
 November 2026).** The London Local Nature Recovery Strategy card described the strategy's map
 layers (Areas of Particular Importance for Biodiversity, potential measure locations, what the open

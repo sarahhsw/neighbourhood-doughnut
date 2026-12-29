@@ -843,36 +843,12 @@ def build_equality():
 # Keep existing dimensions from build_local_social_full.py for dimensions without new data
 def build_water_dimensions():
     """
-    Water dimension (social) - 5 indicators about what water means for people: whether they can
+    Water dimension (social) - 4 indicators about what water means for people: whether they can
     afford it, whether it is safe to drink, and whether the pipes and sewers work. River and
     catchment measures (household use, water stress, river health, flood risk, land cover) are on
     the ecological page, build_water_provisioning() in build_local_ecological.py.
     No ward or borough figures are published for any of these, so all use Thames Water's area.
     """
-    water_poverty = create_targeted_dimension(
-        ward=LADYWELL_WARD_NAME,
-        ward_code=LADYWELL_WARD_CODE,
-        lens=Lens.LOCAL_SOCIAL,
-        dimension_name="water",
-        target=Target(
-            text="Water companies in England committed in 2019 to end water poverty by 2030.",
-            source_body="Water UK Public Interest Commitment, as reported by the Consumer Council for Water",
-            has_official_target=True
-        ),
-        indicator="% of households in water poverty",
-        threshold=Threshold(value=None, unit=None, description="The 2030 commitment is an industry pledge to reach zero, which cannot be turned into a percentage gap, so no numeric threshold is set."),
-        snapshot=Snapshot(value=10.5, unit="%", year="2024/25"),
-        status=Status.SHORTFALL,
-        source=Source(
-            name="Consumer Council for Water / University of York - Analysis of water poverty in England and Wales (2024/25)",
-            url="https://www.ccw.org.uk/publication/analysis-of-water-poverty/",
-            accessed="2026-12-29",
-            notes="Report published 27 July 2026, table 1: Thames Water 10.5% (95% confidence interval 8.2% to 13.0%), England and Wales 6.8% (6.2% to 7.5%). Share of households spending more than 5% of equivalised income after housing costs on water and sewerage, from the Family Resources Survey 2024/25 (12,691 households in England and Wales). Median yearly amount above the 5% level: Thames Water £489.40, England and Wales £336.90. First edition of an annual series, so no trend. Bill rise: 31% for Thames Water's typical bill in April 2025, GLA Economics, London's Economy Today, July 2026 (data.london.gov.uk). 2030 commitment: CCW press release, 4 November 2026.",
-        ),
-        geography=GeographyLevel.WATER_COMPANY,
-        confidence=Confidence.MEDIUM,
-    )
-
     social_tariff = create_descriptive_dimension(
         ward=LADYWELL_WARD_NAME,
         ward_code=LADYWELL_WARD_CODE,
@@ -884,7 +860,7 @@ def build_water_dimensions():
             name="Consumer Council for Water - Water Mark data appendices 2025-26 (social tariffs)",
             url="https://www.ccw.org.uk/app/uploads/2026/11/Water-Mark-Data-Appendices-2025-26.xlsx",
             accessed="2026-12-29",
-            notes="Appendix 2b, social tariffs per 10,000 connections, divided by 100: Thames 454.2, 516.7, 599.3, 680.4, 907.0; industry 2025/26 730.0. Appendix 2a: 562,967 Thames connections in 2025/26 (Thames Water's annual results say 563,085 households on WaterHelp). Appendix 2d: average reduction £270.41. Counts customers helped during the year; Thames Water's Annual Performance Report table 2N, on Ofwat's definition, shows fewer (485,955). WaterHelp threshold (bill above 5% of net income) and automatic enrolment in 17 boroughs including Lewisham: Thames Water, 30 September 2025. The scheme targets households in arrears.",
+            notes="Appendix 2b, social tariffs per 10,000 connections, divided by 100: Thames 454.2, 516.7, 599.3, 680.4, 907.0; industry 2025/26 730.0. Appendix 2a: 562,967 Thames connections in 2025/26 (Thames Water's annual results say 563,085 households on WaterHelp). Appendix 2d: average reduction £270.41. Counts customers helped during the year; Thames Water's Annual Performance Report table 2N, on Ofwat's definition, shows fewer (485,955). WaterHelp threshold (bill above 5% of net income) and automatic enrolment in 17 boroughs including Lewisham: Thames Water, 30 September 2025. The scheme targets households in arrears. Water poverty is folded into this indicator's text because both describe affordability and only this one has a trend. Source: Consumer Council for Water / University of York, Analysis of water poverty 2024/25 (27 July 2026), table 1: Thames Water 10.5% (95% confidence interval 8.2% to 13.0%), England and Wales 6.8%, share of households spending more than 5% of equivalised income after housing costs. First edition by water company, updated yearly; earlier York estimates use other areas and methods, so they are not a trend. Bill rise of 31% in April 2025: GLA Economics, London's Economy Today, July 2026.",
         ),
         geography=GeographyLevel.WATER_COMPANY,
         confidence=Confidence.HIGH,
@@ -922,7 +898,7 @@ def build_water_dimensions():
         lens=Lens.LOCAL_SOCIAL,
         dimension_name="water",
         target=Target(
-            text="Halve total leakage (by volume, Ml/d) from 2017/18 levels by 2050 - a public commitment made by English and Welsh water companies in 2018, incorporated into the Environment Agency's National Framework for Water Resources (March 2020), the same long-term framework behind the per capita consumption target above.",
+            text="Halve total leakage (by volume, Ml/d) from 2017/18 levels by 2050 - a public commitment made by English and Welsh water companies in 2018, incorporated into the Environment Agency's National Framework for Water Resources (March 2020).",
             source_body="Water UK industry commitment / Environment Agency National Framework for Water Resources",
             has_official_target=True
         ),
@@ -988,7 +964,7 @@ def build_water_dimensions():
         ]
     )
 
-    return [water_poverty, social_tariff, water_quality, leakage, sewer_flooding]
+    return [social_tariff, water_quality, leakage, sewer_flooding]
 
 def build_connectivity():
     """

@@ -1584,6 +1584,15 @@ plan had been replaced: no successor was published, but the latest update runs t
 out of date. General rule: match the research card to the indicators' themes, choose findings the page
 doesn't already make, and title a plan card with the period in its latest update.
 
+**Recheck the research card's coverage when it or the indicators change (Water, December 2026).** The
+social water page charts bills, leaks and sewage floods, but its research card had been rewritten as
+"Global research on affordable water". An earlier version had used Tokyo's low leakage, and the rewrite
+dropped it. The user asked "what about water leakage and sanitation, I remembered previously you had
+example of japan having very low water leakage". The card now has one example for each: Tokyo (leaks),
+Dublin (sewer blockages) and Philadelphia (bills), joined by one argument, that problems shrink when
+someone goes looking for them. General rule: list the page's indicators and tick off which the card
+touches, and before dropping an example that covers an indicator, put another in its place.
+
 **A map says what is specific to each area (Biodiversity, December 2026).** The nature recovery map's
 tooltips first gave only place names. The user asked for what is suggested in each area and for what
 benefit, as the strategy's own map does. The tooltip now gives both, translated from codes ("Tree and

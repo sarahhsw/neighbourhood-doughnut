@@ -41,7 +41,7 @@ BANNED = [
 ]
 # Units, chemical names and codes that need no spelling out
 ACRONYM_OK = {"NO2", "PM2", "PM10", "PM2.5", "CO2", "CO2e", "UK", "MWh", "GWh", "TWh", "PWh", "LSOA", "MSOA", "GCSE",
-              "NHS", "PTAL", "EPC", "II", "III"}
+              "NHS", "GP", "MP", "PTAL", "EPC", "II", "III"}
 AREA_WORDS = ["Ladywell", "Lewisham", "London", "Inner London", "England", "Great Britain", "UK", "national"]
 # Comparisons that don't work, and our own research process, don't belong in the copy
 PROCESS_RE = re.compile(
@@ -88,12 +88,35 @@ def numbers(t):
     return set(NUM_RE.findall(words(t)))
 
 
+def shown_numbers(dim):
+    """Figures a reader can see on the page outside the text: each headline and each charted
+    line's latest point, plus each chart's first point, exact or rounded."""
+    out = set()
+    for lens in ("local_social", "local_ecological"):
+        for e in DATA.get(lens, []):
+            if e["dimension"] != dim:
+                continue
+            latest = {p.get("series", ""): p["value"] for p in e.get("trend") or [] if "value" in p}
+            first = [p["value"] for p in (e.get("trend") or [])[:1] if "value" in p]
+            for v in [e["snapshot"].get("value"), *latest.values(), *first]:
+                if isinstance(v, (int, float)):
+                    out |= {f"{v:g}", f"{v:.1f}", f"{v:.0f}", f"{v:,}"}
+    return out
+
+
+def why_for(base):
+    """The "Why this is happening" text, which sits below the summary on the page too."""
+    part = SRC[SRC.index("function getWhyThisIsHappening"):]
+    m = re.search(r"baseName === '" + re.escape(base) + r"'\)\s*\{.*?localParagraphs: \[(.*?)\n\s+\],", part, flags=re.S)
+    return m.group(1) if m else ""
+
+
 def proper_names(t):
     # multi-word capitalised names (e.g. "Ultra Low Emission Zone", "European Union")
     out = set()
     for m in re.finditer(r"\b(?:[A-Z][a-z]+(?:'s)?)(?:\s+(?:of\s+|and\s+|for\s+)?[A-Z][a-z]+(?:'s)?)+", words(t)):
         name = re.sub(r"'s\b", "", m.group(0))
-        if name.split()[0] in {"The", "In", "Across", "Its", "It", "This", "That", "These", "Some", "Most"}:
+        if name.split()[0] in {"The", "In", "Across", "Its", "It", "This", "That", "These", "Some", "Most", "Fewer"}:
             name = " ".join(name.split()[1:])
         if len(name.split()) >= 2:
             out.add(name)
@@ -140,7 +163,7 @@ def cards_for(dim):
     return texts
 
 
-def check_block(label, text, is_summary=False, indicator_text=""):
+def check_block(label, text, is_summary=False, indicator_text="", shown=frozenset()):
     issues = []
     low = words(text).lower()
     for p in BANNED:
@@ -186,9 +209,10 @@ def check_block(label, text, is_summary=False, indicator_text=""):
         if len(years) > 3:
             issues.append(("summary-years", f"{len(years)} distinct years: {', '.join(sorted(years))}"))
         ind_nums = numbers(indicator_text)
+        ind_nums |= {f"{float(n.replace(',', '')):.0f}" for n in ind_nums}  # a summary may round
         ind_low = words(indicator_text).lower()
         for n in sorted(numbers(text)):
-            if re.fullmatch(r"(19|20)\d\d", n) or n in ind_nums:
+            if re.fullmatch(r"(19|20)\d\d", n) or n in ind_nums or n in shown:
                 continue
             issues.append(("summary-new-fact", f"figure {n} is in no indicator text for this dimension"))
         for name in sorted(proper_names(text)):
@@ -203,10 +227,10 @@ def main():
     for dim, bases in sorted(dims_and_indicators().items()):
         if only and dim != only:
             continue
-        ind_text = " ".join(wtm_for(b, dim) for b in bases)
+        ind_text = " ".join(f"{b} {wtm_for(b, dim)} {why_for(b)}" for b in bases)
         summ = summary_for(dim)
         if summ:
-            all_issues += check_block(f"{dim}: summary", summ, True, ind_text)
+            all_issues += check_block(f"{dim}: summary", summ, True, ind_text, shown_numbers(dim))
         for b in sorted(bases):
             t = wtm_for(b, dim)
             if t:

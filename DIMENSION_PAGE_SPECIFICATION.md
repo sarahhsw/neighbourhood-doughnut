@@ -1620,6 +1620,13 @@ Water UK's guidance (that companies have no right to enter a kitchen), was draft
 because section 171 of the Water Industry Act 1991 gives them one. Check legal claims against the Act. General rule: when a card contrasts London with a place
 that does more, find and give the sourced reason for the difference.
 
+**Summary facts must be findable below, and no firmer than the evidence (all pages, December 2026).** Asked to
+"fix older summaries", we found Housing's quoted a private rented share, a rent rise and a cause of homelessness
+that no indicator text mentioned; they were cut. Health said the life expectancy gap for men was "widening", but
+the two estimates' margins of error overlap and the gap had been larger in 2016-18, so "widening" went too.
+General rule: a reader should be able to find every summary fact lower on the page, and a change between two
+survey estimates is only a trend if the margins of error allow it.
+
 **Every sentence must make sense on first read (Water provisioning, December 2026).** The Melbourne
 research card opened "Holding rain back where it falls can make a city river cleaner." The user: "this
 doesn't make any sense". It gave the result without the mechanism, so a reader couldn't see what rain has

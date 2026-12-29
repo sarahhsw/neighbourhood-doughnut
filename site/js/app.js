@@ -1402,7 +1402,7 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
         }
 
         // Water dimension council context - automatic discounts, Local Plan SD10 and
-        // research on finding leaks, blockages and unaffordable bills early. Water resources and flooding are on water_provisioning.
+        // research on cutting leaks and sewer blockages. Water resources and flooding are on water_provisioning.
         if (dimensionName === 'water') {
             return [
                 {
@@ -1433,18 +1433,14 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                     <p>The rules only apply when something is built. Repairing and replacing existing pipes is up to Thames Water, whose investment plans the council says are too short-term to show everything the borough will need.</p>`
                 },
                 {
-                    title: 'Global research on finding water problems early',
-                    summary: `<p>Leaks, blocked sewers and unaffordable bills can go unnoticed until they do damage. Tokyo and Dublin cut the first two by going out to look. Philadelphia shows the cost of waiting:</p>
-                    <ul>
-                        <li><strong>Leaks</strong> - Tokyo lost 10.2% of its water in 1992 and 3.5% in 2024, after a low of 2% in 2012. Crews check the network block by block, listening at night for hidden leaks, and nearly all lead pipes have been replaced.</li>
-                        <li><strong>Sewage</strong> - Since 2008 Dublin has licensed food outlets and inspected them about three times a year on average. Grease blockages fell from over 1,000 a year to under 100 in 2014.</li>
-                        <li><strong>Bills</strong> - Philadelphia caps bills by income, but only for households who apply. An analysis found about 28% of those eligible enrolled.</li>
-                    </ul>
-                    <p>London is starting to look too. Automatic discounts find households through council records, and Thames Water has over 70,000 sensors listening for leaks. Its food outlet inspections are targeted at some businesses, while Dublin's programme covers them all.</p>`,
+                    title: 'Global research on cutting leaks and sewer blockages',
+                    summary: `<p>Leaks and sewer blockages often build up out of sight. Tokyo and Dublin cut them by tackling the source: leak-prone pipes and kitchen grease.</p>
+                    <p>Tokyo lost 10.2% of its water in 1992 and 3.5% in 2024, after a low of 2% in 2012. It has replaced nearly all its lead pipes, which corroded and leaked, and crews check the network block by block, listening at night for hidden leaks. About 97% of repairs are on the small pipes that serve individual buildings. Customers own these, but the city usually fixes them for free up to the water meter.</p>
+                    <p>Dublin began licensing food outlets in 2008, inspecting them about three times a year on average. By 2014 the share with suitable grease traps had risen from 14% to 80%. Grease blockages fell from over 1,000 a year to under 100.</p>
+                    <p>Thames Water has over 70,000 sensors listening for leaks. Its food outlet inspections are targeted at some businesses, while Dublin's programme covered them all.</p>`,
                     sources: [
                         { name: 'Prevention of leakage in Tokyo - Tokyo Metropolitan Government Bureau of Waterworks (2025)', url: 'https://www.english.metro.tokyo.lg.jp/documents/d/english/knowledge_and_tech_r07rousui' },
                         { name: 'International evolution of fat, oil and grease waste management: a review - Wallace and others, Journal of Environmental Management (2017)', url: 'https://doi.org/10.1016/j.jenvman.2016.11.003' },
-                        { name: 'TAP Dance: lessons from six years of income-based water assistance in Philadelphia - Manny Teodoro (2023)', url: 'https://mannyteodoro.com/tap-dance-%f0%9f%92%bb/' },
                         { name: 'Annual Performance Report 2025/26 - Thames Water', url: 'https://www.thameswater.co.uk/media-library/2upd1y40/apr-2025-26.pdf' }
                     ]
                 }

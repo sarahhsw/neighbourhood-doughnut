@@ -1595,14 +1595,16 @@ plan had been replaced: no successor was published, but the latest update runs t
 out of date. General rule: match the research card to the indicators' themes, choose findings the page
 doesn't already make, and title a plan card with the period in its latest update.
 
-**Recheck the research card's coverage when it or the indicators change (Water, December 2026).** The
-social water page charts bills, leaks and sewage floods, but its research card had been rewritten as
-"Global research on affordable water". An earlier version had used Tokyo's low leakage, and the rewrite
-dropped it. The user asked "what about water leakage and sanitation, I remembered previously you had
-example of japan having very low water leakage". The card now has one example for each: Tokyo (leaks),
-Dublin (sewer blockages) and Philadelphia (bills), joined by one argument, that problems shrink when
-someone goes looking for them. General rule: list the page's indicators and tick off which the card
-touches, and before dropping an example that covers an indicator, put another in its place.
+**A research card goes where there is insight, not across every indicator (Water, December 2026).** The
+card had been about affordable water only, and the user asked about leaks and sanitation, remembering an
+earlier Tokyo example. The first fix gave each indicator one line: Tokyo (leaks), Dublin (sewer
+blockages) and Philadelphia (bills). The user: "I feel like the global research is now too diluted if we
+are trying to cover every indicators. what about only include where there is actually insight to add",
+and said leaks and sewage added more than bills, which the automatic discounts card already covered. The
+card now covers only Tokyo and Dublin, with room to say how each did it. General rule: for each theme ask
+what a reader would learn that the page doesn't already tell them; keep the one or two with the best
+answer and explain how they worked. This replaces the advice to match the card to all the indicators'
+themes (Energy harvesting, above), which still holds as a check that the best theme wasn't overlooked.
 
 **A map says what is specific to each area (Biodiversity, December 2026).** The nature recovery map's
 tooltips first gave only place names. The user asked for what is suggested in each area and for what

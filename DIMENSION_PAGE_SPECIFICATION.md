@@ -1597,6 +1597,12 @@ resident and local generation capacity have none. Recycling did (40% by 2024/25)
 entered, so the bar showed a placeholder. General rule: enter a threshold when a published target covers
 the same measure and area; otherwise leave it empty, and the bar skips that indicator.
 
+**Don't hedge what the method settles (Biodiversity, December 2026).** The text said land "appears to
+be counted as important for nature already" and the user asked why the uncertainty. The strategy's
+metadata splits its suggested land in two: already important, and could become important. Anything not in
+the second is in the first, so the hedge only made the reader doubt a sound figure. General rule: hedge
+only when a real doubt remains, and name it; put how a figure was derived in the caption or notes.
+
 **Explain a law in full (Energy harvesting, December 2026).** "Finishing the rollout is now a legal
 matter" left the user asking for the legal context, and "whether the rest is collected separately" left
 them asking what it meant. General rule: name the law, who must do what and since when, and end on an

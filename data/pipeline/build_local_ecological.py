@@ -1,7 +1,7 @@
 """
 Build Local Ecological dimensions for Ladywell (Lewisham).
 
-Seven dimensions, built November 2026 from directly downloaded primary files. Each
+Eight dimensions, built November and December 2026 from directly downloaded primary files. Each
 build_<dimension>() returns a list of Dimension objects (one per indicator) and is
 spliced into the ward JSON files with:
 
@@ -598,3 +598,59 @@ def build_wellbeing():
         confidence=Confidence.HIGH,
     )
     return [access]
+
+
+PLANT_COVER_NOTE = (
+    "Plant cover: median vegetation index (NDVI, from red and near-infrared light) of four clear Sentinel-2 images in 10 m squares: 25 May, "
+    "24 June, 29 July and 13 August 2026. 'Well covered' is 0.5 or more, 'partly covered' 0.3 to 0.5, 'little or no cover' under 0.3. "
+    "Check against City Hall's 2022 green cover map across Lewisham: squares in the three bands average 76%, 33% and 6% green, the two maps agree on "
+    "whether a square is at least half green 84% of the time, and the satellite share for the whole ward (46.3%) matches City Hall's 46.6%. "
+    "Grass browned in late summer, so single dates vary: 72%, 76%, 58% and 53% of steeper ground. Computed by data/pipeline/build_area_maps.py. "
+    "Summer cover only: winter cover is lower where plants die back. "
+)
+
+
+def build_erosion_protection():
+    slopes = create_descriptive_dimension(
+        ward=WARD, ward_code=WARD_CODE, lens=ECO,
+        dimension_name="erosion_protection",
+        indicator="% of steeper ground well covered by plants",
+        snapshot=Snapshot(value=68, unit="%", year="2026", date="satellite images from May to August 2026"),
+        source=Source(
+            name="Our calculation from the Environment Agency's laser-scanned height map (2022 edition) and Copernicus Sentinel-2 satellite images (May to August 2026)",
+            url="https://environment.data.gov.uk/survey",
+            accessed="2026-12-29",
+            notes=(
+                "Slope from the LIDAR Composite Digital Terrain Model 2022 (2 m, averaged to 10 m squares, buildings and trees removed). Steeper means "
+                "7 degrees or more, about 1 in 8. Ladywell: 1,906 of 20,465 squares (9.3% of the ward): 68.0% well covered, 24.0% partly, 8.0% little "
+                "or none. Lewisham: 23,942 squares (7.2%): 67.5%, 22.5%, 10.0%. By place: Hilly Fields 100% (326 squares), Ladywell Fields 99% (69), "
+                "streets, gardens and smaller green spaces 60% (1,500). Flatter ground in Ladywell: 44.1% well covered. City Hall's 2022 map puts the "
+                "same steeper ground at 60.3% green in Ladywell and 63.3% in Lewisham. Includes railway cuttings and embankments. Squares without plants are mostly "
+                "built over, so this is a measure of protection, not of soil being lost; no erosion rate is published for Ladywell. "
+                "Sensitivity: 75% at a cut-off of 0.45 and 59% at 0.55, within about a point of Lewisham at both. Lead in gardens and parks: British Geological Survey, London Region Atlas of "
+                "Topsoil Geochemistry (2017), https://nora.nerc.ac.uk/id/eprint/516540/ (samples from 2005 to 2009, so no figure is shown). Erosion on contaminated sites "
+                "and planting: Forest Research, Erosion control, https://www.forestresearch.gov.uk/tools-and-resources/fthr/urban-regeneration-and-greenspace-partnership/benefits-of-greenspace/erosion-control/. " + PLANT_COVER_NOTE
+            ),
+        ),
+        geography=GeographyLevel.WARD,
+        confidence=Confidence.MEDIUM,
+    )
+    riverside = create_descriptive_dimension(
+        ward=WARD, ward_code=WARD_CODE, lens=ECO,
+        dimension_name="erosion_protection",
+        indicator="% of land beside the Ravensbourne well covered by plants",
+        snapshot=Snapshot(value=81, unit="%", year="2026", date="satellite images from May to August 2026"),
+        source=Source(
+            name="Our calculation from Copernicus Sentinel-2 satellite images (May to August 2026) and Ordnance Survey's OS Open Rivers",
+            url="https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-data/sentinel-2",
+            accessed="2026-12-29",
+            notes=(
+                "Land within 20 m of the Ravensbourne's centre line, in 10 m squares. Ladywell: 662 squares, 81.4% well covered, 9.4% partly, 9.2% little or "
+                "none; Ladywell Fields 98% (398 squares, 60% of the strip), the rest 56% (264). Lewisham: 3,405 squares, 58.9%, 18.4%, 22.8%. Within 10 m: 86.2% "
+                "against 64.7%. City Hall's 2022 map gives 73.4% green against 56.6%. The strip includes the water itself where it is wide. " + PLANT_COVER_NOTE
+            ),
+        ),
+        geography=GeographyLevel.WARD,
+        confidence=Confidence.MEDIUM,
+    )
+    return [slopes, riverside]

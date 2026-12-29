@@ -586,5 +586,21 @@
     "indicator": "% of households within a 15-minute walk of green or blue space",
     "source_url": "https://www.gov.uk/government/statistics/access-to-green-and-blue-space-in-england",
     "granularity": "LSOA"
+  },
+  {
+    "lens": "local_ecological",
+    "dimension": "erosion_protection",
+    "category": "Erosion protection",
+    "indicator": "% of steeper ground well covered by plants",
+    "source_url": "https://environment.data.gov.uk/survey",
+    "granularity": "Ward"
+  },
+  {
+    "lens": "local_ecological",
+    "dimension": "erosion_protection",
+    "category": "Erosion protection",
+    "indicator": "% of land beside the Ravensbourne well covered by plants",
+    "source_url": "https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-data/sentinel-2",
+    "granularity": "Ward"
   }
 ]

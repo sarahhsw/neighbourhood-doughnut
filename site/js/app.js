@@ -618,6 +618,7 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
         'energy_harvesting': "Lewisham could get more out of its own energy and waste. It uses less energy per resident than London, about 10.1 megawatt-hours a year, but mostly because it has few workplaces: its homes use about as much. The borough has less solar power per household than London. Only 27.2% of household waste is recycled, and food scraps from many flats are still burned with other rubbish. Generating more power locally would do more than supply electricity: it can lower school bills, ease pressure on the national grid and, where communities own it, keep income in the area. For recycling, much depends on flats, where many residents live and recycling is harder. The council's main answer is extending food waste collections to them.",
         'air_quality_regulation': "Across London, the Greater London Authority largely attributes nitrogen dioxide's fall from 2019 to 2022 to the Ultra Low Emission Zone's expansion to inner London and cleaner vehicles. Ladywell's modelled background nitrogen dioxide, away from the busiest roads, was 13.3 micrograms per cubic metre of air in 2025, well under the legal limit of 40 but still about a third above the World Health Organization's guideline of 10.",
         'temperature_regulation': "Lewisham's greenhouse gas emissions have more than halved since 2005, to about 2.1 tonnes per resident, below London's 3.0. The council's target is a carbon-neutral borough by 2030. Homes are the largest source, at 45%, and the biggest fall in the past decade came from landfill. Greenhouse gases drive climate change, and hotter summers can be deadly: heat was linked to an estimated 5,258 deaths in England in summer 2026. Three of Ladywell's seven neighbourhoods are among the most vulnerable in England to extreme heat. The biggest difference from the rest of the ward is their housing, scored on overcrowding, energy efficiency and private outdoor space. Parks and water close by lower the risk in most of the ward.",
+        'erosion_protection': "Plants keep soil in place, and Ladywell's parks do it best. Without leaves to break the force of rain and roots to hold the ground, soil washes off slopes and riverbanks. It can carry pollution with it and harm wildlife in the river. The slopes of Hilly Fields are covered by plants throughout, but only 68% of all Ladywell's steeper ground is well covered, the same as across Lewisham. Beside the Ravensbourne the ward does better than the borough, 81% against 59%, because the river runs through Ladywell Fields. The gaps are mostly among streets and buildings. On riverbanks, the kind of plant matters too: native plants hold the soil through winter better than Himalayan balsam, an invasive plant that volunteers pull up.",
         'wellbeing': "Almost every Ladywell household (99.8%) lives within a 15-minute walk of green or blue space, against 63.4% across Lewisham. Most can also reach a river, lake or large pond, but small green spaces right by home are rarer: only a quarter of households have one. Time in nature matters: people who spend at least two hours a week in nature are more likely to report good health and wellbeing.",
     };
 
@@ -860,6 +861,15 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
             return `Almost half of Ladywell (46.6%) is covered by plants: trees, shrubs, grass, private gardens and parks. That is more than Lewisham's 39.1% but less than London's 51.7%. Plants take up carbon dioxide as they grow, but not all green cover is easy to protect. Lewisham's Local Plan notes that many of the borough's trees grow in private gardens, especially at the ends of rear gardens, where the council has limited control.`;
         }
 
+        // Local ecological: erosion protection
+        if (baseName === '% of steeper ground well covered by plants') {
+            return `Plants shield soil from the force of rain, slow the water running off and hold the ground together. This matters most on slopes. In Ladywell, 68% of ground steeper than about 1 in 8 is well covered, meaning mostly green in summer, the same as across Lewisham. The slopes of Hilly Fields are covered throughout. Among streets, gardens and smaller green spaces, the share falls to 60%, because roofs and paving take up much of the land. Losing soil can also spread pollution. City soils often hold lead: in London, gardens tend to have more than parks, probably from old paint, burnt waste and ash. Where a site is contaminated, Forest Research warns, erosion can carry the pollution far beyond it, and plants are a low-cost way to prevent that.`;
+        }
+
+        if (baseName === '% of land beside the Ravensbourne well covered by plants') {
+            return `When riverbanks wear away, fine soil washes into the water, where it damages habitats and harms wildlife. Plants help hold the banks together. Within 20 metres of the Ravensbourne, 81% of Ladywell's land is well covered by plants, against 59% along the river across Lewisham. The reason is Ladywell Fields: the park makes up most of the ward's riverside, and almost all of it is green. Elsewhere in the ward, buildings and paving come closer to the river, and the share is 56%. The kind of plant matters too. Himalayan balsam, an invasive plant that volunteers have cleared from Ladywell Fields, crowds out native plants in summer and dies back in winter, which leaves banks weaker when the river runs high.`;
+        }
+
         // Local ecological: biodiversity support
         if (baseName === '% of land identified for nature recovery (London Local Nature Recovery Strategy)') {
             return `London's first Local Nature Recovery Strategy marks 26.5% of Ladywell's land as a place where nature could be restored, by changing how land is managed or creating new habitat, against 19.5% of Lewisham and 28.4% of London. In Ladywell, most is parks and open spaces, with woodland, floodplain, meadow, river and other habitats. Healthy habitats give wildlife a home, cool the city, reduce flooding, help clean the air and support physical and mental health. The strategy's maps imply almost all this land already counts as important, so this is mostly about improving existing sites. The council lists Hilly Fields, the cemeteries and the river at Ladywell Fields as wildlife sites. Councils must consider the strategy in planning decisions, and it is meant to steer money for nature towards these places.`;
@@ -958,6 +968,24 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                         <li><strong>Meet a greening score</strong> - major developments must reach the London Plan's Urban Greening Factor, which scores the amount of greening on a site, unless shown not to be feasible: 0.4 for mainly residential schemes and 0.3 for most commercial ones.</li>
                         <li><strong>Consider roofs and walls</strong> - major schemes must show they have looked at green roofs and walls.</li>
                     </ul>`
+            }];
+        }
+
+        if (dimensionName === 'erosion_protection') {
+            return [{
+                title: 'Lewisham Local Plan 2020-2040: rivers and ground conditions (Policies SD9 and SD11)',
+                year: 'Adopted July 2025',
+                sources: [
+                    { name: 'Lewisham Local Plan, adopted July 2025 (plain-text version, copy hosted by a planning news publisher)', url: 'https://cached.offlinehbpl.hbpl.co.uk/NewsAttachments/RLP/LocalPlanfinalWordcopyforadoption_150725_final.pdf' },
+                    { name: 'Adopted Lewisham Local Plan 2020-2040 - planning.data.gov.uk record', url: 'https://www.planning.data.gov.uk/entity/3801532' }
+                ],
+                summary: `<p>Many of Lewisham's river channels were rebuilt as artificial channels or buried in pipes in past decades. The council's Local Plan, which sets planning rules until 2040, says this can harm wildlife and water quality. It tells developers to:</p>
+                    <ul>
+                        <li><strong>Leave room beside rivers</strong> - new buildings should stay at least 8 metres back from a main river such as the Ravensbourne, unless the council and the Environment Agency agree otherwise.</li>
+                        <li><strong>Restore rivers</strong> - schemes beside a river must look for ways to return its channel and floodplain to a natural state wherever possible.</li>
+                        <li><strong>Check for polluted ground</strong> - where contamination is suspected, or a sensitive use is planned, developers must assess the risk and, where necessary, clean up the site before anyone moves in.</li>
+                    </ul>
+                    <p>These rules apply only when land is developed. The plan points to recent work on the Ravensbourne and Quaggy, which added flood storage and wildlife habitat, as proof that rivers can be put back at the heart of new development.</p>`
             }];
         }
 
@@ -1170,6 +1198,17 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                     { name: 'Ambient (outdoor) air pollution - World Health Organization fact sheet', url: 'https://www.who.int/news-room/fact-sheets/detail/ambient-(outdoor)-air-quality-and-health' }
                 ],
                 summary: `<p>The World Health Organization calls outdoor air pollution a major environmental health problem affecting everyone. It estimates that outdoor air pollution caused 4.2 million premature deaths worldwide in 2019, through fine particles that cause heart and lung disease and cancers; 68% of those deaths were from heart disease and stroke. In 2019, 99% of the world's population lived where its air quality guidelines were not met. It names cleaner transport, energy-efficient homes, cleaner power generation and industry, and better waste management as the policies that would cut the main sources of outdoor pollution.</p>`
+            },
+            erosion_protection: {
+                title: 'Perspectives from global soil research',
+                sources: [
+                    { name: 'Soil erosion and agricultural sustainability - Montgomery, Proceedings of the National Academy of Sciences (2007)', url: 'https://doi.org/10.1073/pnas.0611508104' },
+                    { name: 'Trade-off between vegetation type, soil erosion control and surface water in global semi-arid regions: a meta-analysis - Wu et al., Journal of Applied Ecology (2020)', url: 'https://doi.org/10.1111/1365-2664.13597' },
+                    { name: 'Himalayan balsam\'s damaging impact on rivers revealed in new Stirling study - University of Stirling (January 2026)', url: 'https://www.stir.ac.uk/news/2026/january-2026-news/himalayan-balsams-damaging-impact-on-rivers-revealed-in-new-stirling-study/' }
+                ],
+                summary: `<p>Soil takes so long to form that keeping it depends on keeping it covered. A global review in 2007 found that land under native plants loses soil about as slowly as new soil forms. Conventionally ploughed fields lose it 10 to 100 times faster.</p>
+                    <p>Cover doesn't have to be complete to work. A 2020 review of 78 studies in dry regions found that protection grew as plants covered more of the ground, then levelled off above about 60%. Grass generally held back more soil than trees or shrubs did.</p>
+                    <p>It does have to last all year. A three-year study led by the University of Stirling, published in 2026, found that Himalayan balsam weakens riverbanks in winter, mainly because it has already crowded out the native plants that would have held them.</p>`
             },
             temperature_regulation: {
                 title: 'Perspectives from global urban heat research',
@@ -1851,6 +1890,16 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
             ];
         }
 
+        if (dimensionName === 'erosion_protection') {
+            return [
+                {
+                    action: 'Help look after Lewisham\'s riverbanks',
+                    text: `Rivers & People runs free volunteer sessions on Lewisham's rivers, including pulling up Himalayan balsam. No experience is needed, but the work is physical. Fill in a form to join.`,
+                    url: 'https://riversandpeople.com/how-to-get-involved/river-volunteering/'
+                }
+            ];
+        }
+
         if (dimensionName === 'temperature_regulation') {
             return [
                 {
@@ -2477,6 +2526,18 @@ const AREA_MAPS = {
         title: 'Where flooding is most likely',
         bands: [['#B9D7EA', 'Low: under 1 in 100 a year'], ['#5E97C4', 'Medium: 1 in 100 to 1 in 30'], ['#1C3F73', 'High: 1 in 30 or more']],
         caption: "Risk from rivers and heavy rain together, with Ladywell outlined and the Ravensbourne in blue. Hover over or tap a group of streets to see roughly how many of its properties are in these areas. The map shows areas at risk, not whether a particular building would flood. To look up an address, use the government's <a href=\"https://www.gov.uk/check-long-term-flood-risk\" target=\"_blank\" rel=\"noopener\">long-term flood risk checker</a>."
+    },
+    '% of steeper ground well covered by plants': {
+        file: 'slopes',
+        title: "How well plants cover Ladywell's steeper ground",
+        bands: [['#D9A441', 'Little or no plant cover'], ['#C5DBA6', 'Partly covered'], ['#2F7A43', 'Well covered']],
+        caption: "Only ground steeper than about 1 in 8 is coloured, roughly 9% of the ward, including railway banks. Ladywell is outlined, with the Ravensbourne in blue. Hover over or tap a park or the streets around it to see how much is well covered. Plant cover is estimated from satellite images in 10-metre squares, so small gardens can be missed."
+    },
+    '% of land beside the Ravensbourne well covered by plants': {
+        file: 'riverside',
+        title: 'Plant cover beside the Ravensbourne',
+        bands: [['#D9A441', 'Little or no plant cover'], ['#C5DBA6', 'Partly covered'], ['#2F7A43', 'Well covered']],
+        caption: "Land within 20 metres of the river, with Ladywell outlined. Hover over or tap Ladywell Fields or the streets around it to see how much is well covered. Plant cover is estimated from satellite images in 10-metre squares, so narrow planted strips can be missed."
     },
     'Digital exclusion risk score (0-10 scale)': {
         file: 'digital',

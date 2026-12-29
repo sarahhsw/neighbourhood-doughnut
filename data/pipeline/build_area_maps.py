@@ -1,22 +1,25 @@
 """
-Builds six maps drawn by renderAreaMap() in site/js/app.js, one JSON file each in site/data/maps/:
+Builds eight maps drawn by renderAreaMap() in site/js/app.js, one JSON file each in site/data/maps/:
 
     trees.json      tree crowns (Forest Research trees outside woodland v2 + National Forest Inventory 2025)
     air.json        nitrogen dioxide in 20 m squares (London Atmospheric Emissions Inventory 2022)
     doorstep.json   % of homes with a green space of 0.5 ha within a 200 m walk (Defra, March 2026), by Output Area
     fuel.json       % of households in fuel poverty (DESNZ, 2024 data), by LSOA, whole borough
     flood.json      flood risk from rivers and surface water, High/Medium/Low (Environment Agency, late 2026)
+    slopes.json     plant cover on ground steeper than 7 degrees (Environment Agency LiDAR 2022, Sentinel-2 summer 2026)
+    riverside.json  plant cover within 20 m of the Ravensbourne (Sentinel-2 summer 2026)
     digital.json    Digital Exclusion Risk Index v1.5 score (GMCA), by 2011 LSOA, whole borough
 
-The flood maker also prints the share of properties at risk that the Water page's headline uses.
+The flood maker also prints the share of properties at risk that the Water page's headline uses; slopes and
+riverside print the shares that the Erosion Protection page's headlines use.
 
-All sources are under the Open Government Licence. City Hall's own tree canopy and green cover shapes
+All sources are under the Open Government Licence, except the Sentinel-2 images (free, full and open Copernicus licence). City Hall's own tree canopy and green cover shapes
 (Datastore 2w4m3 and e56n0) are "All Rights Reserved", so they are not used here.
 
 Tree cover here (about 18% of the ward) is lower than City Hall's 25%, which is the page's headline:
 different surveys, dates and methods. The page says so.
 
-Needs: pip install geopandas shapely requests openpyxl numpy pandas pillow
+Needs: pip install geopandas shapely requests openpyxl numpy pandas pillow rasterio
 Run from the repo root:  python3 data/pipeline/build_area_maps.py [map ...]
 Downloads are kept in the folder named by MAP_CACHE (default: a temporary folder).
 """
@@ -146,6 +149,12 @@ def lsoa_names():
 
 # ---------------------------------------------------------------- maps
 
+PLACES = {
+    "Brockley and Ladywell Cemeteries": ["Brockley Cemetery", "Ladywell Cemetery"],
+    "Hilly Fields": ["Hilly Fields Park"], "Ladywell Fields": ["Ladywell Fields"], "Lewisham Park": ["Lewisham Park"],
+}
+
+
 def trees(ward):
     f = Frame(ward, 60)
     target = CACHE / "tow.json"
@@ -167,12 +176,8 @@ def trees(ward):
 
     fetch_zip(GREENSPACE_ZIP, CACHE / "greenspace")
     g = gpd.read_file(next((CACHE / "greenspace").rglob("*GreenspaceSite.shp")), bbox=ward.bounds)
-    places = {
-        "Brockley and Ladywell Cemeteries": ["Brockley Cemetery", "Ladywell Cemetery"],
-        "Hilly Fields": ["Hilly Fields Park"], "Ladywell Fields": ["Ladywell Fields"], "Lewisham Park": ["Lewisham Park"],
-    }
     zones, rest = [], ward
-    for name, sites in places.items():
+    for name, sites in PLACES.items():
         z = g[g.distName1.isin(sites)].make_valid().union_all().buffer(8).buffer(-8).intersection(ward)
         zones.append((name, z))
         rest = rest.difference(z)
@@ -469,11 +474,126 @@ def flood(ward):
         "zones": zones})
 
 
+GROUND = {"x0": 535000, "y1": 179500, "w": 650, "h": 1100}  # 10 m squares covering the whole borough
+LIDAR_SEARCH = "https://environment.data.gov.uk/tiles/collections/survey/search"
+SENTINEL = "/vsicurl/https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/30/U/{sq}/2026/{m}/{id}_L2A/{b}.tif"
+SENTINEL_DAYS = [("UXC", 5, "S2C_30UXC_20260525_0"), ("UYC", 6, "S2C_30UYC_20260624_0"),
+                 ("UYC", 7, "S2B_30UYC_20260729_0"), ("UYC", 8, "S2C_30UYC_20260813_0")]
+STEEP = 7  # degrees, about 1 in 8
+COVER_LIMITS = [0.3, 0.5]  # NDVI. Against City Hall's 2022 green cover, squares in the three bands average 6%, 33% and 76% green
+
+
+def ground_squares():
+    """Slope in degrees and a plant cover band (0 little, 1 partly, 2 well covered) for every 10 m square."""
+    import rasterio
+    from rasterio.enums import Resampling
+    from rasterio.transform import from_origin
+    from rasterio.vrt import WarpedVRT
+    from rasterio.warp import reproject
+    size = (GROUND["h"], GROUND["w"])
+    grid = from_origin(GROUND["x0"], GROUND["y1"], 10, 10)
+
+    path = CACHE / "slope10.npy"
+    if not path.exists():
+        area = {"type": "Polygon", "coordinates": [[[-0.075, 51.41], [0.04, 51.41], [0.04, 51.495], [-0.075, 51.495], [-0.075, 51.41]]]}
+        found = requests.post(LIDAR_SEARCH, data=json.dumps(area), headers={"Content-Type": "application/geo+json"}, timeout=60).json()["results"]
+        height = np.full(size, np.nan)
+        for uri in sorted({r["uri"] for r in found if "/lidar_composite_dtm/2022/2/" in r["uri"]}):
+            z = zipfile.ZipFile(io.BytesIO(requests.get(uri, timeout=120).content))
+            tif = next(n for n in z.namelist() if n.endswith(".tif"))
+            with rasterio.open(io.BytesIO(z.read(tif))) as d:
+                tile = np.full(size, np.nan)
+                reproject(rasterio.band(d, 1), tile, src_nodata=d.nodata, dst_nodata=np.nan, dst_transform=grid,
+                          dst_crs="EPSG:27700", resampling=Resampling.average)
+            height = np.where(np.isnan(height), tile, height)
+        gy, gx = np.gradient(height, 10)
+        np.save(path, np.degrees(np.arctan(np.hypot(gx, gy))))
+    slope = np.load(path)
+
+    path = CACHE / "ndvi10.npy"
+    if not path.exists():
+        def read(job):
+            (sq, m, name), b = job
+            with rasterio.open(SENTINEL.format(sq=sq[1:], m=m, id=name, b=b)) as d, WarpedVRT(
+                    d, crs="EPSG:27700", transform=grid, width=size[1], height=size[0],
+                    resampling=Resampling.nearest if b == "SCL" else Resampling.bilinear) as v:
+                return v.read(1).astype(float)
+        jobs = [(day, b) for day in SENTINEL_DAYS for b in ("B04", "B08", "SCL")]
+        with ThreadPoolExecutor(6) as pool:
+            bands = list(pool.map(read, jobs))
+        days = []
+        for i in range(0, len(bands), 3):
+            red, near, kind = bands[i:i + 3]
+            clear = (red > 0) & (near > 0) & ~np.isin(kind, [0, 1, 3, 8, 9, 10])  # no cloud, shadow or missing data
+            days.append(np.where(clear, (near - red) / np.where(near + red == 0, 1, near + red), np.nan))
+        np.save(path, np.nanmedian(days, axis=0))
+    cover = np.load(path)
+    return slope, np.digitize(cover, COVER_LIMITS)
+
+
+def ground_mask(geom):
+    from rasterio.features import rasterize
+    from rasterio.transform import from_origin
+    return rasterize([(geom, 1)], (GROUND["h"], GROUND["w"]), transform=from_origin(GROUND["x0"], GROUND["y1"], 10, 10)).astype(bool)
+
+
+def squares_path(f, mask, ward):
+    """The 10 m squares in mask as one joined shape, clipped to the ward."""
+    cells = [box(GROUND["x0"] + 10 * c, GROUND["y1"] - 10 * (r + 1), GROUND["x0"] + 10 * (c + 1), GROUND["y1"] - 10 * r)
+             for r, c in zip(*np.nonzero(mask))]
+    return f.path(gpd.GeoSeries(cells).union_all().intersection(ward), 0.5)
+
+
+def cover_map(ward, name, chosen, describe, none, source):
+    """Map the chosen squares by plant cover, with a tooltip for each park, cemetery and group of streets."""
+    _, cover = ground_squares()
+    wards = fetch_geojson(WARDS_URL, where="LAD25CD='E09000023'")
+    for label, area in (("Ladywell", ground_mask(ward)), ("Lewisham", ground_mask(wards.union_all()))):
+        c = cover[chosen & area]
+        print(f"  {label}: {len(c)} squares, {100 * len(c) / area.sum():.1f}% of land; well covered {100 * (c == 2).mean():.1f}%, "
+              f"partly {100 * (c == 1).mean():.1f}%, little or none {100 * (c == 0).mean():.1f}%")
+    f = Frame(ward, 60)
+    inside = chosen & ground_mask(ward)
+    fetch_zip(GREENSPACE_ZIP, CACHE / "greenspace")
+    g = gpd.read_file(next((CACHE / "greenspace").rglob("*GreenspaceSite.shp")), bbox=ward.bounds)
+    zones, rest = [], ward
+    for place, sites in PLACES.items():
+        z = g[g.distName1.isin(sites)].make_valid().union_all().buffer(8).buffer(-8).intersection(ward)
+        zones.append((place, z))
+        rest = rest.difference(z)
+    zones.append(("Everywhere else: streets, gardens and smaller green spaces", rest))
+    out = []
+    for place, z in zones:
+        c = cover[inside & ground_mask(z)]
+        print(f"    {place}: {len(c)} squares, well covered {100 * (c == 2).mean() if len(c) else 0:.0f}%")
+        out.append({"name": place, "path": f.path(z),
+                    "rows": f"{describe}, about {pct(100 * (c == 2).mean())} is well covered by plants" if len(c) >= 30 else none})
+    save(name, {"source": source + BOUNDARY_CREDIT, "wardPath": f.path(ward), "riverPath": river(f),
+                "areas": [{"band": b, "path": squares_path(f, inside & (cover == b), ward)} for b in (0, 1, 2)], "zones": out})
+
+
+COPERNICUS = "contains modified Copernicus Sentinel data 2026"
+
+
+def slopes(ward):
+    slope, _ = ground_squares()
+    cover_map(ward, "slopes", slope >= STEEP, "Of the steeper ground here", "Hardly any steeper ground here",
+              f"Environment Agency, LIDAR Composite Digital Terrain Model 2022, Open Government Licence v3. © Environment Agency copyright "
+              f"and/or database right 2022. Plant cover: {COPERNICUS}")
+
+
+def riverside(ward):
+    r = in_box(RIVERS_URL, box(GROUND["x0"], GROUND["y1"] - 11000, GROUND["x0"] + 6500, GROUND["y1"]))
+    strip = r[r.name1.fillna("").str.strip() == "Ravensbourne River"].union_all().buffer(20)
+    cover_map(ward, "riverside", ground_mask(strip), "Of the riverside here", "The Ravensbourne does not run through here",
+              f"Plant cover: {COPERNICUS}. River: Ordnance Survey, OS Open Rivers, Open Government Licence v3")
+
+
 def main():
     CACHE.mkdir(parents=True, exist_ok=True)
     wards = fetch_geojson(WARDS_URL, where="LAD25CD='E09000023'")
     ward = wards[wards.WD25CD == WARD].union_all()
-    makers = {"trees": trees, "air": air, "doorstep": doorstep, "fuel": fuel, "digital": digital, "flood": flood}
+    makers = {"trees": trees, "air": air, "doorstep": doorstep, "fuel": fuel, "digital": digital, "flood": flood, "slopes": slopes, "riverside": riverside}
     for name in sys.argv[1:] or makers:
         makers[name](ward)
 

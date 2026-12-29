@@ -203,7 +203,8 @@ def build_biodiversity_support():
                 "woodland: Local Wildlife Sites (SINCs) are excluded for licensing reasons (GiGL metadata, 7 April 2026), so local "
                 "sites in Ladywell are not counted. The 'Areas that could become of particular importance' (ACB) layer covers 1.9 ha (0.9%). "
                 "GiGL made the ACB layer from the potential measures minus APIBs; we infer this was the full APIB layer, with confirmed and proposed Local Wildlife Sites, so 52.0 ha "
-                "(96%) is treated as APIB already (build_nature_recovery_map.py); the inference is not confirmed site by site. "
+                "(96%) is treated as APIB already (build_nature_recovery_map.py); the Lewisham Local Plan (adopted July 2025), Schedule 8, is consistent with this: it lists as wildlife sites Brockley and Ladywell Cemeteries, River Ravensbourne at Ladywell Fields and "
+                "St Mary's Churchyard (borough importance) and Hilly Fields (local importance). Lewisham Park was proposed in the draft plan (December 2020) but is not on the adopted list. "
                 "Potential measure locations are opportunities, not designations."
             ),
         ),

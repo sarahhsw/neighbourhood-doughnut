@@ -29,21 +29,17 @@ const PLACEHOLDER_DIMS = [
     { id: 'ecofootprint', ring: 'ecological', name: 'Eco. footprint', status: 'met', extent: 0 }
 ];
 
-const WARDS = [
-    { id: 'ladywell', name: 'Ladywell', borough: 'Lewisham', available: true },
-    { id: 'telegraph-hill', name: 'Telegraph Hill', borough: 'Lewisham', available: false },
-    { id: 'perry-vale', name: 'Perry Vale', borough: 'Lewisham', available: false },
-    { id: 'brockley', name: 'Brockley', borough: 'Lewisham', available: false },
-    { id: 'hither-green', name: 'Hither Green', borough: 'Lewisham', available: false },
-    { id: 'forest-hill', name: 'Forest Hill', borough: 'Lewisham', available: false },
-    { id: 'sydenham', name: 'Sydenham', borough: 'Lewisham', available: false },
-    { id: 'crofton-park', name: 'Crofton Park', borough: 'Lewisham', available: false },
-    { id: 'blackheath', name: 'Blackheath', borough: 'Lewisham', available: false },
-    { id: 'new-cross', name: 'New Cross', borough: 'Lewisham', available: false },
-    { id: 'deptford', name: 'Deptford', borough: 'Lewisham', available: false },
-    { id: 'catford-south', name: 'Catford South', borough: 'Lewisham', available: false },
-    { id: 'evelyn', name: 'Evelyn', borough: 'Lewisham', available: false }
-];
+// Wards whose doughnut is live. The full list of London wards by borough comes from
+// data/london_wards.json (built by data/pipeline/build_ward_list.py).
+const LIVE_WARDS = new Set(['E05013725']); // Ladywell
+const wardListReady = fetch('data/london_wards.json')
+    .then(r => r.json())
+    .then(data => Object.entries(data.boroughs).map(([name, wards]) => ({
+        name,
+        wards: wards
+            .map(([id, ward]) => ({ id, name: ward, borough: name, available: LIVE_WARDS.has(id) }))
+            .sort((a, b) => b.available - a.available)
+    })));
 
 function heroStatusColor(status) {
     return HERO_COLORS[status] || HERO_COLORS.descriptive;
@@ -184,6 +180,14 @@ class WardSearch {
         this.pickedEl = root.querySelector('[data-search-picked]');
         this.query = '';
         this.picked = null;
+        this.boroughs = [];
+        wardListReady.then(boroughs => {
+            this.boroughs = boroughs;
+            if (this.query.trim()) this.render();
+        }).catch(e => console.error('Could not load the ward list', e));
+
+        // Keep focus in the box while the list is clicked or its scrollbar dragged.
+        this.resultsEl.addEventListener('mousedown', e => e.preventDefault());
 
         this.input.addEventListener('input', (e) => {
             this.query = e.target.value;
@@ -198,10 +202,20 @@ class WardSearch {
         });
     }
 
+    // A borough's name lists its wards; if several boroughs match, they are offered first.
+    // Ward names that match come after.
     matches() {
         const q = this.query.trim().toLowerCase();
-        if (!q) return [];
-        return WARDS.filter(w => w.name.toLowerCase().includes(q)).slice(0, 5);
+        if (!q) return { boroughs: [], wards: [] };
+        const startsWord = name => (' ' + name.toLowerCase()).includes(' ' + q);
+        const exact = this.boroughs.filter(b => b.name.toLowerCase() === q);
+        const boroughs = exact.length ? exact : this.boroughs.filter(b => startsWord(b.name)).slice(0, 5);
+        const open = boroughs.length === 1 ? boroughs[0] : null;
+        const wards = this.boroughs.filter(b => b !== open).flatMap(b => b.wards)
+            .filter(w => w.name.toLowerCase().includes(q))
+            .sort((a, b) => b.available - a.available || startsWord(b.name) - startsWord(a.name))
+            .slice(0, 5);
+        return { boroughs, wards };
     }
 
     pick(ward) {
@@ -217,37 +231,68 @@ class WardSearch {
         }
     }
 
+    addHeading(text) {
+        const heading = document.createElement('div');
+        heading.className = 'search-heading';
+        heading.textContent = text;
+        this.resultsEl.appendChild(heading);
+    }
+
+    addRow(text, tagText, tagClass, onClick, detail) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'search-result';
+
+        const name = document.createElement('span');
+        name.textContent = text;
+        if (detail) {
+            const small = document.createElement('span');
+            small.className = 'search-detail';
+            small.textContent = detail;
+            name.appendChild(small);
+        }
+
+        const tag = document.createElement('span');
+        tag.className = 'search-tag ' + tagClass;
+        tag.textContent = tagText;
+
+        btn.append(name, tag);
+        btn.addEventListener('click', onClick);
+        this.resultsEl.appendChild(btn);
+    }
+
+    addWard(ward, showBorough) {
+        this.addRow(ward.name, ward.available ? 'Live' : 'Coming soon', ward.available ? 'live' : 'soon',
+            () => this.pick(ward), showBorough ? ward.borough : '');
+    }
+
     render() {
-        const results = this.matches();
-        const showResults = this.query.trim().length > 0 && !this.picked;
+        const showResults = this.query.trim().length > 0 && !this.picked && this.boroughs.length > 0;
         this.resultsEl.classList.toggle('hidden', !showResults);
         this.resultsEl.innerHTML = '';
+        this.resultsEl.scrollTop = 0;
 
         if (showResults) {
-            if (results.length === 0) {
+            const { boroughs, wards } = this.matches();
+            if (boroughs.length === 1) {
+                this.addHeading(`Wards in ${boroughs[0].name}`);
+                boroughs[0].wards.forEach(w => this.addWard(w, false));
+            } else if (boroughs.length > 1) {
+                this.addHeading('Boroughs');
+                boroughs.forEach(b => this.addRow(b.name, `${b.wards.length} wards`, 'soon', () => {
+                    this.query = this.input.value = b.name;
+                    this.render();
+                }));
+            }
+            if (wards.length > 0) {
+                if (boroughs.length > 0) this.addHeading('Wards with a matching name');
+                wards.forEach(w => this.addWard(w, true));
+            }
+            if (boroughs.length === 0 && wards.length === 0) {
                 const empty = document.createElement('div');
                 empty.className = 'search-empty';
-                empty.textContent = `No ward matches "${this.query}" yet.`;
+                empty.textContent = `No London ward or borough matches "${this.query}".`;
                 this.resultsEl.appendChild(empty);
-            } else {
-                results.forEach(w => {
-                    const btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.className = 'search-result';
-
-                    const name = document.createElement('span');
-                    name.textContent = w.name;
-
-                    const tag = document.createElement('span');
-                    tag.className = 'search-tag ' + (w.available ? 'live' : 'soon');
-                    tag.textContent = w.available ? 'Live' : 'Coming soon';
-
-                    btn.appendChild(name);
-                    btn.appendChild(tag);
-                    btn.addEventListener('mousedown', (e) => e.preventDefault());
-                    btn.addEventListener('click', () => this.pick(w));
-                    this.resultsEl.appendChild(btn);
-                });
             }
         }
 

@@ -56,6 +56,16 @@ STREET_NAMES = {
 }
 
 
+# Sites of Importance for Nature Conservation (local wildlife sites) in the ward, from Schedule 8 of
+# the Lewisham Local Plan (adopted July 2025). GiGL's boundary data for these sites is licensed, so
+# only the council's published names and grades are used, matched by name to the areas on the map.
+LOCAL_PLAN_SITES = {
+    "Brockley Cemetery and Ladywell Cemetery": "wildlife site of borough importance, the middle of three grades.",
+    "Ladywell Fields": "the river here and St Mary's Churchyard are wildlife sites of borough importance, the middle of three grades.",
+    "Hilly Fields Park": "wildlife site of local importance, the lowest of three grades.",
+}
+
+
 def fetch_zip(url, folder):
     r = requests.get(url, timeout=100)
     r.raise_for_status()
@@ -140,7 +150,10 @@ def main():
                     if not name:
                         raise RuntimeError(f"No name for a {kind} area at {p.centroid}")
                     print(f"{kind:10} {p.area / 1e4:6.2f} ha  {name}")
-                    areas.append({"kind": kind, "inside": True, "name": name, "habitats": habitats(p), "path": path(p)})
+                    area = {"kind": kind, "inside": True, "name": name, "habitats": habitats(p), "path": path(p)}
+                    if kind == "important" and name in LOCAL_PLAN_SITES:
+                        area["localPlan"] = LOCAL_PLAN_SITES[name]
+                    areas.append(area)
                 else:
                     areas.append({"kind": kind, "inside": False, "path": path(p)})
 
@@ -151,7 +164,7 @@ def main():
 
     OUT.write_text(json.dumps({
         "source": "London Local Nature Recovery Strategy open data (GiGL / Greater London Authority, April 2026), OGL v3; "
-                  "names from OS Open Greenspace and OpenStreetMap contributors",
+                  "names from OS Open Greenspace and OpenStreetMap contributors; wildlife site grades from the Lewisham Local Plan, Schedule 8 (July 2025)",
         "viewBox": f"0 0 {SIZE} {SIZE}",
         "wardHectares": totals,
         "wardPath": path(ward),

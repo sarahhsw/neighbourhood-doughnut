@@ -1088,6 +1088,22 @@ across London, so the true share may be higher". The user called it unnecessary 
 a data-quality figure (records "not known", suppressed cells, sample notes) belongs in
 `source.notes`, not in reader-facing copy, unless it reverses or substantially changes the finding.
 
+**Don't convert units the reader doesn't need converted (Energy harvesting, December 2026).** The text
+and summary explained that "a megawatt-hour is 1,000 kilowatt-hours, the unit on household bills".
+The user called it unnecessary. General rule: the comparison areas give an unfamiliar unit its
+meaning; add a definition only if the finding can't be understood without it.
+
+**Say what is behind a gap, not just which category it sits in (Energy harvesting, December 2026).**
+"The gap comes from businesses, industry and transport" drew "can you clarify", and the user asked
+why London and Lewisham are so far below England. The text now says Lewisham has few workplaces
+for its size, 0.44 jobs per working-age resident against London's 1.05, and gives the government's reasons
+for London's low emissions. General rule: follow the category with the real-world reason, sourced.
+
+**A change over time needs a yardstick (Energy harvesting, December 2026).** "Use per resident has
+fallen by almost a fifth since 2015" prompted "how does this compare to London, national, the SDG
+target?" General rule: give the same-period change for London and England, and check whether a target
+exists; if the obvious target measures something else, say so in one short sentence.
+
 ### 2.3 Visual Styling
 - **Section divider** required after top description: `<div class="section-divider"></div>`
 - **Spacing**: Ensure adequate vertical spacing between chart and dimension cards (minimum 48px padding-top)
@@ -1471,6 +1487,25 @@ dimension was removed (its belonging and support-network indicators, cards and G
 with it), leaving Social cohesion with three indicators. General rule: when the user lists the
 indicators a dimension should keep and one of them lives in another dimension, ask whether the
 dimensions are meant to be merged before moving indicators between them.
+
+**A rank out of tens of thousands is not a headline (Temperature regulation, December 2026).** The
+heat vulnerability headline read "10,196 of 33,755 English LSOAs", and the text compared it with
+4,895th and 5,257th. The user said this "doesn't mean anything" and that the numbers were too high
+to picture. The headline is now "3 of 7" (Ladywell neighbourhoods in the most heat-vulnerable fifth
+of England), the comparison is the share of Lewisham's neighbourhoods in the same fifth, and the
+text says which factors set those three apart. General rule: turn a national rank into a count or
+share of neighbourhoods in a named band, and keep the raw rank in `source.notes`. Don't average
+ranks across neighbourhoods; the average hides that some are far more exposed than others.
+
+**When the text names the parts of a total, chart them (Temperature regulation, December 2026).** The
+emissions text said homes produced 45% and transport 28%, but the chart showed only the total. The
+user asked for a second chart by source. General rule: when a published total has a sector split the
+copy relies on, add it under the trend chart with the indicator's `breakdown` field (schema.py),
+in the same unit, instead of making it a separate indicator.
+
+**Map and chart details must work on hover and on tap (Temperature regulation, December 2026).** The
+map's native SVG `<title>` tooltips didn't appear for the user. Use the shared `mark-tip` tooltip in
+`app.js`, and test it with a mouse and with a phone-sized touch screen.
 
 ### 2.6 No Separate "Target" Line or Marker
 

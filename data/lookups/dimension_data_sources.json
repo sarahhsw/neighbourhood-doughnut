@@ -566,15 +566,7 @@
     "lens": "local_ecological",
     "dimension": "temperature_regulation",
     "category": "Temperature regulation",
-    "indicator": "Summer air temperature compared with the London average (°C)",
-    "source_url": "https://data.london.gov.uk/dataset/properties-vulnerable-to-heat-impacts-in-london-e769n",
-    "granularity": "LSOA"
-  },
-  {
-    "lens": "local_ecological",
-    "dimension": "temperature_regulation",
-    "category": "Temperature regulation",
-    "indicator": "Extreme Heat Vulnerability Index (EHVI) rank",
+    "indicator": "Neighbourhoods in the most heat-vulnerable fifth of England",
     "source_url": "https://ocsi.uk/2026/08/28/mapping-vulnerability-to-extreme-heat-a-new-neighbourhood-level-index-for-england/",
     "granularity": "LSOA"
   },

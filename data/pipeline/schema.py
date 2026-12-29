@@ -105,6 +105,9 @@ class Dimension:
 
     community_notes: List[Dict[str, Any]] = None  # Empty for Phase 1
     trend: Optional[List[Dict[str, Any]]] = None  # Historical series: [{"period": str, "value": ..., "note": str?}]
+    # Optional parts-of-the-total chart drawn under the trend chart:
+    # {"title": str, "unit": str, "note": str, "periods": [str], "parts": [{"label": str, "values": [number]}]}
+    breakdown: Optional[Dict[str, Any]] = None
 
     def __post_init__(self):
         if self.community_notes is None:
@@ -129,6 +132,8 @@ class Dimension:
         }
         if self.trend is not None:
             d["trend"] = self.trend
+        if self.breakdown is not None:
+            d["breakdown"] = self.breakdown
         return d
 
     @classmethod
@@ -148,7 +153,8 @@ class Dimension:
             source=Source(**data["source"]),
             confidence=Confidence(data["confidence"]),
             community_notes=data.get("community_notes", []),
-            trend=data.get("trend")
+            trend=data.get("trend"),
+            breakdown=data.get("breakdown")
         )
 
 @dataclass

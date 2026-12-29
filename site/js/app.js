@@ -385,6 +385,101 @@ function renderTrendChart(allIndicators, dimension) {
     return svg;
 }
 
+// Stacked bars showing the parts of an indicator's total for each year (indicator.breakdown,
+// see schema.py). Largest current part sits on the baseline. Each year is one hover/tap/focus
+// target whose tooltip lists every part.
+const BREAKDOWN_COLORS = ['#E8542D', '#5F50B8', '#E09A2E', '#3F8F5B', '#7A9BE0'];
+function renderBreakdownChart(indicator) {
+    const { title, unit, note, periods, parts } = indicator.breakdown;
+    const width = 600, height = 280;
+    const margin = { top: 12, right: 10, bottom: 35, left: 50 };
+    const plotW = width - margin.left - margin.right;
+    const plotH = height - margin.top - margin.bottom;
+    const totals = periods.map((_, i) => parts.reduce((sum, p) => sum + p.values[i], 0));
+    const yMax = Math.ceil(Math.max(...totals));
+    const y = v => margin.top + plotH - (v / yMax) * plotH;
+    const slot = plotW / periods.length;
+    const barW = Math.min(32, slot * 0.7);
+    const baseline = height - margin.bottom;
+
+    let svg = '';
+    for (let tick = 0; tick <= yMax; tick++) {
+        svg += `<line x1="${margin.left}" y1="${y(tick)}" x2="${width - margin.right}" y2="${y(tick)}" stroke="${tick === 0 ? '#999' : '#DDD3BE'}" stroke-width="1"/>
+            <text x="${margin.left - 10}" y="${y(tick) + 4}" text-anchor="end" font-size="10px" fill="#666">${tick}</text>`;
+    }
+    periods.forEach((period, i) => {
+        const x = margin.left + slot * i + (slot - barW) / 2;
+        let base = 0;
+        const bars = parts.map((p, k) => {
+            const top = y(base + p.values[i]);
+            const h = y(base) - top;
+            base += p.values[i];
+            // 1.5px gap between segments so neighbours read apart without relying on colour
+            return `<rect x="${x}" y="${top}" width="${barW}" height="${Math.max(h - 1.5, 1)}" fill="${BREAKDOWN_COLORS[k]}"/>`;
+        }).join('');
+        const rows = parts.map(p => `${p.label}: ${p.values[i].toFixed(2)} ${unit}`).reverse().join('|');
+        svg += `<g class="mark-tip" tabindex="0" role="img" aria-label="${period}. ${rows.replace(/\|/g, ', ')}" data-tip-title="${period}" data-tip-rows="${rows}">
+                <rect x="${margin.left + slot * i}" y="${margin.top}" width="${slot}" height="${plotH}" fill="transparent"/>${bars}
+            </g>`;
+        if (i % 2 === 0 || i === periods.length - 1) {
+            svg += `<text x="${x + barW / 2}" y="${baseline + 20}" text-anchor="middle" font-size="10px" fill="#666">${period}</text>`;
+        }
+    });
+    // HTML legend (not SVG text) so it stays readable when the chart scales down on phones
+    const legend = parts.map((p, k) =>
+        `<span><i style="background:${BREAKDOWN_COLORS[k]}"></i>${p.label}</span>`).join('');
+    return `
+        <div class="detail-section">
+            <h3>${title}</h3>
+            <div class="breakdown-legend">${legend}</div>
+            <svg class="breakdown-chart" viewBox="0 0 ${width} ${height}" style="width: 100%; max-width: 600px; height: auto; display: block;">${svg}</svg>
+            ${note ? `<p class="chart-note">${note}</p>` : ''}
+        </div>
+    `;
+}
+
+// One shared tooltip for any mark with class "mark-tip" (data-tip-title, data-tip-rows split
+// on "|"). Works on hover, tap and keyboard focus; native SVG <title> tooltips do nothing on
+// touch screens and are slow to appear with a mouse.
+function attachMarkTooltips(root) {
+    let tip = document.getElementById('mark-tooltip');
+    if (!tip) {
+        tip = document.createElement('div');
+        tip.id = 'mark-tooltip';
+        document.body.appendChild(tip);
+        const hide = () => { tip.style.display = 'none'; };
+        window.addEventListener('scroll', hide, { passive: true });
+        document.addEventListener('pointerdown', e => { if (!e.target.closest('.mark-tip')) hide(); });
+        document.getElementById('back-button').addEventListener('click', hide);
+    }
+    const show = (mark, x, y) => {
+        tip.currentMark = mark;
+        const heading = document.createElement('strong');
+        heading.textContent = mark.dataset.tipTitle;
+        tip.replaceChildren(heading, ...mark.dataset.tipRows.split('|').filter(Boolean).map(row => {
+            const line = document.createElement('div');
+            line.textContent = row;
+            return line;
+        }));
+        tip.style.display = 'block';
+        const box = tip.getBoundingClientRect();
+        tip.style.left = Math.max(8, Math.min(x + 14, window.innerWidth - box.width - 8)) + 'px';
+        tip.style.top = (y - box.height - 14 > 8 ? y - box.height - 14 : y + 18) + 'px';
+    };
+    root.querySelectorAll('.mark-tip').forEach(mark => {
+        ['pointerenter', 'pointermove', 'pointerdown'].forEach(type =>
+            mark.addEventListener(type, e => show(mark, e.clientX, e.clientY)));
+        mark.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') tip.style.display = 'none'; });
+        mark.addEventListener('focus', () => {
+            if (!mark.matches(':focus-visible')) return;
+            const r = mark.getBoundingClientRect();
+            show(mark, r.left + r.width / 2, r.top + r.height / 2);
+        });
+        // Tapping a second mark blurs the first after the new tooltip is already showing
+        mark.addEventListener('blur', () => { if (tip.currentMark === mark) tip.style.display = 'none'; });
+    });
+}
+
 // Human-readable label for each geography_of_data value - see DIMENSION_PAGE_SPECIFICATION.md
 // for the full taxonomy. Anything not WARD means the figure shown is inherited from a wider
 // area applied uniformly to every ward in it, not measured for Ladywell specifically.
@@ -452,9 +547,9 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
         'water_provisioning': "Ladywell draws on a strained water supply: Thames Water's area is classed as seriously water-stressed, and each person uses about 139 litres a day, above the national target of 122 litres by 2038. The ward's own river, the Ravensbourne, is rated moderate, short of good, with sewage discharges, household drains wrongly connected to it and flood defences that block fish among the reasons. Just over half of Ladywell's land is roofs, roads and other surfaces without plants, and runoff from urban areas adds to the river's pollution.",
         'carbon_sequestration': "Ladywell has more tree cover than London on average: a quarter of the ward lies under tree canopy, against about a fifth across both Lewisham and London. Counting grass, gardens and shrubs too, almost half the ward (46.6%) is green, a little less than London's 51.7%. Trees and plants take carbon dioxide from the air and store it as they grow, and many of the borough's trees grow in private gardens, where the council has limited control.",
         'biodiversity_support': "London's first Local Nature Recovery Strategy marks about a quarter (26.5%) of Ladywell's land as a place where nature could recover, more than across Lewisham (19.5%). Most of it is parks and open spaces, with woodland, lowland meadow, floodplain and river habitat also identified. The map gives these places weight: planning decisions must take the strategy into account, and it is meant to steer money for nature towards them.",
-        'energy_harvesting': "Energy used in Lewisham works out at about 10.1 megawatt-hours per resident a year (a megawatt-hour is 1,000 kilowatt-hours, the unit on household bills), less than London's 14.0, because businesses, industry and transport use less here; home use per resident is close to London's. Very little energy is harvested locally: solar panels in the borough generated the equivalent of 1.1% of its electricity use in 2024. Household recycling reached 27.2% in 2024/25, missing the council's 40% target; its recycling plan says recycling is harder in flats, and the borough has a high proportion of them.",
+        'energy_harvesting': "Energy used in Lewisham works out at about 10.1 megawatt-hours per resident a year, less than London's 14.0, mainly because it has fewer workplaces for its size; home use per resident is close to London's. Very little energy is harvested locally: solar panels in the borough generated the equivalent of 1.1% of its electricity use in 2024. Household recycling reached 27.2% in 2024/25, missing the council's 40% target; its recycling plan says recycling is harder in flats, and the borough has a high proportion of them.",
         'air_quality_regulation': "Across London, the Greater London Authority largely attributes nitrogen dioxide's fall from 2019 to 2022 to the Ultra Low Emission Zone's expansion to inner London and cleaner vehicles. Ladywell's modelled background nitrogen dioxide, away from the busiest roads, was 13.3 micrograms per cubic metre of air in 2025, well under the legal limit of 40 but still about a third above the World Health Organization's guideline of 10.",
-        'temperature_regulation': "Lewisham's greenhouse gas emissions have more than halved since 2005, to about 2.1 tonnes per resident, below London's 3.0. Homes are the largest source, at 45%, and the biggest fall since 2015 came from landfill. Locally, Ladywell runs slightly warm in summer, about 0.25°C above London's average, which matters because high summer temperatures are linked to early deaths in cities.",
+        'temperature_regulation': "Lewisham's greenhouse gas emissions have more than halved since 2005, to about 2.1 tonnes per resident, below London's 3.0. Homes are the largest source, at 45%, and the biggest fall since 2015 came from landfill. Greenhouse gases drive climate change, and hotter summers can be deadly: heat was linked to an estimated 5,258 deaths in England in summer 2026. Three of Ladywell's seven neighbourhoods are among the most vulnerable in England to extreme heat. The biggest difference from the rest of the ward is their housing, scored on overcrowding, energy efficiency and private outdoor space. Parks and water close by lower the risk in most of the ward.",
         'wellbeing': "Almost every Ladywell household (99.8%) lives within a 15-minute walk of green or blue space, against 63.4% across Lewisham. Most can also reach a river, lake or large pond, but small green spaces right by home are rarer: only a quarter of households have one. Time in nature matters: people who spend at least two hours a week in nature are more likely to report good health and wellbeing.",
     };
 
@@ -700,7 +795,7 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
 
         // Local ecological: energy harvesting
         if (baseName === 'Energy consumption per resident (MWh per year)') {
-            return `Lewisham used about 10.1 megawatt-hours of energy per resident in 2024, counting homes, transport, businesses and public services, against 14.0 across London. A megawatt-hour is 1,000 kilowatt-hours, the unit on household bills. The gap comes from businesses, industry and transport: homes used 5.3 megawatt-hours per resident, close to London's 5.4, and just over half of Lewisham's total. Use per resident has fallen by almost a fifth since 2015.`;
+            return `Lewisham used about 10.1 megawatt-hours of energy per resident in 2024, against 14.0 across London and 19.2 across England. Homes use about as much as London's; most of the gap is energy used by workplaces. Lewisham has few workplaces for its size: 0.44 jobs for every working-age resident, against London's 1.05. England's figure is higher mainly because transport and workplaces use more. The government puts London's low emissions per person down to its transport system, dense population and few large industrial sites. Lewisham's use per resident has fallen 18% since 2015, slightly more than London's and England's, both 16%. The United Nations' energy efficiency target can't be compared directly: it tracks energy used against economic output, not per person.`;
         }
 
         if (baseName === '% of electricity use matched by solar generated in the borough') {
@@ -722,12 +817,8 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
             return `Lewisham emitted about 2.1 tonnes of greenhouse gases per resident in 2024, measured in carbon dioxide equivalent, against 3.0 across London. Its total, about 637,000 tonnes, is 54% lower than in 2005. Homes produced 45% and transport 28%; the biggest fall since 2015 came from landfill, where emissions from rotting rubbish dropped by nearly nine-tenths. Greenhouse gases trap heat and drive climate change. These are emissions released within the borough, with electricity counted where it is used; they leave out emissions from making goods bought from elsewhere. Lewisham's Climate Emergency Action Plan, approved in 2020, aims for a carbon-neutral borough by 2030.`;
         }
 
-        if (baseName === 'Summer air temperature compared with the London average (°C)') {
-            return `Across Ladywell's seven neighbourhoods, the average summer air temperature from 2018 to 2022 was 18.21°C: 0.25°C above the London average and warmer than Lewisham's 18.05°C. One corner of the ward, covering two neighbourhoods, ran almost 0.8°C above London's average. Heat matters for health: a study of 93 European cities linked urban heat to around 4% of summer deaths in 2015. Street Trees for Living, a Lewisham tree charity, notes that trees shading pavements and homes help reduce summer temperatures.`;
-        }
-
-        if (baseName === 'Extreme Heat Vulnerability Index (EHVI) rank') {
-            return `Ladywell's 7 neighbourhoods rank, on average, 10,196th most vulnerable to extreme heat of England's 33,755 neighbourhoods - lower ranks mean greater vulnerability. Ladywell is less vulnerable than Lewisham's average (4,895th) or London's (5,257th). The index combines five factors: ability to prepare and respond (income, renting, English proficiency, healthcare access), access to cooling green and blue space, numbers of older people, young children and people with a limiting condition, the outdoor environment (tree cover, air quality, future hot days), and housing (energy efficiency, overcrowding, private outdoor space). A 2026 heatwave killed over 2,700 people in England and Wales, with older people, young children and those with health conditions most at risk. This is the index's first release, so no trend exists yet.`;
+        if (baseName === 'Neighbourhoods in the most heat-vulnerable fifth of England') {
+            return `Three of Ladywell's seven neighbourhoods are among the fifth of England's neighbourhoods most vulnerable to extreme heat; the other four sit in the middle fifth. Across Lewisham, 63% of neighbourhoods are in that most vulnerable fifth. The biggest difference between them is housing, scored on overcrowding, energy efficiency and private outdoor space. All seven score badly on their outdoor environment, which covers tree cover, air quality and the expected rise in very hot days. Parks and water close by lower the risk in six of them. The index also counts residents' age and health, and their ability to prepare. Heat kills: an estimated 5,258 deaths in England were linked to it in summer 2026. Older people, young children, pregnant women and people with health conditions are at greater risk.`;
         }
 
         // Local ecological: wellbeing
@@ -1841,10 +1932,11 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
         // no trend yet (first release, nothing to compare against) - a choropleth of Ladywell's
         // 7 LSOAs is more useful there, filled in asynchronously after this HTML is injected
         // (renderHeatVulnerabilityMap, called below after container.innerHTML is set).
-        if (baseName === 'Extreme Heat Vulnerability Index (EHVI) rank') {
+        if (baseName === 'Neighbourhoods in the most heat-vulnerable fifth of England') {
             html += '<div class="detail-section"><div id="heat-vulnerability-map"></div></div>';
         } else {
             html += renderTrendChart(indicators, firstIndicator);
+            if (firstIndicator.breakdown) html += renderBreakdownChart(firstIndicator);
         }
 
         // Add source line for this group
@@ -1973,6 +2065,7 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
     }
 
     container.innerHTML = html;
+    attachMarkTooltips(container);
     if (document.getElementById('heat-vulnerability-map')) {
         renderHeatVulnerabilityMap();
     }
@@ -1982,14 +2075,14 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
 // each), green-to-maroon colours sampled from OCSI/CDRC's own EHVI map tool. Lower rank =
 // more vulnerable, so band 1 (the lowest rank numbers) is the darkest colour.
 const EHVI_BANDS = [
-    { max: 6751, color: '#650004' },
-    { max: 13502, color: '#CA0010' },
-    { max: 20253, color: '#E49040' },
-    { max: 27004, color: '#FED86D' },
-    { max: Infinity, color: '#94C47F' }
+    { max: 6751, color: '#650004', label: "In England's most vulnerable fifth" },
+    { max: 13502, color: '#CA0010', label: 'More vulnerable than most of England' },
+    { max: 20253, color: '#E49040', label: "In England's middle fifth" },
+    { max: 27004, color: '#FED86D', label: 'Less vulnerable than most of England' },
+    { max: Infinity, color: '#94C47F', label: "In England's least vulnerable fifth" }
 ];
-function ehviColor(rank) {
-    return EHVI_BANDS.find(b => rank <= b.max).color;
+function ehviBand(rank) {
+    return EHVI_BANDS.find(b => rank <= b.max);
 }
 
 async function renderHeatVulnerabilityMap() {
@@ -2009,11 +2102,14 @@ async function renderHeatVulnerabilityMap() {
         const river = data.riverPath
             ? `<path d="${data.riverPath}" fill="none" stroke="#7FB3D5" stroke-width="2.5" stroke-linecap="round"/>`
             : '';
-        const polygons = data.lsoas.map(l => `
-            <path d="${l.path}" fill="${ehviColor(l.ehviRank)}" stroke="#FFFFFF" stroke-width="2">
-                <title>${l.name}: rank ${l.ehviRank.toLocaleString('en-GB')} of 33,755 (score ${l.ehviScore.toFixed(1)})</title>
-            </path>
-        `).join('');
+        const polygons = data.lsoas.map(l => {
+            const band = ehviBand(l.ehviRank);
+            const rows = [
+                l.raises.length ? `Raises the risk: ${l.raises.join(', ')}` : '',
+                l.lowers.length ? `Lowers the risk: ${l.lowers.join(', ')}` : ''
+            ].filter(Boolean).join('|');
+            return `<path class="mark-tip" tabindex="0" role="img" aria-label="${band.label}. ${rows.replace('|', '. ')}" data-tip-title="${band.label}" data-tip-rows="${rows}" d="${l.path}" fill="${band.color}" stroke="#FFFFFF" stroke-width="2"/>`;
+        }).join('');
 
         const legendStrip = EHVI_BANDS.map(b => `<span style="flex:1; background:${b.color};"></span>`).join('');
 
@@ -2029,8 +2125,9 @@ async function renderHeatVulnerabilityMap() {
                 <span>Most vulnerable fifth nationally</span>
                 <span>Least vulnerable fifth</span>
             </div>
-            <p style="font-size:12.5px; opacity:0.7; margin-top:8px;">Ladywell's 7 neighbourhoods (LSOAs, coloured), shown against the rest of Lewisham (grey) and the Ravensbourne, for context. Hover a neighbourhood for its exact rank and score.</p>
+            <p style="font-size:12.5px; opacity:0.7; margin-top:8px;">Ladywell's 7 neighbourhoods (coloured), shown against the rest of Lewisham (grey) and the Ravensbourne, for context. Hover over or tap a neighbourhood to see what raises or lowers its risk.</p>
         `;
+        attachMarkTooltips(container);
     } catch (e) {
         console.log('Could not load heat vulnerability map:', e);
         container.innerHTML = '';

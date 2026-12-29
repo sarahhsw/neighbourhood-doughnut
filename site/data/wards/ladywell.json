@@ -3990,7 +3990,7 @@
         "name": "DESNZ - Total final energy consumption at regional and local authority level: 2005 to 2024 (July 2026)",
         "url": "https://www.gov.uk/government/statistics/total-final-energy-consumption-at-regional-and-local-authority-level-2005-to-2024",
         "accessed": "2026-11-19",
-        "notes": "All fuels total (domestic, transport, industrial and commercial) in ktoe, converted at 1 ktoe = 11.63 GWh, divided by the ONS mid-year population carried in DESNZ's 2005-2024 local authority greenhouse gas workbook (Table 1.1). Lewisham 2024: 261.7 ktoe (3,044 GWh) for 301,255 residents = 10.1 MWh; domestic use 5.3 MWh per resident. London domestic use 5.4 MWh per resident (E12000007 all fuels domestic, London Total population). London (E12000007) 14.0 MWh; England (E92000001) 19.2 MWh. Borough is the smallest geography published."
+        "notes": "All fuels total (domestic, transport, industrial and commercial) in ktoe, converted at 1 ktoe = 11.63 GWh, divided by the ONS mid-year population carried in DESNZ's 2005-2024 local authority greenhouse gas workbook (Table 1.1). Lewisham 2024: 261.7 ktoe (3,044 GWh) for 301,255 residents = 10.1 MWh; domestic use 5.3 MWh per resident. London domestic use 5.4 MWh per resident (E12000007 all fuels domestic, London Total population). London (E12000007) 14.0 MWh; England (E92000001) 19.2 MWh. By use, 2024, MWh per resident (homes / transport / industrial, commercial and other): Lewisham 5.3 / 2.4 / 2.4; London 5.4 / 3.0 / 5.6; England 6.1 / 6.5 / 6.5. Workplaces are therefore about four-fifths of the gap with London (3.2 of 3.9 MWh). Change 2015-2024: Lewisham -17.8%, London -16.3%, England -15.9% (from unrounded values). Jobs per resident aged 16-64, 2024: Lewisham 0.44, London 1.05, England 0.86 (ONS jobs density, Nomis NM_57_1). Reasons for London's low emissions per person: DESNZ local authority greenhouse gas statistical release 2005-2024 (June 2026). Targets: SDG 7.3 is measured by indicator 7.3.1, energy supplied per unit of GDP, so it gives no per-resident figure to compare with. Borough is the smallest geography published."
       },
       "confidence": "high",
       "community_notes": [],
@@ -4890,40 +4890,101 @@
           "value": 4.67,
           "series": "England"
         }
-      ]
-    },
-    {
-      "ward": "Ladywell",
-      "ward_code": "E05013725",
-      "lens": "local_ecological",
-      "dimension": "temperature_regulation",
-      "target": {
-        "text": "No official target for local air temperature.",
-        "source_body": "none_found",
-        "has_official_target": false
-      },
-      "indicator": "Summer air temperature compared with the London average (\u00b0C)",
-      "threshold": {
-        "value": null,
-        "unit": null,
-        "description": null
-      },
-      "snapshot": {
-        "value": "+0.25",
-        "unit": "\u00b0C",
-        "year": "2018-2022",
-        "date": "summer months"
-      },
-      "status": "descriptive_only",
-      "geography_of_data": "lsoa_aggregated",
-      "source": {
-        "name": "GLA - Properties Vulnerable to Heat Impacts in London (Arup, 2024): LSOA air temperature (T2) layer",
-        "url": "https://data.london.gov.uk/dataset/properties-vulnerable-to-heat-impacts-in-london-e769n",
-        "accessed": "2026-11-19",
-        "notes": "The geodatabase's T2 field is the high-resolution air temperature at the surface produced by Arup, averaged over summer daytime 2018-2022 for each 2021 LSOA (described in the GLA London Climate Risk Maps metadata, September 2024, which uses it as its 'mean air temperature' layer: data.london.gov.uk/dataset/climate-risk-mapping-2oxg6). Area-weighted means (weighting by LSOA area gives more weight to large, green outer-London LSOAs; the unweighted London LSOA mean, 18.07\u00b0C, would give a gap of about +0.14 to +0.19\u00b0C): Ladywell's 7 LSOAs 18.21\u00b0C, Lewisham 18.05\u00b0C, London (4,994 LSOAs) 17.96\u00b0C, so Ladywell is 0.25\u00b0C warmer than London's average and Lewisham 0.09\u00b0C. LSOA values in Ladywell range from 18.00\u00b0C to 18.75\u00b0C (Lewisham 011A and 011D share an identical value, 18.754\u00b0C, so they sit in one model cell; T2 has only 1,974 distinct values across 4,994 LSOAs). The metadata describes the layer as 'summertime, daytime LST' while calling it air temperature, and its ~18\u00b0C means look like 24-hour rather than daytime means, so the page says 'summer air temperature'. This is a difference from the London average, not the classic urban heat island differential against surrounding countryside, which this dataset does not give; London-wide heat-island maps on the Datastore use 2006 and 2011 data, older than the 10-year limit."
-      },
-      "confidence": "medium",
-      "community_notes": []
+      ],
+      "breakdown": {
+        "title": "Where Lewisham's emissions come from (tonnes per resident)",
+        "unit": "tonnes",
+        "note": "Farming and land use, under 1% of the total, are left out.",
+        "periods": [
+          "2015",
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "parts": [
+          {
+            "label": "Homes",
+            "values": [
+              1.42,
+              1.33,
+              1.24,
+              1.21,
+              1.15,
+              1.15,
+              1.19,
+              1.03,
+              0.94,
+              0.95
+            ]
+          },
+          {
+            "label": "Transport",
+            "values": [
+              0.9,
+              0.93,
+              0.93,
+              0.91,
+              0.87,
+              0.74,
+              0.72,
+              0.67,
+              0.62,
+              0.6
+            ]
+          },
+          {
+            "label": "Businesses and industry",
+            "values": [
+              0.58,
+              0.49,
+              0.46,
+              0.49,
+              0.46,
+              0.41,
+              0.47,
+              0.45,
+              0.43,
+              0.39
+            ]
+          },
+          {
+            "label": "Public buildings",
+            "values": [
+              0.2,
+              0.17,
+              0.14,
+              0.12,
+              0.11,
+              0.09,
+              0.1,
+              0.1,
+              0.09,
+              0.09
+            ]
+          },
+          {
+            "label": "Waste",
+            "values": [
+              0.65,
+              0.87,
+              0.71,
+              0.41,
+              0.49,
+              0.18,
+              0.06,
+              0.06,
+              0.08,
+              0.08
+            ]
+          }
+        ]
+      }
     },
     {
       "ward": "Ladywell",
@@ -4935,15 +4996,15 @@
         "source_body": "none_found",
         "has_official_target": false
       },
-      "indicator": "Extreme Heat Vulnerability Index (EHVI) rank",
+      "indicator": "Neighbourhoods in the most heat-vulnerable fifth of England",
       "threshold": {
         "value": null,
         "unit": null,
         "description": null
       },
       "snapshot": {
-        "value": 10196,
-        "unit": "of 33,755 English LSOAs",
+        "value": "3 of 7",
+        "unit": "",
         "year": "2026",
         "date": null
       },
@@ -4953,7 +5014,7 @@
         "name": "OCSI - Extreme Heat Vulnerability Index (August 2026), LSOA scores and ranks",
         "url": "https://ocsi.uk/2026/08/28/mapping-vulnerability-to-extreme-heat-a-new-neighbourhood-level-index-for-england/",
         "accessed": "2026-12-29",
-        "notes": "Unweighted mean of the EHVI score (continuous, higher = more vulnerable) across Ladywell's 7 LSOAs (E01003273/74/75/76/78/79/91), relocated within the full ranked list of all 33,755 English LSOA scores to give a single 'Ladywell area' rank. Per the index's own methodology report (p.21): 'For the final Index rank, 1 represents the LSOA with the highest Extreme Heat Vulnerability, with progressively larger rank values representing lower relative levels of vulnerability' - i.e. a LOWER rank number is MORE vulnerable (confirmed directly from the downloaded scores/ranks workbook, cross-checked against the methodology PDF; an earlier automated summary of the source's own web page had this backwards). Ladywell's 7 LSOAs individually: E01003291 (Lewisham 041D) rank 4,100 (score 173.53, most vulnerable of the 7), E01003275 (014C) 5,269 (161.59), E01003278 (011C) 6,217 (154.08), E01003276 (014D) 13,915 (111.38), E01003274 (014B) 14,784 (107.61), E01003273 (011A) 15,634 (104.17), E01003279 (011D) 19,274 (90.22, least vulnerable of the 7). Ladywell mean score 128.94 -> implied rank 10,196 of 33,755 (30.2% from the most-vulnerable end). Comparators, same method: Lewisham (175 LSOAs) mean score 165.28 -> implied rank 4,895 (14.5%); London (4,994 LSOAs) mean score 161.70 -> implied rank 5,257 (15.6%); England mean score 108.46 -> implied rank 14,572 (43.2%). So Ladywell is more vulnerable than the England average but less vulnerable than its own borough or region, plausibly reflecting its lower density and larger green share (Ladywell Fields) relative to Lewisham overall. The Index combines five equally-weighted domains (exponentially transformed domain ranks, summed): low ability to respond/prepare (income deprivation, private/social renting, English proficiency, healthcare connectivity), access to cool spaces (green/blue space), enhanced physical risk (residents 75+, under-5s, limiting disability/long-term condition), outdoor environment (tree cover, air quality, projected days over 28C), and housing (EPC rating, overcrowding, lack of private outdoor space). First release (August 2026), built from indicators of varying vintage (mostly 2021-2025), so there is no earlier edition to trend against. A map of Ladywell's 7 LSOAs, coloured by EHVI score, is built by data/pipeline/build_heat_vulnerability_map.py from this same workbook plus ONS LSOA (Dec 2021) boundaries, written to site/data/ladywell_heat_vulnerability_map.json."
+        "notes": "Extreme Heat Vulnerability Index (EHVI). Headline: 3 of Ladywell's 7 LSOAs rank in the most vulnerable fifth of England's 33,755 (rank 6,751 or lower); the other 4 are in the middle fifth (13,503-20,253). Same count for Lewisham: 111 of 175 LSOAs (63.4%); London 55.7% of 4,994. Domain ranks, same fifths: all 7 are in the most vulnerable fifth for outdoor environment (London 81.9%, Lewisham 99.4%); the housing domain is in the most vulnerable fifth for exactly the 3 headline LSOAs (ranks 1,907, 3,910, 4,383) and none of the other 4; 6 of 7 are in the least vulnerable fifth for access to cool spaces (011C is in the middle fifth). The rank averages below are kept for reference and no longer shown on the page. Unweighted mean of the EHVI score (continuous, higher = more vulnerable) across Ladywell's 7 LSOAs (E01003273/74/75/76/78/79/91), relocated within the full ranked list of all 33,755 English LSOA scores to give a single 'Ladywell area' rank. Per the index's own methodology report (p.21): 'For the final Index rank, 1 represents the LSOA with the highest Extreme Heat Vulnerability, with progressively larger rank values representing lower relative levels of vulnerability' - i.e. a LOWER rank number is MORE vulnerable (confirmed directly from the downloaded scores/ranks workbook, cross-checked against the methodology PDF; an earlier automated summary of the source's own web page had this backwards). Ladywell's 7 LSOAs individually: E01003291 (Lewisham 041D) rank 4,100 (score 173.53, most vulnerable of the 7), E01003275 (014C) 5,269 (161.59), E01003278 (011C) 6,217 (154.08), E01003276 (014D) 13,915 (111.38), E01003274 (014B) 14,784 (107.61), E01003273 (011A) 15,634 (104.17), E01003279 (011D) 19,274 (90.22, least vulnerable of the 7). Ladywell mean score 128.94 -> implied rank 10,196 of 33,755 (30.2% from the most-vulnerable end). Comparators, same method: Lewisham (175 LSOAs) mean score 165.28 -> implied rank 4,895 (14.5%); London (4,994 LSOAs) mean score 161.70 -> implied rank 5,257 (15.6%); England mean score 108.46 -> implied rank 14,572 (43.2%). So Ladywell is more vulnerable than the England average but less vulnerable than its own borough or region. The Index combines five equally-weighted domains (exponentially transformed domain ranks, summed): low ability to respond/prepare (income deprivation, private/social renting, English proficiency, healthcare connectivity), access to cool spaces (green/blue space), enhanced physical risk (residents 75+, under-5s, limiting disability/long-term condition), outdoor environment (tree cover, air quality, projected days over 28C), and housing (EPC rating, overcrowding, lack of private outdoor space). First release (August 2026), built from indicators of varying vintage (mostly 2021-2025), so there is no earlier edition to trend against. A map of Ladywell's 7 LSOAs, coloured by EHVI score, is built by data/pipeline/build_heat_vulnerability_map.py from this same workbook plus ONS LSOA (Dec 2021) boundaries, written to site/data/ladywell_heat_vulnerability_map.json."
       },
       "confidence": "medium",
       "community_notes": []
@@ -4992,5 +5053,5 @@
       "community_notes": []
     }
   ],
-  "generated_at": "2026-12-29T00:52:36+00:00"
+  "generated_at": "2026-12-29T01:20:40+00:00"
 }

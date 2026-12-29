@@ -87,6 +87,12 @@ when you're doing something this file doesn't cover.
 - An indicator belongs to the one dimension it best explains; don't repeat it on another page. [2.5]
 - Compare a figure with thresholds or with other areas, not both, and never with more than two references. [2.2]
 - When a measure isn't self-explanatory, say in one plain sentence what it does to people and who is most affected. [2.2]
+- Never headline a rank out of thousands; give the count or share of neighbourhoods in a named band ("3 of 7 in the most vulnerable fifth") and keep the rank in `source.notes`. [2.5]
+- When the text relies on a total's parts (emissions by source), chart them with the `breakdown` field under the trend chart. [2.5]
+- Map and chart tooltips must work on hover and on tap; use the shared `mark-tip` tooltip, not SVG `<title>`. [2.5]
+- Don't add unit conversions the reader doesn't need ("a megawatt-hour is 1,000 kilowatt-hours"). [2.2]
+- Follow "the gap comes from X" with the sourced real-world reason for it. [2.2]
+- Give a change over time a yardstick: the same-period change for London and England, and any target (or say that the obvious target measures something else). [2.2]
 
 ## Context cards [3]
 

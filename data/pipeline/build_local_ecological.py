@@ -627,8 +627,8 @@ def build_erosion_protection():
                 "streets, gardens and smaller green spaces 60% (1,500). Flatter ground in Ladywell: 44.1% well covered. City Hall's 2022 map puts the "
                 "same steeper ground at 60.3% green in Ladywell and 63.3% in Lewisham. Includes railway cuttings and embankments. Squares without plants are mostly "
                 "built over, so this is a measure of protection, not of soil being lost; no erosion rate is published for Ladywell. "
-                "Sensitivity: 75% at a cut-off of 0.45 and 59% at 0.55, within about a point of Lewisham at both. Lead in gardens and parks: British Geological Survey, London Region Atlas of "
-                "Topsoil Geochemistry (2017), https://nora.nerc.ac.uk/id/eprint/516540/ (samples from 2005 to 2009, so no figure is shown). Erosion on contaminated sites "
+                "What healthy soil does (food, carbon, water, flooding, wildlife): Environment Agency, The state of the environment: soil (2019), https://www.gov.uk/government/publications/state-of-the-environment. Sensitivity: 75% at a cut-off of 0.45 and 59% at 0.55, within about a point of Lewisham at both. "
+                "Erosion on contaminated sites "
                 "and planting: Forest Research, Erosion control, https://www.forestresearch.gov.uk/tools-and-resources/fthr/urban-regeneration-and-greenspace-partnership/benefits-of-greenspace/erosion-control/. " + PLANT_COVER_NOTE
             ),
         ),

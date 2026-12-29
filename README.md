@@ -6,7 +6,7 @@ A hyper-local implementation of Doughnut Economics for London neighbourhoods, st
 
 This project visualizes ward-level data across the two local lenses of the Doughnut Economics framework (the project covers local lenses only):
 - **Local Social**: the social foundation dimensions (health, housing, food, water, education, income and others)
-- **Local Ecological** (8 dimensions): water provisioning, carbon sequestration, biodiversity support, energy harvesting, air quality regulation, temperature regulation, wellbeing, erosion protection
+- **Local Ecological** (8 dimensions): water provisioning, carbon sequestration, biodiversity support, energy harvesting, air quality regulation, temperature regulation, access to nature (key `wellbeing`), erosion protection
 
 ## Project Structure
 

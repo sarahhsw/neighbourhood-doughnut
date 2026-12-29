@@ -582,7 +582,7 @@
   {
     "lens": "local_ecological",
     "dimension": "wellbeing",
-    "category": "Wellbeing",
+    "category": "Access to nature",
     "indicator": "% of households within a 15-minute walk of green or blue space",
     "source_url": "https://www.gov.uk/government/statistics/access-to-green-and-blue-space-in-england",
     "granularity": "LSOA"

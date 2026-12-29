@@ -72,7 +72,8 @@ window.blendStatus = blendStatus;
 // (e.g. peace_justice would otherwise render as "Peace Justice").
 // Shared with app.js, which loads after this file.
 const DIMENSION_DISPLAY_NAMES = {
-    peace_justice: 'Peace & Justice'
+    peace_justice: 'Peace & Justice',
+    wellbeing: 'Access to Nature'
 };
 window.DIMENSION_DISPLAY_NAMES = DIMENSION_DISPLAY_NAMES;
 

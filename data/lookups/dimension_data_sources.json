@@ -479,6 +479,15 @@
     "lens": "local_ecological",
     "dimension": "water_provisioning",
     "category": "Water provisioning",
+    "indicator": "Sewage pollution incidents, Thames Water area",
+    "source_url": "https://www.gov.uk/government/publications/water-and-sewerage-companies-in-england-environmental-performance-report-2025/thames-water-epa-data-report-2025",
+    "granularity": "Water company",
+    "notes": "Environment Agency Environmental Performance Assessment, total sewerage pollution incidents (categories 1 to 3), 2016 to 2025; new edition each autumn. Storm overflow spills: Environment Agency annual returns."
+  },
+  {
+    "lens": "local_ecological",
+    "dimension": "water_provisioning",
+    "category": "Water provisioning",
     "indicator": "% of properties in areas at long-term flood risk",
     "source_url": "https://www.gov.uk/check-long-term-flood-risk",
     "granularity": "Ward",

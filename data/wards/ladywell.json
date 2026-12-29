@@ -3909,6 +3909,81 @@
       "lens": "local_ecological",
       "dimension": "water_provisioning",
       "target": {
+        "text": "Environment Agency target (green status) for Thames Water in 2025: 212 or fewer sewerage pollution incidents.",
+        "source_body": "Environment Agency - Environmental Performance Assessment, 2025",
+        "has_official_target": true
+      },
+      "indicator": "Sewage pollution incidents, Thames Water area",
+      "threshold": {
+        "value": 212,
+        "unit": null,
+        "description": "Environment Agency target for Thames Water, 2025: 212 or fewer incidents"
+      },
+      "snapshot": {
+        "value": 379,
+        "unit": null,
+        "year": "2025",
+        "date": null
+      },
+      "status": "overshoot",
+      "geography_of_data": "water_company",
+      "source": {
+        "name": "Environment Agency - Thames Water Environmental Performance Assessment data report 2025 (November 2026)",
+        "url": "https://www.gov.uk/government/publications/water-and-sewerage-companies-in-england-environmental-performance-report-2025/thames-water-epa-data-report-2025",
+        "accessed": "2026-12-29",
+        "notes": "Total pollution incidents (sewerage), categories 1 to 3, calendar years. The target tightens each year (223 in 2024, 256 in 2021). Per 10,000 km of sewer: 35, against 41 for the sector. Adding 85 incidents from water supply pipes and works gives 464. Serious incidents (categories 1 and 2, all assets): 24 in 2025, 33 in 2024, 14 in 2023; the most of any company. Star rating: 1 in 2024 and 2025, 2 in 2021 to 2023. Permit compliance 88.2% (45 failing works), 98.7% in 2024; 43 sewage works failed new or tightened phosphorus limits because Thames Water's upgrades were late (Environment Agency sector report 2025; Thames Water Annual Performance Report 2025/26, page 20). Causes of 2025 incidents, same report page 18: blockages 162 of 386 (its total differs slightly from the Agency's 379; the reason isn't stated). 2024 jump: for the whole sector, the Environment Agency's 2024 report names a very wet year, underinvestment and poor maintenance, and more monitoring and inspection. 2025 fall (page 19): Thames Water credits lower flows, sewer cleaning and faster response to alarms. Storm overflow: South Norwood CSO, permit CGLR.0019, into Chaffinch Brook (Pool River, which joins the Ravensbourne at Catford, above Ladywell): 20 spills in 2021, 9 in 2022, 13 in 2023, 12 in 2024, 4 in 2025 (12/24-hour count), Environment Agency storm overflow annual returns. It is the only overflow the 2025 return lists in the Pool or upper Ravensbourne water bodies. Crofton Road (31 spills in 2025) drains to the Quaggy, which joins below Ladywell. Storm overflow spills within permit are not counted as pollution incidents."
+      },
+      "confidence": "high",
+      "community_notes": [],
+      "trend": [
+        {
+          "period": "2016",
+          "value": 357
+        },
+        {
+          "period": "2017",
+          "value": 303
+        },
+        {
+          "period": "2018",
+          "value": 297
+        },
+        {
+          "period": "2019",
+          "value": 325
+        },
+        {
+          "period": "2020",
+          "value": 292
+        },
+        {
+          "period": "2021",
+          "value": 271
+        },
+        {
+          "period": "2022",
+          "value": 331
+        },
+        {
+          "period": "2023",
+          "value": 350
+        },
+        {
+          "period": "2024",
+          "value": 470
+        },
+        {
+          "period": "2025",
+          "value": 379
+        }
+      ]
+    },
+    {
+      "ward": "Ladywell",
+      "ward_code": "E05013725",
+      "lens": "local_ecological",
+      "dimension": "water_provisioning",
+      "target": {
         "text": "No official target covers the share of properties at flood risk in a ward or borough.",
         "source_body": "none_found",
         "has_official_target": false
@@ -5190,5 +5265,5 @@
       "community_notes": []
     }
   ],
-  "generated_at": "2026-12-29T13:33:50+00:00"
+  "generated_at": "2026-12-29T13:49:50+00:00"
 }

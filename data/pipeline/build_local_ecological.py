@@ -58,8 +58,8 @@ GLA_METHOD_NOTE = (
 
 def build_water_provisioning():
     """
-    Water provisioning - 5 indicators on the river, its catchment and how much water is taken:
-    water stress, household use, river health, flood risk and land cover. What water means for
+    Water provisioning - 6 indicators on the river, its catchment and how much water is taken:
+    water stress, household use, river health, sewage pollution, flood risk and land cover. What water means for
     people (cost, quality, leaks, sewer flooding) is on the social water page.
     """
     household_use = create_targeted_dimension(
@@ -201,7 +201,53 @@ def build_water_provisioning():
         confidence=Confidence.MEDIUM,
         target_text="No official target for impervious surface. The London Environment Strategy aims for at least 50% of London to be green by 2050.",
     )
-    return [water_stress, household_use, river, flood_risk, sealed]
+    pollution = create_targeted_dimension(
+        ward=WARD, ward_code=WARD_CODE, lens=ECO,
+        dimension_name="water_provisioning",
+        target=Target(
+            text="Environment Agency target (green status) for Thames Water in 2025: 212 or fewer sewerage pollution incidents.",
+            source_body="Environment Agency - Environmental Performance Assessment, 2025",
+            has_official_target=True,
+        ),
+        indicator="Sewage pollution incidents, Thames Water area",
+        threshold=Threshold(value=212, unit=None, description="Environment Agency target for Thames Water, 2025: 212 or fewer incidents"),
+        snapshot=Snapshot(value=379, unit=None, year="2025"),
+        status=Status.OVERSHOOT,
+        source=Source(
+            name="Environment Agency - Thames Water Environmental Performance Assessment data report 2025 (November 2026)",
+            url="https://www.gov.uk/government/publications/water-and-sewerage-companies-in-england-environmental-performance-report-2025/thames-water-epa-data-report-2025",
+            accessed="2026-12-29",
+            notes=(
+                "Total pollution incidents (sewerage), categories 1 to 3, calendar years. The target tightens each year (223 in 2024, 256 in 2021). "
+                "Per 10,000 km of sewer: 35, against 41 for the sector. Adding 85 incidents from water supply pipes and works gives 464. "
+                "Serious incidents (categories 1 and 2, all assets): 24 in 2025, 33 in 2024, 14 in 2023; the most of any company. "
+                "Star rating: 1 in 2024 and 2025, 2 in 2021 to 2023. Permit compliance 88.2% (45 failing works), 98.7% in 2024; 43 sewage works failed new or tightened "
+                "phosphorus limits because Thames Water's upgrades were late (Environment Agency sector report 2025; Thames Water Annual Performance Report 2025/26, page 20). "
+                "Causes of 2025 incidents, same report page 18: blockages 162 of 386 (its total differs slightly from the Agency's 379; the reason isn't stated). "
+                "2024 jump: for the whole sector, the Environment Agency's 2024 report names a very wet year, underinvestment and poor maintenance, and more monitoring and inspection. "
+                "2025 fall (page 19): Thames Water credits lower flows, sewer cleaning and faster response to alarms. "
+                "Storm overflow: South Norwood CSO, permit CGLR.0019, into Chaffinch Brook (Pool River, which joins the Ravensbourne at Catford, above Ladywell): "
+                "20 spills in 2021, 9 in 2022, 13 in 2023, 12 in 2024, 4 in 2025 (12/24-hour count), Environment Agency storm overflow annual returns. "
+                "It is the only overflow the 2025 return lists in the Pool or upper Ravensbourne water bodies. Crofton Road (31 spills in 2025) drains to the Quaggy, which joins below Ladywell. "
+                "Storm overflow spills within permit are not counted as pollution incidents."
+            ),
+        ),
+        geography=GeographyLevel.WATER_COMPANY,
+        confidence=Confidence.HIGH,
+        trend=[
+            {"period": "2016", "value": 357},
+            {"period": "2017", "value": 303},
+            {"period": "2018", "value": 297},
+            {"period": "2019", "value": 325},
+            {"period": "2020", "value": 292},
+            {"period": "2021", "value": 271},
+            {"period": "2022", "value": 331},
+            {"period": "2023", "value": 350},
+            {"period": "2024", "value": 470},
+            {"period": "2025", "value": 379},
+        ],
+    )
+    return [water_stress, household_use, river, pollution, flood_risk, sealed]
 
 
 def _canopy(dimension):

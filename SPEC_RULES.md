@@ -59,8 +59,11 @@ when you're doing something this file doesn't cover.
 - In the summary, give comparisons as a ratio ("nearly two and a half times") or as two percentages side by side, not raw cut-offs or a points gap. [2.1]
 - Every fact in the summary must already be in an indicator text; the summary never introduces anything new. [2.1]
 - Open with the finding and its cause, not a slogan ("cleaner than it was, but not clean"). [2.1]
-- A summary gives the overview and the so-what (who can act, what it changes); no data caveats or designation detail. [2.1]
-- The summary makes sense of the page, it isn't a shorter copy: open with one claim that ties the indicators together, use facts only to support it, and end on what would change it. If it runs indicator by indicator, rewrite it. [2.1]
+- A summary gives the overview and why it matters; no data caveats or designation detail, and who can act only if that is the page's main point. [2.1]
+- The summary's job is to let someone grasp the dimension and its key takeaways quickly, without the details, data points or methods below it: open with one claim that ties the indicators together, use only the facts that support it, then stop. If it runs indicator by indicator, rewrite it. [2.1]
+- In the summary, name a measure's plain conclusion, not its definition ("one in ten households is considered to be in water poverty", not "spends more than 5% of its income after housing costs on water"); the definition goes in the indicator text. [2.1]
+- Don't end the summary on a list of fixes; those belong in the context and Get Involved cards. [2.1]
+- Make each point in the summary once: don't restate a national fact for the local area when it says the same thing. [2.1]
 
 ## Indicator text ("What this measures") [2.2, 2.5]
 

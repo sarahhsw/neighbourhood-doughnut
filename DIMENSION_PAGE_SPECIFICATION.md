@@ -705,6 +705,17 @@ text, where they can be explained.
 
 **Join only ideas that bear on each other, and say what the process is for (carbon sequestration, December 2026).** The summary ended "Trees and plants take carbon dioxide from the air and store it as they grow, and many of the borough's trees grow in private gardens, where the council has limited control." The user: "this sentence is odd. the 'and' is linking two unrelated concept." The garden point moved to the green cover text, where it explains why some green cover is hard to protect. The user also asked for the benefit or purpose of storing carbon, which the page had never said. The summary now opens with it: less carbon dioxide in the air means less warming, and so fewer extreme heatwaves and downpours. General rules: if two halves of a sentence have no link but "and", cut or move one; and say why a natural process matters to people before giving its figures.
 
+**The summary is for making sense of the dimension quickly (Water, December 2026).** The summary said
+"one in ten households spends more than 5% of its income after housing costs on water", stated safe tap
+water twice (for the UK, then for Ladywell), opened a sentence "Underground, more than a fifth of the
+water leaks away", and ended on a list of fixes. The user: keep it high level, "one in ten households are
+considered to be in water poverty"; the second tap water line "feels duplicative"; the leak sentence was
+"a strange way to phrase" it; the fixes were "probably unnecessary in the top line summary"; and the
+"goal is to help people quickly make sense of the dimension and the key takeaways without diving into all
+the details and data points and methods". General rules: give the conclusion, not the definition or
+threshold behind it; make each point once; write plain subject-verb sentences; stop once the takeaways
+are made. This replaces the earlier advice to end a summary on what would change things.
+
 ### 2.2 Description Writing Style
 
 **CRITICAL: Descriptions must be narrative, concise, and findings-focused**

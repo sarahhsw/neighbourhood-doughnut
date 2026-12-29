@@ -93,9 +93,11 @@ when you're doing something this file doesn't cover.
 - Don't add unit conversions the reader doesn't need ("a megawatt-hour is 1,000 kilowatt-hours"). [2.2]
 - Follow "the gap comes from X" with the sourced real-world reason for it. [2.2]
 - Give a change over time a yardstick: the same-period change for London and England, and any target (or say that the obvious target measures something else). [2.2]
+- On phones, charts fill the column and legends sit under them; use `chartFrame()` and `chartLegend()`. [2.5]
 
 ## Context cards [3]
 
+- Every dimension needs at least one local or London policy card as well as the research card. [3.1]
 - At most 3 documents including the global research card; 2 is often enough.
 - One document per distinct policy area; read the actual document and confirm it's the latest version.
 - If a card's document is more than about five years old, look for the programme or strategy that superseded it. [3.1]

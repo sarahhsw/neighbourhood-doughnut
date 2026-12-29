@@ -1507,6 +1507,12 @@ in the same unit, instead of making it a separate indicator.
 map's native SVG `<title>` tooltips didn't appear for the user. Use the shared `mark-tip` tooltip in
 `app.js`, and test it with a mouse and with a phone-sized touch screen.
 
+**On phones, charts fill the column and legends go underneath (December 2026).** Trend charts kept
+their desktop 600px layout on phones, so the plot shrank beside its legend with tiny labels and
+blank space above and below. The user asked for full-width charts with the legend under them.
+General rule: draw charts with `chartFrame()` and `chartLegend()` in `app.js`, and check a 390px
+screenshot of every dimension that has a chart when chart code changes.
+
 ### 2.6 No Separate "Target" Line or Marker
 
 **As of July 2026, dimension pages do NOT render a standalone "Target: X" line or a dashed
@@ -1809,6 +1815,13 @@ a February 2025 Poverty Reduction Approach report), and WIN sits within the GLA 
 Inclusive Talent Strategy (October 2025). General rule: if a card's document is more than about
 five years old, search for what replaced or absorbed the programme before keeping it, and prefer
 the current framework.
+
+**Every dimension needs policy context, not only the research card (Temperature regulation, December
+2026).** The page shipped with just the global research card, and the user flagged the missing policy
+context. It now has the Local Plan's climate policies (emissions and heat) and London's heat plan.
+General rule: before calling a dimension done, check it has at least one local or London policy card
+covering its indicators. If the main document can't be opened, look for another official document
+that can be, and record in `VERIFIED_CLAIMS_LOG.md` anything resting on secondary sources.
 
 ### 3.2 Content Requirements
 

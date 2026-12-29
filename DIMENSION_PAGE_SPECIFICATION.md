@@ -1591,6 +1591,17 @@ strategy's six principles somewhere on the page, because they explain why it exi
 words on counts (30 priorities, 378 species) and legal status. General rule: say what the thing measured
 does for people and wildlife, and list a strategy's stated principles before its powers.
 
+**Score only what has a real target (Energy harvesting, December 2026).** The user asked whether the
+energy indicators had targets, and to leave any without one out of the doughnut bar. Energy use per
+resident and local generation capacity have none. Recycling did (40% by 2024/25), but it had not been
+entered, so the bar showed a placeholder. General rule: enter a threshold when a published target covers
+the same measure and area; otherwise leave it empty, and the bar skips that indicator.
+
+**Explain a law in full (Energy harvesting, December 2026).** "Finishing the rollout is now a legal
+matter" left the user asking for the legal context, and "whether the rest is collected separately" left
+them asking what it meant. General rule: name the law, who must do what and since when, and end on an
+action the reader can picture.
+
 **On phones, charts fill the column and legends go underneath (December 2026).** Trend charts kept
 their desktop 600px layout on phones, so the plot shrank beside its legend with tiny labels and
 blank space above and below. The user asked for full-width charts with the legend under them.

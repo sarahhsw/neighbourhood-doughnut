@@ -988,17 +988,19 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                 year: '2023-2026',
                 sources: [
                     { name: 'Lewisham Reduction and Recycling Plan - London Datastore (plan and annual updates)', url: 'https://data.london.gov.uk/dataset/lewisham-reduction-and-recycling-plan-ex4rm' },
+                    { name: 'Environmental Protection Act 1990, section 45A (as amended by the Environment Act 2021)', url: 'https://www.legislation.gov.uk/ukpga/1990/43/section/45A' },
+                    { name: 'Commencement regulations listing councils given longer (S.I. 2024/639)', url: 'https://www.legislation.gov.uk/uksi/2024/639/made' },
                     { name: 'Simpler Recycling: household recycling in England - Department for Environment, Food and Rural Affairs', url: 'https://www.gov.uk/guidance/simpler-recycling-household-recycling-in-england' },
                     { name: 'Local authority collected waste management: annual results 2024/25 - Department for Environment, Food and Rural Affairs', url: 'https://www.gov.uk/government/statistics/local-authority-collected-waste-management-annual-results' },
                     { name: "Food waste in Lewisham - BinBosh, quoting the council's website", url: 'https://binbosh.co.uk/recycle/lewisham' }
                 ],
-                summary: `<p>Recycling is harder for residents in flats, and Lewisham has a high proportion of them. This plan, drawn up for the Mayor of London, had three main aims:</p>
+                summary: `<p>Recycling is harder for residents in flats, and Lewisham has a high proportion of them. This plan had three main aims:</p>
                     <ul>
                         <li><strong>Recycle more</strong> - the council aimed to raise household recycling from 27% to 40% by 2024/25. It reached 27.2%.</li>
                         <li><strong>Throw away less</strong> - it aimed to cut leftover rubbish per household by about a fifth by the same year. It fell by about a tenth.</li>
                         <li><strong>Collect food waste from flats</strong> - in 2023/24, 30% of flats with shared bins had a collection, and the council expected to reach all of them by April 2026. That was missed: in late 2026 the service was still being introduced in phases. Flats above shops were held up by limited resources and budgets.</li>
                     </ul>
-                    <p>Finishing the rollout is now a legal matter as well as a local goal. Since March 2026, councils in England have had to collect food waste weekly from most homes.</p>`
+                    <p>The law now asks for this too. Since 31 March 2026, the Environment Act 2021 has required councils in England to collect food waste separately from every household, flats included, at least once a week. Lewisham is not among the councils given longer.</p>`
             }, {
                 title: 'Local Power Plan: community-owned clean energy',
                 year: 'February 2026',
@@ -1121,13 +1123,14 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
             energy_harvesting: {
                 title: 'Perspectives from energy and waste research',
                 sources: [
+                    { name: 'Lewisham Reduction and Recycling Plan - London Datastore', url: 'https://data.london.gov.uk/dataset/lewisham-reduction-and-recycling-plan-ex4rm' },
                     { name: 'Environmental and economic implications of recovering resources from food waste in a circular economy - Slorach et al., Science of the Total Environment (2019)', url: 'https://doi.org/10.1016/j.scitotenv.2019.07.322' },
                     { name: 'Taking stock of the local impacts of community owned renewable energy - Berka and Creamer, Renewable and Sustainable Energy Reviews (2017)', url: 'https://doi.org/10.1016/j.rser.2017.10.050' }
                 ],
                 summary: `<p>Sunlight, wind and food scraps all hold energy a neighbourhood can use. How much good that does depends on what happens next.</p>
                     <p>Community energy seems to do most when the income stays local. A 2017 review of UK projects found strong evidence that local ownership can raise support for renewables, but little consistent evidence of other direct benefits. The biggest gains seemed to come later, when projects invested what they earned in the community.</p>
                     <p>Food does most good when it isn't wasted at all, which could avoid an estimated 14 million tonnes of carbon emissions a year in the UK, a 2019 study found. For the scraps that remain, sealed tanks that turn them into gas make 50% more electricity per tonne than burning them, though they release more particle pollution than the treatments used at the time.</p>
-                    <p>So the choices that count include where local energy income goes, how much food is thrown away, and whether the rest is collected separately.</p>`
+                    <p>Three choices matter: spending energy income locally, wasting less food, and using a food waste bin where there is one, because food in general rubbish is burned.</p>`
             },
             air_quality_regulation: {
                 title: 'Perspectives from global air quality research',

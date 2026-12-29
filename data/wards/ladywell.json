@@ -4053,7 +4053,7 @@
         "name": "DESNZ - Total final energy consumption at regional and local authority level: 2005 to 2024 (July 2026)",
         "url": "https://www.gov.uk/government/statistics/total-final-energy-consumption-at-regional-and-local-authority-level-2005-to-2024",
         "accessed": "2026-11-19",
-        "notes": "All fuels total (domestic, transport, industrial and commercial) in ktoe, converted at 1 ktoe = 11.63 GWh, divided by the ONS mid-year population carried in DESNZ's 2005-2024 local authority greenhouse gas workbook (Table 1.1). Lewisham 2024: 261.7 ktoe (3,044 GWh) for 301,255 residents = 10.1 MWh; domestic use 5.3 MWh per resident. London domestic use 5.4 MWh per resident (E12000007 all fuels domestic, London Total population). London (E12000007) 14.0 MWh; England (E92000001) 19.2 MWh. By use, 2024, MWh per resident (homes / transport / industrial, commercial and other): Lewisham 5.3 / 2.4 / 2.4; London 5.4 / 3.0 / 5.6; England 6.1 / 6.5 / 6.5. Workplaces are therefore about four-fifths of the gap with London (3.2 of 3.9 MWh). Change 2015-2024: Lewisham -17.8%, London -16.3%, England -15.9% (from unrounded values). Jobs per resident aged 16-64, 2024: Lewisham 0.44, London 1.05, England 0.86 (ONS jobs density, Nomis NM_57_1). Reasons for London's low emissions per person: DESNZ local authority greenhouse gas statistical release 2005-2024 (June 2026). Targets: SDG 7.3 is measured by indicator 7.3.1, energy supplied per unit of GDP, so it gives no per-resident figure to compare with. Borough is the smallest geography published."
+        "notes": "All fuels total (domestic, transport, industrial and commercial) in ktoe, converted at 1 ktoe = 11.63 GWh, divided by the ONS mid-year population carried in DESNZ's 2005-2024 local authority greenhouse gas workbook (Table 1.1). Lewisham 2024: 261.7 ktoe (3,044 GWh) for 301,255 residents = 10.1 MWh; domestic use 5.3 MWh per resident. London domestic use 5.4 MWh per resident (E12000007 all fuels domestic, London Total population). London (E12000007) 14.0 MWh; England (E92000001) 19.2 MWh. By use, 2024, MWh per resident (homes / transport / industrial, commercial and other): Lewisham 5.3 / 2.4 / 2.4; London 5.4 / 3.0 / 5.6; England 6.1 / 6.5 / 6.5. Workplaces are therefore about four-fifths of the gap with London (3.2 of 3.9 MWh). Change 2015-2024: Lewisham -17.8%, London -16.3%, England -15.9% (from unrounded values). Jobs per resident aged 16-64, 2024: Lewisham 0.44, London 1.05, England 0.86 (ONS jobs density, Nomis NM_57_1). Reasons for London's low emissions per person: DESNZ local authority greenhouse gas statistical release 2005-2024 (June 2026). Targets: SDG 7.3 is measured by indicator 7.3.1, energy supplied per unit of GDP, so it gives no per-resident figure to compare with. The 2022 national aim of using 15% less energy in buildings and industry by 2030 is a UK total, leaves out transport and isn't repeated in the Warm Homes Plan (January 2026). Borough is the smallest geography published."
       },
       "confidence": "high",
       "community_notes": [],
@@ -4283,15 +4283,15 @@
       "lens": "local_ecological",
       "dimension": "energy_harvesting",
       "target": {
-        "text": "London Environment Strategy: 65% of London's municipal waste recycled by 2030.",
-        "source_body": "Mayor of London - London Environment Strategy",
+        "text": "Lewisham Reduction and Recycling Plan 2023-2026: 40% of household waste recycled by 2024/25.",
+        "source_body": "Lewisham Council",
         "has_official_target": true
       },
       "indicator": "Household recycling and composting rate",
       "threshold": {
-        "value": null,
+        "value": 40.0,
         "unit": "%",
-        "description": "London average 32.6% (2024/25)"
+        "description": "Lewisham Reduction and Recycling Plan target for 2024/25"
       },
       "snapshot": {
         "value": 27.2,
@@ -4299,13 +4299,13 @@
         "year": "2024/25",
         "date": null
       },
-      "status": "descriptive_only",
+      "status": "overshoot",
       "geography_of_data": "borough_inherited",
       "source": {
         "name": "Defra - Local authority collected waste management: annual results 2024/25 (March 2026), Tables 3 and 3a",
         "url": "https://www.gov.uk/government/statistics/local-authority-collected-waste-management-annual-results",
         "accessed": "2026-11-19",
-        "notes": "Percentage of household waste sent for reuse, recycling or composting (ex NI192). Lewisham (E09000023) Table 3: 2010/11 18.1%, 2011/12 17.2%, 2012/13 20.0%, 2013/14 17.7%, 2014/15 17.1%, then as charted. London and England from Table 3a. England 2024/25: 42.0%."
+        "notes": "Percentage of household waste sent for reuse, recycling or composting (ex NI192). Lewisham (E09000023) Table 3: 2010/11 18.1%, 2011/12 17.2%, 2012/13 20.0%, 2013/14 17.7%, 2014/15 17.1%, then as charted. London and England from Table 3a. England 2024/25: 42.0%. This is the only indicator here with a target for the same measure, so it alone sets how far the energy harvesting bar extends."
       },
       "confidence": "high",
       "community_notes": [],
@@ -5048,5 +5048,5 @@
       "community_notes": []
     }
   ],
-  "generated_at": "2026-12-29T08:13:38+00:00"
+  "generated_at": "2026-12-29T08:57:09+00:00"
 }

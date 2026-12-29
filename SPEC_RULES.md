@@ -72,6 +72,8 @@ when you're doing something this file doesn't cover.
 - When the framework's group is narrower than any published category, use the closest proxy and say in the label what it measures. [2.5]
 - One comparator per point in indicator text as well as the summary, except that a ward figure may give both borough and London (the ward-borough-London ladder). [2.5, 2.1]
 - Describe benefit recipients, health and disability by circumstance in neutral official terms; no "not expected to..." framing or stigmatising survey labels. [2.5]
+- Give an indicator a numeric `threshold` only when a published target covers the same measure and area; it then sets the doughnut bar. Without one, leave it empty and the bar ignores that indicator. Never derive a local target from a national one. [2.6]
+- When a card says something is the law, name the law, who must do what, and since when. [3.2]
 - No standalone "Target: X" line or dashed target on charts; weave benchmarks into the text. [2.6]
 - Spell out acronyms. [7]
 - Report survey results with plain verbs, not answer-scale wording ("definitely or tending to"). [2.2]

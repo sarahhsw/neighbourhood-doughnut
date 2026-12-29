@@ -233,7 +233,8 @@ def build_energy_harvesting():
                 "London (3.2 of 3.9 MWh). Change 2015-2024: Lewisham -17.8%, London -16.3%, England -15.9% (from unrounded values). Jobs per resident aged 16-64, 2024: Lewisham "
                 "0.44, London 1.05, England 0.86 (ONS jobs density, Nomis NM_57_1). Reasons for London's low emissions per person: DESNZ local "
                 "authority greenhouse gas statistical release 2005-2024 (June 2026). Targets: SDG 7.3 is measured by indicator 7.3.1, energy supplied "
-                "per unit of GDP, so it gives no per-resident figure to compare with. Borough is the smallest geography published."
+                "per unit of GDP, so it gives no per-resident figure to compare with. The 2022 national aim of using 15% less energy in "
+                "buildings and industry by 2030 is a UK total, leaves out transport and isn't repeated in the Warm Homes Plan (January 2026). Borough is the smallest geography published."
             ),
         ),
         geography=GeographyLevel.BOROUGH_INHERITED,
@@ -292,14 +293,14 @@ def build_energy_harvesting():
         ward=WARD, ward_code=WARD_CODE, lens=ECO,
         dimension_name="energy_harvesting",
         target=Target(
-            text="London Environment Strategy: 65% of London's municipal waste recycled by 2030.",
-            source_body="Mayor of London - London Environment Strategy",
+            text="Lewisham Reduction and Recycling Plan 2023-2026: 40% of household waste recycled by 2024/25.",
+            source_body="Lewisham Council",
             has_official_target=True,
         ),
         indicator="Household recycling and composting rate",
-        threshold=Threshold(value=None, unit="%", description="London average 32.6% (2024/25)"),
+        threshold=Threshold(value=40.0, unit="%", description="Lewisham Reduction and Recycling Plan target for 2024/25"),
         snapshot=Snapshot(value=27.2, unit="%", year="2024/25"),
-        status=Status.DESCRIPTIVE_ONLY,
+        status=Status.OVERSHOOT,
         source=Source(
             name="Defra - Local authority collected waste management: annual results 2024/25 (March 2026), Tables 3 and 3a",
             url="https://www.gov.uk/government/statistics/local-authority-collected-waste-management-annual-results",
@@ -307,7 +308,8 @@ def build_energy_harvesting():
             notes=(
                 "Percentage of household waste sent for reuse, recycling or composting (ex NI192). Lewisham (E09000023) Table 3: "
                 "2010/11 18.1%, 2011/12 17.2%, 2012/13 20.0%, 2013/14 17.7%, 2014/15 17.1%, then as charted. London and England "
-                "from Table 3a. England 2024/25: 42.0%."
+                "from Table 3a. England 2024/25: 42.0%. This is the only indicator here with a target for the same measure, so it alone sets "
+                "how far the energy harvesting bar extends."
             ),
         ),
         geography=GeographyLevel.BOROUGH_INHERITED,

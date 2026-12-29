@@ -73,7 +73,7 @@ when you're doing something this file doesn't cover.
 - One comparator per point in indicator text as well as the summary, except that a ward figure may give both borough and London (the ward-borough-London ladder). [2.5, 2.1]
 - Describe benefit recipients, health and disability by circumstance in neutral official terms; no "not expected to..." framing or stigmatising survey labels. [2.5]
 - Give an indicator a numeric `threshold` only when a published target covers the same measure and area; it then sets the doughnut bar. Without one, leave it empty and the bar ignores that indicator. Never derive a local target from a national one. [2.6]
-- Hedge ("appears", "may") only when a real doubt remains, and say what it is; if the source's own method settles the point, state it plainly. [2.5]
+- Don't leave a bare "appears" or "may": say what the claim rests on ("the strategy's maps imply") and give the reason for the doubt in the caption. Don't delete a hedge that is still true. [2.5]
 - When a card says something is the law, name the law, who must do what, and since when. [3.2]
 - No standalone "Target: X" line or dashed target on charts; weave benchmarks into the text. [2.6]
 - Spell out acronyms. [7]

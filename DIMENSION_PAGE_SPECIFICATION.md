@@ -1597,11 +1597,12 @@ resident and local generation capacity have none. Recycling did (40% by 2024/25)
 entered, so the bar showed a placeholder. General rule: enter a threshold when a published target covers
 the same measure and area; otherwise leave it empty, and the bar skips that indicator.
 
-**Don't hedge what the method settles (Biodiversity, December 2026).** The text said land "appears to
-be counted as important for nature already" and the user asked why the uncertainty. The strategy's
-metadata splits its suggested land in two: already important, and could become important. Anything not in
-the second is in the first, so the hedge only made the reader doubt a sound figure. General rule: hedge
-only when a real doubt remains, and name it; put how a figure was derived in the caption or notes.
+**Say where a doubt comes from (Biodiversity, December 2026).** The text said land "appears to be
+counted as important for nature already" and the user asked why the uncertainty. Deleting the hedge was
+tried first, and the fact-checker rejected it: the open data omits local wildlife sites, so the category
+is our deduction. The fix was to say what the claim rests on ("the strategy's maps imply") and give the
+reason in the map caption. General rule: a bare "appears" leaves the reader guessing; name the basis and
+the reason, and never remove a hedge that is still true.
 
 **Explain a law in full (Energy harvesting, December 2026).** "Finishing the rollout is now a legal
 matter" left the user asking for the legal context, and "whether the rest is collected separately" left

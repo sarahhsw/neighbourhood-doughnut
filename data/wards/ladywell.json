@@ -800,10 +800,10 @@
       "status": "descriptive_only",
       "geography_of_data": "water_company",
       "source": {
-        "name": "Consumer Council for Water - Water Mark data appendices 2025-26 (internal flooding)",
+        "name": "Consumer Council for Water - Water Mark data appendices 2025-26 (internal and external flooding)",
         "url": "https://www.ccw.org.uk/app/uploads/2026/11/Water-Mark-Data-Appendices-2025-26.xlsx",
         "accessed": "2026-12-29",
-        "notes": "Appendix 5a. Causes, target and definition: Thames Water Annual Performance Report 2025/26, table 3C and page 21: 894 incidents, 1.43 per 10,000 sewer connections against an Ofwat target of 1.54; 800 caused by blockages, 45 by overloaded sewers, 26 by equipment failure, 14 by collapses, 9 other. A property flooded twice counts twice. Includes severe weather. Covers all of Thames Water's sewerage area, not only London. Thames Water records incidents by postcode area (Lewisham Local Plan, para 11.63) but no current open figures for Lewisham were found."
+        "notes": "Appendix 5a. Causes, target and definition: Thames Water Annual Performance Report 2025/26, table 3C and page 21: 894 incidents, 1.43 per 10,000 sewer connections against an Ofwat target of 1.54; 800 caused by blockages, 45 by overloaded sewers, 26 by equipment failure, 14 by collapses, 9 other. A property flooded twice counts twice. External floods, appendix 5b: 17,570, 11,305, 13,267, 12,461, 11,083 (down 11.1% in the last year); 10,439 of the 11,083 caused by blockages (table 3C). They are given in the text, not charted, because their scale would flatten the internal line. A property flooded inside and out in one event counts only as internal (Annual Performance Report, notes to the internal and external sewer flooding pages). Includes severe weather. Covers all of Thames Water's sewerage area, not only London. Thames Water records incidents by postcode area (Lewisham Local Plan, para 11.63) but no current open figures for Lewisham were found."
       },
       "confidence": "high",
       "community_notes": [],
@@ -5208,5 +5208,5 @@
       "community_notes": []
     }
   ],
-  "generated_at": "2026-12-29T12:58:12+00:00"
+  "generated_at": "2026-12-29T13:07:43+00:00"
 }

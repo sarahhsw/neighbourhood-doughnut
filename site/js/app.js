@@ -691,7 +691,7 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
         }
 
         if (baseName === 'Sewage floods inside buildings, Thames Water area') {
-            return `Sewage came up inside homes and other buildings 894 times across Thames Water's area in 2025/26, about a fifth fewer than the year before and slightly better than the regulator's target for the company. Nine in ten of these floods were caused by a blocked sewer, which is why the company asks people not to put wipes or fat down toilets and sinks. Sewers can also overflow in heavy rain when they carry rainwater as well as waste, as some of Lewisham's do. People who have been flooded describe anxiety, sleepless nights and losing their home insurance, especially when it happens more than once.`;
+            return `Sewage came up inside homes and other buildings 894 times across Thames Water's area in 2025/26, about a fifth fewer than the year before and slightly better than the regulator's target for the company. Flooding outside the building, in places such as gardens, is far more common: 11,083 cases, down by about a tenth. Around nine in ten floods of both kinds came from a blocked sewer, which is why the company asks people not to put wipes or fat down toilets and sinks. Sewers can also overflow in heavy rain when they carry rainwater as well as waste, as some of Lewisham's do. People who have been flooded describe anxiety, sleepless nights and losing their home insurance, especially when it happens more than once.`;
         }
 
         // Water provisioning (local ecological): the river, its catchment and how much is taken

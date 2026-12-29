@@ -108,6 +108,7 @@ when you're doing something this file doesn't cover.
 
 - Every dimension needs at least one local or London policy card as well as the research card. [3.1]
 - The research card should draw on the main themes of the dimension's indicators, not just one of them, without repeating the rest of the page. [3.1]
+- A research card makes one argument: open with the idea that links the studies, then let each paragraph develop it. Drop a finding that doesn't serve it, however interesting; never list study after study ("On X, a study found... On Y, a study found..."). [3.1]
 - Check for a successor whenever a plan's end date has passed or is close, and title the card with the period the latest update gives. [3.1]
 - At most 3 documents including the global research card; 2 is often enough.
 - A policy the page's text relies on for a target or cause needs its own card; at the limit of 3, replace the card least tied to the text. [2.5]
@@ -115,10 +116,11 @@ when you're doing something this file doesn't cover.
 - If a card's document is more than about five years old, look for the programme or strategy that superseded it. [3.1]
 - Structure a council-plan card as problem, response, takeaway; end with the one thing the reader should remember. [3.2]
 - Never label a sentence "The takeaway:"; let the narrative carry the point, and cut a closing sentence that only repeats the card. [3.2]
-- Write a council-plan card as one paragraph: what the plan is and its status, its aims, what it does, its priorities (model: the equality Inclusive Talent Strategy card). [3.2]
+- Order a council-plan card: what the plan is and its aims, what it does, its priorities, then the so-what. [3.2]
+- Make policy cards scannable: when a plan has three or more aims, actions or barriers, use a short lead-in, one bold-labelled bullet each (a full sentence), and a short close. No paragraph over 100 words in any card. [3.2]
 - Always answer "why?" and "so what?": a card or indicator text should say why the finding is so (sourced) and what follows from it. [3.2]
-- Check any dated target in a card: if the date has passed, report the outcome from a source or reword it as a commitment. [3.2]
-- About 165 words per card; prose by default, bullets only for genuinely distinct themes; always a source link.
+- Any target or expected date that has passed needs a progress check, on every edit of that card: say what happened, from a source. If nothing can be found, tell the user and don't leave the old date standing as if it were still ahead. [3.2]
+- About 165 words per card; always a source link.
 - Describe what the policy does and found, not its process (meeting dates, recommendation counts, working groups); never point back to an indicator on the page. [3]
 - Say what a plan prioritises and will do; explain its map, data or method only where that changes the reader's understanding. [3.2]
 - Never write that "the causes are clear" or that solutions exist without naming them. [3.2]

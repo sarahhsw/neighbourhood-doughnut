@@ -22,6 +22,7 @@ Checks (each tied to a rule in SPEC_RULES.md):
   vague-cause        "causes"/"solutions" mentioned without naming any
 """
 import json
+from datetime import date
 import re
 import sys
 from pathlib import Path
@@ -50,6 +51,20 @@ PROCESS_RE = re.compile(
     r"first covered|(?:latest|most recent) (?:update|version)|(?:update|version|plan) (?:now )?runs to|"
     r"(?:later|since) (?:been )?extended to|no (?:newer|successor)|year (?:one|two|three) update|"
     r"(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4} update", re.I)
+# A date that has passed, next to a word that treats it as ahead, needs the outcome beside it
+MONTHS = "January February March April May June July August September October November December".split()
+DATE_RE = re.compile(r"\bby (?:the end of )?(?:(" + "|".join(MONTHS) + r") )?(20\d\d)\b")
+AHEAD_RE = re.compile(r"\b(aim\w*|expect\w*|plan\w*|target\w*|due|will|commit\w*|pledge\w*|should|must)\b", re.I)
+OUTCOME_RE = re.compile(r"\b(reached|met|missed|missing|fell|rose|still|completed|achieved|delivered|not yet)\b", re.I)
+MAX_CARD_PARAGRAPH = 100
+
+
+def has_outcome(rest, following):
+    # the outcome counts only after the date, or in a next sentence that refers straight back to it
+    return bool(OUTCOME_RE.search(rest) or
+                (re.match(r"(It|That|This|They|These|Neither|Both)\b", following) and OUTCOME_RE.search(following)))
+
+
 COMPARE_CUES = re.compile(r"\b(against|compared with|than|above|below|under|over)\b", re.I)
 
 
@@ -131,6 +146,19 @@ def check_block(label, text, is_summary=False, indicator_text=""):
             issues.append(("banned-phrase", f'"{p}"'))
     if re.search(r"\b(causes|solutions|remedies)\b[^.]{0,40}\b(are clear|exist|are known)\b", low):
         issues.append(("vague-cause", "names neither the causes nor the solutions"))
+    sents = sentences(text)
+    today = date.today()
+    for i, s in enumerate(sents):
+        for m in DATE_RE.finditer(s):
+            month = MONTHS.index(m.group(1)) + 1 if m.group(1) else 12
+            if (int(m.group(2)), month) < (today.year, today.month) and AHEAD_RE.search(s) \
+                    and not has_outcome(s[m.end():], sents[i + 1] if i + 1 < len(sents) else ""):
+                issues.append(("passed-date", f'"{m.group(0)}" has passed: check progress and say what happened'))
+    if "context card" in label:
+        for para in re.findall(r"<p>(.*?)</p>", text, flags=re.S):
+            n = len(words(para).split())
+            if n > MAX_CARD_PARAGRAPH:
+                issues.append(("wall-of-text", f"{n}-word paragraph: use bullets or split it"))
     for m in PROCESS_RE.finditer(words(text)):
         issues.append(("process", f'"{m.group(0)}": leave out what can\'t be compared or was found while researching'))
     expanded = set(re.findall(r"\(([A-Z][A-Z0-9.]{1,})\)", text))

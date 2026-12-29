@@ -2100,7 +2100,27 @@ the user pointed to the Inclusive Talent Strategy card on the same page as the m
 one paragraph: what the plan is and who made it, its headline aims, what it does, and the evidence
 behind it. The poverty card now follows the same order: the plan's status in one sentence, the
 problem and aim, its main tool so far, where the older commitments now sit, and its priorities.
-General rule: one paragraph, in that order, with every sentence a plain statement about the plan.
+General rule: that order, with every sentence a plain statement about the plan. (This first said "one
+paragraph", which overrode the bullets rule above and brought back walls of text; corrected December
+2026, see below.)
+
+**Policy cards must be scannable (Energy harvesting, December 2026).** The recycling and Local Power Plan
+cards were single paragraphs of about 150 words, and the user asked why bullets had been lost when the
+spec already asked for them. The "one paragraph" lesson above contradicted the bullets rule, and
+nothing tested for it. General rule: three or more aims, actions or barriers get a lead-in, a
+bold-labelled bullet each and a short close; `lint_copy.py` flags any card paragraph over 100 words.
+
+**A passed target date needs a progress check (Energy harvesting, December 2026).** The recycling card
+said the council "expected to reach all of them by April 2026", eight months after that date. The user
+asked for progress. The rule existed, but nothing prompted the check. General rule: whenever a date in a
+card has passed, find and state the outcome; `lint_copy.py` now flags passed dates with no outcome.
+When the council's own site is blocked, a source quoting it can be used if it is named as such.
+
+**A research card makes one argument (Energy harvesting, December 2026).** After it was broadened from
+solar, the card read "A 2021 study found... On food waste, a 2019 study found... On ownership, a 2017
+review found", and the user called it disjointed. The narrative rules covered summaries only. It now
+opens with what links the studies (how a resource is used decides how much good it does) and drops the solar cost finding,
+which didn't serve that. General rule: choose the argument first, then only the findings that build it.
 
 **Don't label a closing sentence "The takeaway:" (local ecological, November 2026).** The first
 local ecological context cards each ended with a sentence starting "The takeaway:", following the

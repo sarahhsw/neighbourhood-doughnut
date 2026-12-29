@@ -28,6 +28,19 @@
     box-sizing: border-box;
 }
 
+/* Links take the colour of the text around them, with a soft underline to mark them.
+   Components that need another colour (cards, buttons) set it on their own class. */
+a {
+    color: inherit;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+    text-underline-offset: 2px;
+}
+
+a:hover,
+a:focus-visible {
+    text-decoration-color: currentColor;
+}
+
 body {
     font-family: var(--font-sans);
     line-height: 1.6;
@@ -832,9 +845,6 @@ g.mark-tip:hover, g.mark-tip:focus-visible { opacity: 0.8; }
     margin-bottom: 32px;
 }
 
-.source-line a {
-    color: inherit;
-}
 
 /* Desktop overlay - fade instead of slide */
 @media (min-width: 768px) {

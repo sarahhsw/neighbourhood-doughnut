@@ -1102,7 +1102,20 @@ for London's low emissions. General rule: follow the category with the real-worl
 **A change over time needs a yardstick (Energy harvesting, December 2026).** "Use per resident has
 fallen by almost a fifth since 2015" prompted "how does this compare to London, national, the SDG
 target?" General rule: give the same-period change for London and England, and check whether a target
-exists; if the obvious target measures something else, say so in one short sentence.
+exists. Mention it only if the figure can be compared with it.
+
+**If a target can't be compared, don't mention it (Energy harvesting, December 2026).** The rule above
+first ended "if the obvious target measures something else, say so in one short sentence". That put
+"The United Nations' energy efficiency target can't be compared directly" on a page already comparing
+Lewisham with London and England. The user asked why it was there when the spec limits comparisons.
+The two rules contradicted each other, and `lint_copy.py` couldn't catch it. The exception is gone and
+the linter now flags such sentences. General rule: a comparison that doesn't work goes in
+`source.notes`; when adding a rule, check it doesn't undo an existing one.
+
+**Don't narrate our research process (Energy harvesting, December 2026).** The Local Power Plan card
+ended by explaining that an 8 gigawatt aim in a 2024 statement was missing from the final plan. That
+mattered while checking sources, not to a reader. General rule: state what the current document says;
+record dropped figures and mismatched sources in the claims log.
 
 ### 2.3 Visual Styling
 - **Section divider** required after top description: `<div class="section-divider"></div>`
@@ -1544,6 +1557,14 @@ needed explaining: say how the average is made ("shared equally among all househ
 places.
 The user then pointed out that the benefits listed missed grid congestion and lower bills. When asked for
 the benefits of something, check the list covers the system, bills and community before trimming to fit.
+
+**A research card covers the dimension, and a plan near its end date needs a successor check (Energy
+harvesting, December 2026).** The card was "Perspectives from global solar research" on a page also
+about recycling and local ownership; the user asked why it was limited to solar. It now takes one
+finding each on solar, food waste and community ownership. The user also asked whether a "2023-2025"
+plan had been replaced: no successor was published, but the latest update runs to 2026, so the title was
+out of date. General rule: match the research card to the indicators' themes, choose findings the page
+doesn't already make, and title a plan card with the period in its latest update.
 
 **On phones, charts fill the column and legends go underneath (December 2026).** Trend charts kept
 their desktop 600px layout on phones, so the plot shrank beside its legend with tiny labels and

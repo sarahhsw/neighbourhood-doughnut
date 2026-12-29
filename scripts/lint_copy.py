@@ -41,6 +41,11 @@ BANNED = [
 ACRONYM_OK = {"NO2", "PM2", "PM10", "PM2.5", "CO2", "CO2e", "UK", "MWh", "GWh", "TWh", "PWh", "LSOA", "MSOA", "GCSE",
               "NHS", "PTAL", "EPC", "II", "III"}
 AREA_WORDS = ["Ladywell", "Lewisham", "London", "Inner London", "England", "Great Britain", "UK", "national"]
+# Comparisons that don't work, and our own research process, don't belong in the copy
+PROCESS_RE = re.compile(
+    r"(?:can't|cannot|can not) be (?:directly )?compared|not (?:directly )?comparable|"
+    r"(?:target|goal)[^.]{0,60}measures something else|(?:there is|there's) no (?:\w+ ){0,3}target|"
+    r"final version (?:sets|drops|leaves|does)", re.I)
 COMPARE_CUES = re.compile(r"\b(against|compared with|than|above|below|under|over)\b", re.I)
 
 
@@ -122,6 +127,8 @@ def check_block(label, text, is_summary=False, indicator_text=""):
             issues.append(("banned-phrase", f'"{p}"'))
     if re.search(r"\b(causes|solutions|remedies)\b[^.]{0,40}\b(are clear|exist|are known)\b", low):
         issues.append(("vague-cause", "names neither the causes nor the solutions"))
+    for m in PROCESS_RE.finditer(words(text)):
+        issues.append(("process", f'"{m.group(0)}": leave out what can\'t be compared or was found while researching'))
     expanded = set(re.findall(r"\(([A-Z][A-Z0-9.]{1,})\)", text))
     for acr in sorted(set(re.findall(r"\b[A-Z][A-Z0-9]{1,}\b", words(text)))):
         if acr in ACRONYM_OK or acr in expanded or acr.isdigit():

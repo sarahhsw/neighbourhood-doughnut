@@ -92,19 +92,22 @@ when you're doing something this file doesn't cover.
 - Map and chart tooltips must work on hover and on tap; use the shared `mark-tip` tooltip, not SVG `<title>`. [2.5]
 - Don't add unit conversions the reader doesn't need ("a megawatt-hour is 1,000 kilowatt-hours"). [2.2]
 - Follow "the gap comes from X" with the sourced real-world reason for it. [2.2]
-- Give a change over time a yardstick: the same-period change for London and England, and any target (or say that the obvious target measures something else). [2.2]
-- For each indicator, state the nearest target (local, London, UK) and whether it is on course, or say there isn't one; call a proposal a proposal. [2.5]
+- Give a change over time a yardstick: the same-period change for London and England. Mention a target only if the figure can be compared with it; otherwise leave the target out of the copy and note it in `source.notes`. [2.2]
+- For each indicator, look for the nearest target (local, London, UK) and, if the figure can be compared with it, say whether it is on course. If none fits, say nothing about it; call a proposal a proposal. [2.5]
 - A map tooltip names the place in words, with no area code; leave the explanation to the text. [2.5]
 - If a measure leaves something out, name what is missing; if a chart's context line uses a different measure, its label must say so. [2.5]
 - When a comparator swamps the local figure on a chart, use a measure the area can act on and say why it matters; check a series' "unallocated" rows before claiming local growth. [2.5]
 - Use the ordinary word for a thing ("generating electricity", not "making electricity"); plain doesn't mean childish. [2.5]
 - Spell out a "per household" or "per person" average ("shared equally among all households, solar comes to...") and name both places being compared. [2.5]
 - When explaining why something helps, cover the main benefits to the wider system, to bills and to the community before trimming to the cap. [2.5]
+- Never tell the reader about our research process: no targets that don't fit, no figures a document dropped, no mismatches between sources. Put them in `source.notes` or the claims log. [2.2]
 - On phones, charts fill the column and legends sit under them; use `chartFrame()` and `chartLegend()`. [2.5]
 
 ## Context cards [3]
 
 - Every dimension needs at least one local or London policy card as well as the research card. [3.1]
+- The research card should draw on the main themes of the dimension's indicators, not just one of them, without repeating the rest of the page. [3.1]
+- Check for a successor whenever a plan's end date has passed or is close, and title the card with the period the latest update gives. [3.1]
 - At most 3 documents including the global research card; 2 is often enough.
 - A policy the page's text relies on for a target or cause needs its own card; at the limit of 3, replace the card least tied to the text. [2.5]
 - One document per distinct policy area; read the actual document and confirm it's the latest version.

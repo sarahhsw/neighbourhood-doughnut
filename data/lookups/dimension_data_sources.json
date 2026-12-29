@@ -166,28 +166,28 @@
     "lens": "local_social",
     "dimension": "water_and_sanitation",
     "category": "Healthy",
-    "indicator": "% of properties in areas at long-term flood risk",
-    "source_url": "https://www.gov.uk/check-long-term-flood-risk",
-    "granularity": "Ward",
-    "notes": "Environment Agency Risk of Flooding from Rivers and Sea (December 2026) and from Surface Water (November 2026), matched to Ladywell addresses in the ONS UPRN Directory. The ward share is worked out by the flood maker in data/pipeline/build_area_maps.py, because the Environment Agency publishes property counts by borough only."
+    "indicator": "% of households in water poverty",
+    "source_url": "https://www.ccw.org.uk/publication/analysis-of-water-poverty/",
+    "granularity": "Water company (Thames Water)",
+    "notes": "Table 1 of the PDF report. Repeated every year by the Consumer Council for Water."
   },
   {
     "lens": "local_social",
     "dimension": "water_and_sanitation",
     "category": "Healthy",
-    "indicator": "Per capita water consumption (litres/day)",
-    "source_url": "https://www.gov.uk/government/publications/water-resources-2025-2026-analysis-of-the-water-industrys-annual-water-resources-performance/water-resources-2025-to-2026-analysis-of-the-water-industrys-annual-water-resources-performance",
+    "indicator": "% of customers with a discounted water bill",
+    "source_url": "https://www.ccw.org.uk/app/uploads/2026/11/Water-Mark-Data-Appendices-2025-26.xlsx",
     "granularity": "Water company (Thames Water)",
-    "notes": "Renamed from 'Per household water consumption' - the WRMP Annual Review Data (data.gov.uk) this indicator originally pointed to is per capita consumption (PCC) by water company, not per household. Switched from an England-wide figure to Thames Water's own company-level PCC, fetched directly from the EA's annual water resources performance reports/workbook (same approach as the leakage indicator above) - see source notes in build_local_social_with_real_data.py for the full multi-year series and cross-checks."
+    "notes": "Appendix 2b (social tariffs per 10,000 connections) divided by 100. Published each November."
   },
   {
     "lens": "local_social",
     "dimension": "water_and_sanitation",
     "category": "Healthy",
-    "indicator": "Areas of water stress",
-    "source_url": "https://www.gov.uk/government/publications/water-stressed-areas-2021-classification",
+    "indicator": "% of drinking water tests meeting legal standards",
+    "source_url": "https://www.dwi.gov.uk/what-we-do/annual-report/drinking-water-2025/drinking-water-2025-summary-of-the-chief-inspectors-report-for-drinking-water-in-england/annex-b-compliance-with-standards/",
     "granularity": "Water company (Thames Water)",
-    "notes": "Categorical Environment Agency/Defra classification, not an annual measurement - Thames Water (Lewisham's supplier) has been classified 'seriously water stressed' in both the 2013 and 2021 determination rounds."
+    "notes": "Thames Water (TMS) failures in annex B divided by its tests in annex A. Published each July."
   },
   {
     "lens": "local_social",
@@ -196,7 +196,16 @@
     "indicator": "Water leakage (% of total supply)",
     "source_url": "https://www.data.gov.uk/dataset/87b59684-3da3-45cf-8881-e4727cfd1415/wrmp-annual-review-data",
     "granularity": "Water company (Thames Water)",
-    "notes": "20-year series (2005/06-2024/25) calculated from the WRMP Annual Review Data workbook's annual tabs: Thames Water's 'Total leakage (Ml/d)' divided by its 'Distribution input (Ml/d)', x100 - the standard industry leakage-as-%-of-distribution-input measure, not a column the source publishes directly as a percentage. Uses the 2024/25 tab's 'OT' (actual outturn) variant, not 'OTDYAA' (dry-year-adjusted forecast), to match how every earlier year is reported."
+    "notes": "20-year series (2005/06-2025/26) calculated from the WRMP Annual Review Data workbook's annual tabs: Thames Water's 'Total leakage (Ml/d)' divided by its 'Distribution input (Ml/d)', x100 - the standard industry leakage-as-%-of-distribution-input measure, not a column the source publishes directly as a percentage. Uses the 2024/25 and 2025/26 tabs' 'OT' (actual outturn) variant, not 'OTDYAA' (dry-year-adjusted forecast), to match how every earlier year is reported."
+  },
+  {
+    "lens": "local_social",
+    "dimension": "water_and_sanitation",
+    "category": "Healthy",
+    "indicator": "Sewage floods inside buildings, Thames Water area",
+    "source_url": "https://www.ccw.org.uk/app/uploads/2026/11/Water-Mark-Data-Appendices-2025-26.xlsx",
+    "granularity": "Water company (Thames Water)",
+    "notes": "Appendix 5a. Causes are in table 3C of Thames Water's Annual Performance Report."
   },
   {
     "lens": "local_social",
@@ -471,9 +480,10 @@
     "lens": "local_ecological",
     "dimension": "water_provisioning",
     "category": "Water provisioning",
-    "indicator": "Per capita water consumption (litres/day)",
-    "source_url": "https://www.gov.uk/government/publications/water-resources-2025-2026-analysis-of-the-water-industrys-annual-water-resources-performance/water-resources-2025-to-2026-analysis-of-the-water-industrys-annual-water-resources-performance",
-    "granularity": "Water company"
+    "indicator": "Water used per household (litres a day)",
+    "source_url": "https://www.data.gov.uk/dataset/87b59684-3da3-45cf-8881-e4727cfd1415/wrmp-annual-review-data",
+    "granularity": "Water company",
+    "notes": "Household consumption divided by occupied household properties, measured and unmeasured together, Thames Water, from the yearly tabs."
   },
   {
     "lens": "local_ecological",
@@ -482,6 +492,15 @@
     "indicator": "River water body status (Ravensbourne, Catford to Deptford)",
     "source_url": "https://environment.data.gov.uk/catchment-planning/WaterBody/GB106039023270",
     "granularity": "River water body"
+  },
+  {
+    "lens": "local_ecological",
+    "dimension": "water_provisioning",
+    "category": "Water provisioning",
+    "indicator": "% of properties in areas at long-term flood risk",
+    "source_url": "https://www.gov.uk/check-long-term-flood-risk",
+    "granularity": "Ward",
+    "notes": "Environment Agency Risk of Flooding from Rivers and Sea (December 2026) and from Surface Water (November 2026), matched to Ladywell addresses in the ONS UPRN Directory. The ward share is worked out by the flood maker in data/pipeline/build_area_maps.py, because the Environment Agency publishes property counts by borough only."
   },
   {
     "lens": "local_ecological",

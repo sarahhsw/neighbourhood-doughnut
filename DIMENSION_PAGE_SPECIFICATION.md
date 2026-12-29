@@ -2244,6 +2244,15 @@ local ecological dimensions had no Get Involved cards (air quality had none). Ge
 indicator belongs to the one dimension it best explains; and every dimension needs at least one
 verified Get Involved card, found before the page is called done.
 
+**When two dimensions share a subject, split them by what each lens is for (Water, December 2026).**
+The social water page and the ecological water provisioning page both showed water use and water
+stress, and shared a context card and a Get Involved card. The user asked for the social page to be
+about people's wellbeing and livelihoods (affordability, water quality, leaks, sewer flooding) and
+the ecological page about the river, its catchment and consumption (household use, water stress,
+river status, flood risk, land cover), with the context and Get Involved cards split the same way.
+General rule: on a social page, choose measures of what people experience; on an ecological page,
+measures of the living system and the pressure on it. Give each its own indicators and cards.
+
 **Context cards: priorities and strategies, not how the map or method works (Biodiversity,
 November 2026).** The London Local Nature Recovery Strategy card described the strategy's map
 layers (Areas of Particular Importance for Biodiversity, potential measure locations, what the open

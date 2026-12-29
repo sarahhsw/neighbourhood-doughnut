@@ -16,9 +16,8 @@ Ladywell geographies used here:
   E01003279, E01003291. Together they cover about 160 ha, less than the ward's 204 ha,
   so LSOA aggregates are labelled lsoa_aggregated, not ward.
 
-Statuses: the ecological ring maps descriptive_only to "Overshoot" (spec 2.4). The two
-indicators copied from the social water dimension keep their targets, but the per capita
-consumption status is set to OVERSHOOT so the ecological page never shows "Shortfall".
+Statuses: the ecological ring maps descriptive_only to "Overshoot" (spec 2.4). Household
+water use is set to OVERSHOOT, because it is above the national per-person target.
 Wellbeing's green/blue space access is MET: 99.8% of Ladywell households are within a
 15-minute walk, against the Environmental Improvement Plan 2025 commitment.
 """
@@ -29,7 +28,6 @@ from schema import (
     Lens, Status, GeographyLevel, Confidence,
     create_targeted_dimension, create_descriptive_dimension
 )
-import build_local_social_with_real_data as social
 
 WARD = "Ladywell"
 WARD_CODE = "E05013725"
@@ -60,18 +58,96 @@ GLA_METHOD_NOTE = (
 
 def build_water_provisioning():
     """
-    Water provisioning - 4 indicators. The first two are copied from the social water
-    dimension's builder (same data and sources, re-lensed), as the Todoist task asked.
+    Water provisioning - 5 indicators on the river, its catchment and how much water is taken:
+    water stress, household use, river health, flood risk and land cover. What water means for
+    people (cost, quality, leaks, sewer flooding) is on the social water page.
     """
-    social_water = {d.indicator: d for d in social.build_water_dimensions()}
-
-    pcc = replace(
-        social_water["Per capita water consumption (litres/day)"],
-        lens=ECO, dimension="water_provisioning", status=Status.OVERSHOOT,
+    household_use = create_targeted_dimension(
+        ward=WARD, ward_code=WARD_CODE, lens=ECO,
+        dimension_name="water_provisioning",
+        target=Target(
+            text="National target: cut use to 122 litres per person a day by March 2038 (Environmental Improvement Plan 2025), and 110 litres by 2050.",
+            source_body="Defra, Environmental Improvement Plan 2025; Thames Water's government-approved Water Resources Management Plan 2024",
+            has_official_target=True,
+        ),
+        indicator="Water used per household (litres a day)",
+        threshold=Threshold(value=None, unit=None, description="The national target is per person, not per household, so no household threshold is set."),
+        snapshot=Snapshot(value=379, unit="litres", year="2025/26"),
+        status=Status.OVERSHOOT,
+        source=Source(
+            name="Environment Agency - Water Resources Management Plan (WRMP) Annual Review Data, published December 2026",
+            url="https://www.data.gov.uk/dataset/87b59684-3da3-45cf-8881-e4727cfd1415/wrmp-annual-review-data",
+            accessed="2026-12-29",
+            notes=(
+                "Worked out from the workbook for Thames Water: measured plus unmeasured household consumption, divided by measured plus "
+                "unmeasured occupied household properties. 2025/26 (actual outturn): 863.16 + 611.18 Ml/d over 2,476,268 + 1,413,557 homes = 379.0 litres. "
+                "People per household 2.73. Per person 139.0 litres (127.2 with a meter, 160.0 without), as published. The 2024/25 and 2025/26 figures use the "
+                "actual ('OT') tabs, like earlier years. Earlier years in litres: 397.3, 395.9, 391.7, 392.1, 417.5, 393.0, 377.5, 374.6, 373.8. "
+                "Leaks from customers' own supply pipes are counted separately."
+            ),
+        ),
+        geography=GeographyLevel.WATER_COMPANY,
+        confidence=Confidence.HIGH,
+        trend=[
+            {"period": "2016/17", "value": 397},
+            {"period": "2017/18", "value": 396},
+            {"period": "2018/19", "value": 392},
+            {"period": "2019/20", "value": 392},
+            {"period": "2020/21", "value": 418},
+            {"period": "2021/22", "value": 393},
+            {"period": "2022/23", "value": 378},
+            {"period": "2023/24", "value": 375},
+            {"period": "2024/25", "value": 374},
+            {"period": "2025/26", "value": 379},
+        ],
     )
-    stress = replace(
-        social_water["Areas of water stress"],
-        lens=ECO, dimension="water_provisioning",
+
+    water_stress = create_descriptive_dimension(
+        ward=WARD,
+        ward_code=WARD_CODE,
+        lens=ECO,
+        dimension_name="water_provisioning",
+        indicator="Areas of water stress",
+        snapshot=Snapshot(value="Seriously water stressed", unit=None, year=2021, date="1 July 2021"),
+        source=Source(
+            name="Environment Agency / Defra - Water stressed areas: 2021 classification",
+            url="https://www.gov.uk/government/publications/water-stressed-areas-2021-classification",
+            accessed="2026-07-15",
+            notes="Thames Water - which supplies Lewisham - was classified as an area of 'serious' water stress in both the original 2013 determination and the 2021 update; the classification has not changed between rounds, so no numeric trend applies here (this is a one-off regulatory determination, not an annual measurement). In 2021 several other companies (e.g. Severn Trent, Wessex Water, South Staffordshire) moved from 'not serious' to 'serious' for the first time, widening the list, but Thames Water's own status was unchanged. The determination is used to decide which water companies can introduce compulsory water metering for all customers."
+        ),
+        geography=GeographyLevel.WATER_COMPANY,
+        confidence=Confidence.HIGH,
+        target_text="No official GLA or UK Government target established for this indicator - this is a regulatory classification, not a target."
+    )
+
+    flood_risk = create_descriptive_dimension(
+        ward=WARD,
+        ward_code=WARD_CODE,
+        lens=ECO,
+        dimension_name="water_provisioning",
+        indicator="% of properties in areas at long-term flood risk",
+        snapshot=Snapshot(value=32, unit="%", year="2026"),
+        source=Source(
+            name="Environment Agency - Risk of Flooding from Rivers and Sea (December 2026) and Risk of Flooding from Surface Water (November 2026)",
+            url="https://www.gov.uk/check-long-term-flood-risk",
+            accessed="2026-12-29",
+            notes=(
+                "Same data as the government's 'Check your long term flood risk' service. The Environment Agency publishes property counts "
+                "by borough, not ward, so the ward share is worked out here (run `build_area_maps.py flood`) from the 8,501 Ladywell "
+                "addresses in the ONS UPRN Directory, September 2026 (2022 ward E05013725). Rivers and sea: the Environment Agency's list of properties "
+                "at risk (dataset 4c8981b3-11c1-40ca-b7a2-7c3f45a97397), matched by address number; 21,186 of its 21,460 Lewisham "
+                "properties matched. Surface water: no property list is published, so each address point is looked up on the published map "
+                "(dataset b5aaa28d-6eb9-460e-8d6f-43caa71fbe0e, 2 m cells). At risk (low or above) 32.0% (high 11.3%, medium 6.3%); rivers 12.9% (high 6.3%), surface "
+                "water 28.8% (high 6.3%). Lewisham by the same method: 28.0%, high 5.9%, medium 6.6%; rivers 5.9% (high 1.4%), "
+                "surface water 25.8% (high 5.3%). Check: the Environment Agency's own Lewisham counts are 25.7% for surface water (high 5.2%) and 6.8% for rivers (high 1.6%). 'Very low' river risk (under 1 in 1,000 a year) is not counted; it covers 7.5% of Lewisham's properties but almost none of Ladywell's. "
+                "Addresses include some that are not separate buildings, so shares are approximate. High = 3.3% or more a year (1 in 30), "
+                "medium = 1-3.3%, low = 0.1-1%. Risk is to the area, not to an individual building. No trend: the Environment Agency says "
+                "changes since its earlier maps come mostly from better data and methods. Health effect: Public Health England, English National Study of Flooding and Health (March 2020), 20.1% of people flooded at home had probable depression after a year, 5.8% of those unaffected."
+            ),
+        ),
+        geography=GeographyLevel.WARD,
+        confidence=Confidence.MEDIUM,
+        target_text="No official target covers the share of properties at flood risk in a ward or borough."
     )
 
     river = create_targeted_dimension(
@@ -125,7 +201,7 @@ def build_water_provisioning():
         confidence=Confidence.MEDIUM,
         target_text="No official target for impervious surface. The London Environment Strategy aims for at least 50% of London to be green by 2050.",
     )
-    return [stress, pcc, river, sealed]
+    return [water_stress, household_use, river, flood_risk, sealed]
 
 
 def _canopy(dimension):

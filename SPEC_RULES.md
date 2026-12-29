@@ -95,6 +95,7 @@ when you're doing something this file doesn't cover.
 - A headline must say exactly what its number measures; when a chart carries several measures, make them sub-indicators and headline one by name. [2.5]
 - Lead indicator text with the comparison that gives the number meaning (thresholds, then comparator areas); give a trend as one change, never a list of the chart's values. [2.5]
 - An indicator belongs to the one dimension it best explains; don't repeat it on another page. [2.5]
+- Where a social and an ecological page share a subject, the social page covers what people experience and the ecological page the living system and pressure on it; split indicators, context and Get Involved cards the same way. [2.5]
 - Compare a figure with thresholds or with other areas, not both, and never with more than two references. [2.2]
 - Say what the thing measured does for people and wildlife, not only how much of it there is (habitats cool the city, reduce flooding, clean the air, support health). [2.2]
 - When a measure isn't self-explanatory, say in one plain sentence what it does to people and who is most affected. [2.2]

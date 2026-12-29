@@ -12,7 +12,7 @@ Builds the maps drawn by renderAreaMap() in site/js/app.js, one JSON file each i
     brownfield.json sites on the council's brownfield land register (planning.data.gov.uk)
     digital.json    Digital Exclusion Risk Index v1.5 score (GMCA), by 2011 LSOA, whole borough
 
-The flood maker also prints the share of properties at risk that the Water page's headline uses; slopes and
+The flood maker also prints the share of properties at risk that the Water provisioning page's headline uses; slopes and
 riverside print the shares that the Erosion Protection page's headlines use.
 
 All sources are under the Open Government Licence, except the Sentinel-2 images (free, full and open Copernicus licence). City Hall's own tree canopy and green cover shapes

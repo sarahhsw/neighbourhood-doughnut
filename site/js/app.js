@@ -601,7 +601,7 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
         'health': "Healthy life expectancy in Lewisham sits below London's average of 62.9 years and has fallen from 65 years just over a decade ago, with a particularly sharp drop during the pandemic. The gap is deprivation-linked: as of 2022-24, men in Lewisham's least deprived areas lived 8.8 years longer than men in the most deprived areas. These health inequalities shape how long residents can expect to live without serious illness or disability.",
         'housing': "The private rented sector now houses 27% of Lewisham residents, up from 24% in 2011. Lewisham's Housing Strategy found rents grew 50% against incomes up just 12% in the years to 2018 - and names ending of a private tenancy as the single biggest cause of local homelessness, behind roughly half of cases as of 2020. Rough sleeping is up nearly a third over four years, to 345 people in 2025/26, while temporary accommodation has eased from a 2024 peak but stayed persistently high. The same stretched, low-income renters are also more likely to live in a non-decent home: 16% of private rented homes are non-decent in 2024, against a 12.9% average for all tenures.",
         'food': "Lewisham's diet-related health is mixed. Dental decay in five-year-olds runs below both the London and England averages, and diagnosed diabetes stays well below England's rate too (though now almost identical to London's). Demand on local foodbanks tells a starker story: Trussell network parcels distributed in Lewisham tripled between 2018 and 2025. Child obesity near-doubles between Reception and Year 6 - a pattern repeated every year since measurement began in 2006/07, and slightly worse than London's Year 6 average.",
-        'water': "Ladywell faces both too little water and too much, and climate change is expected to make both worse. Thames Water's area, which includes Lewisham, is classed as seriously water-stressed: demand is high for the amount available. People still use more water than the 2038 national target allows, and just over a fifth of the supply leaks away before it reaches a tap. When heavy rain does come, about a third of Ladywell's homes and businesses are in areas that could flood, and about one in nine are at high risk, nearly twice the share across Lewisham, mostly because of the river. Fixing leaks and using less would ease the shortage. Rain gardens and green roofs would reduce flooding from heavy rain, by slowing water on its way to the drains.",
+        'water': "Ladywell's tap water almost always meets legal standards. The harder problems are paying for it and the ageing network that carries it. Across the area served by Thames Water, one in ten households spends more than 5% of its income after housing costs on water, more than the share across England and Wales, and bills have jumped since. Discounts are reaching more people, and a scheme covering Lewisham now signs some households up automatically. Underground, more than a fifth of the water leaks away, more than at any other company in England, and blocked sewers still push sewage into hundreds of buildings a year. Signing up everyone who qualifies for a discount, replacing old pipes and keeping wipes and fat out of drains would all help.",
         'mobility': "Public transport access in Ladywell is best near the station: planning assessments rate it excellent (PTAL 6) right by Ladywell station and good (PTAL 4) a few streets away. Across Lewisham, 71.6% of residents' trips are made on foot, by bike or by public transport, well below the 82.1% Inner London average and short of the Mayor's target of 80% by 2041.",
         'equality': "Pay in Lewisham is more unequal than across England, though a little below London's level: jobs near the top of residents' pay scale pay nearly two and a half times as much per hour as jobs near the bottom. Work is also unevenly shared across London: 56% of disabled working-age residents are in work, against 80% of non-disabled residents, and women and ethnic minority residents are also less likely to be in work than men and White residents. Wealth is even more unevenly held: London households in the bottom half of Britain's households held just 3.8% of the city's wealth in 2016-18, and fewer than half of Lewisham households own their home.",
         'political_voice': "Turnout in Lewisham's mayoral election rose to 42% in May 2026, when the Green Party won control of the council and the mayoralty for the first time. Between elections, residents are unusually active: 48% contacted a councillor or MP, signed a petition or went to a public meeting or protest in the past year, against 41% across London. Yet only about a third, 32%, feel they can personally influence decisions affecting their area, the same as across London.",
@@ -613,7 +613,7 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
         'income': "Deprivation is patchy within Ladywell: one of its seven neighbourhoods is among England's most deprived for income and employment. In Lewisham, more than a quarter of residents live in poverty after housing costs, close to the London average, and around two-thirds of them are in a family where someone works. Out-of-work benefits reach 17.7% of working-age residents, above London's 15.2%, while the claimant count of job-seekers equals only about two in five of that total. Since 2020, the rise has mostly come among recipients not required to look for work, a group that includes people too ill to work; nationally, the number out of work through long-term sickness rose after the pandemic, often alongside depression or anxiety.",
         'peace_justice': "Ladywell records more crime per resident than Lewisham as a whole: 119 crimes for every 1,000 residents in the year to October 2026, against 100 across the borough. About half the rise since 2022 is violence in which nobody was injured. Trust in the police is also weaker in Lewisham than across the capital: in the year to March 2026, 60% of the borough's residents said they trust the Metropolitan Police, against 71% of Londoners.",
         // Local ecological dimensions (November 2026)
-        'water_provisioning': "Ladywell draws on a strained water supply: Thames Water's area is classed as seriously water-stressed, and each person uses about 139 litres a day, above the national target of 122 litres by 2038. The ward's own river, the Ravensbourne, is rated moderate, short of good, with sewage discharges, household drains wrongly connected to it and barriers that block fish among the reasons. Just over half of Ladywell's land is roofs, roads and other surfaces without plants, and runoff from urban areas adds to the river's pollution.",
+        'water_provisioning': "Too little rain soaks into Ladywell's ground, and its homes rely on a strained water supply. Just over half the ward has no plant cover, including its roofs and roads. Rain runs straight off these surfaces, which helps explain why about a third of homes and businesses are in areas at risk of flooding. It also washes pollution into the Ravensbourne, whose health is rated moderate, short of the good standard it is meant to reach. The average person in Thames Water's area uses more water than the national target allows, in a region already classed as seriously water-stressed. Rain gardens and green roofs would slow the rain down, and using less at home would leave more water for wildlife.",
         'carbon_sequestration': "Trees and plants help slow climate change. They take in carbon dioxide, the main greenhouse gas that people add to the air, and trees lock the carbon in their wood as they grow. Less carbon dioxide in the air means less warming, and so fewer extreme heatwaves and downpours. Ladywell has more tree cover to do this than London on average: a quarter of the ward lies under tree canopy, against about a fifth. Counting grass, gardens and shrubs too, almost half the ward is green. Its trees take up only a small share of what residents emit, though, so keeping and planting them helps alongside cutting emissions, but can't replace it.",
         'biodiversity_support': "London's first Local Nature Recovery Strategy marks about a quarter (26.5%) of Ladywell's land as a place where nature could recover, more than across Lewisham (19.5%). Most of it is parks and open spaces, with woodland, meadow, floodplain and river habitat also identified. Recovering them would do more than help wildlife: healthy habitats cool the city, reduce flooding, help clean the air and support people's health. Planning decisions must take the strategy into account, and it is meant to steer money for nature towards these places.",
         'energy_harvesting': "Lewisham could get more out of its own energy and waste. It uses less energy per resident than London, about 10.1 megawatt-hours a year, but mostly because it has few workplaces: its homes use about as much. The borough has less solar power per household than London. Only 27.2% of household waste is recycled, and food scraps from many flats are still burned with other rubbish. Generating more power locally would do more than supply electricity: it can lower school bills, ease pressure on the national grid and, where communities own it, keep income in the area. For recycling, much depends on flats, where many residents live and recycling is harder. The council's main answer is extending food waste collections to them.",
@@ -681,30 +681,38 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
         }
 
         // Water-specific explanations
+        // Water (local social): what water means for people - cost, safety, pipes and sewers
+        if (baseName === '% of households in water poverty') {
+            return `One in ten households in Thames Water's area, which covers Lewisham, spent more than 5% of their income after housing costs on water in 2024/25. That is the usual definition of water poverty. Across England and Wales the share was 6.8%. Households in water poverty in the area typically paid about £490 a year more than the 5% level. Nationally, single parents, single adults of working age and people from ethnic minority communities are more likely to be affected. Thames Water's typical bill then rose by 31% in April 2025. Water companies in England promised to end water poverty by 2030, but the Consumer Council for Water says that promise now looks unlikely to be kept.`;
+        }
+
+        if (baseName === '% of customers with a discounted water bill') {
+            return `About 9% of Thames Water's customers, or 563,000 homes, had a discounted bill in 2025/26, twice the share four years earlier. The average across England and Wales is 7.3%. The scheme, WaterHelp, is for households whose water bill takes more than 5% of their net income, and it cut bills by about £270 on average. Most people have to apply, but since 2025 a scheme covering Lewisham and 16 other boroughs has signed up some households behind on their bills automatically.`;
+        }
+
+        if (baseName === '% of drinking water tests meeting legal standards') {
+            return `Thames Water's supply passed 99.97% of its legal tests in 2025, the same as the rate across England. Samples are taken at treatment works, storage reservoirs and customers' taps, and checked for bacteria, metals and other substances that can make people ill. Of the 138 tests that failed, about half found bacteria at a tap. Across England, most failures of that kind are traced to the building's own plumbing. Another 13 found too much lead, which can dissolve into water from old pipes. Homes built before 1970 may still have lead pipes. Reducing lead matters most during pregnancy and for young children. If you have lead pipes, running the kitchen tap for two minutes in the morning helps.`;
+        }
+
+        if (baseName === 'Water leakage (% of total supply)') {
+            return `More than a fifth of the water Thames Water puts into its pipes leaks out before it reaches a tap, the highest share of any water company in England. That is about 137 litres a day for every property. Old pipes make it worse: 40% of the company's assets are over 100 years old, and ageing pipes are more likely to burst when dry soil shifts or temperatures change quickly. Every litre lost has to be replaced from rivers or the ground. Water companies have promised to halve leakage by 2050 from its 2017/18 level. Thames Water's has fallen by about 18% so far. It plans to replace 550 km of water mains between 2025 and 2030.`;
+        }
+
+        if (baseName === 'Sewage floods inside buildings, Thames Water area') {
+            return `Sewage came up inside homes and other buildings 894 times across Thames Water's area in 2025/26, about a fifth fewer than the year before and slightly better than the regulator's target for the company. Nine in ten of these floods were caused by a blocked sewer, which is why the company asks people not to put wipes or fat down toilets and sinks. Sewers can also overflow in heavy rain when they carry rainwater as well as waste, as some of Lewisham's do. People who have been flooded describe anxiety, sleepless nights and losing their home insurance, especially when it happens more than once.`;
+        }
+
+        // Water provisioning (local ecological): the river, its catchment and how much is taken
         if (baseName === '% of properties in areas at long-term flood risk') {
             return `About a third (32%) of Ladywell's homes and businesses are in areas at risk of flooding, against about 28% across Lewisham. About 11% are in areas at high risk, nearly twice Lewisham's 6%. High risk means at least a 1 in 30 chance of flooding each year. River flooding accounts for most of that gap. Heavy rain is the more widespread risk, because roofs and roads shed water faster than drains can take it. Rain gardens and green roofs slow it down. A flood can harm people long after the water has gone: in an English study, a fifth of those flooded at home had probable depression a year later. Climate change is expected to put more homes at risk.`;
         }
 
-        if (baseName === 'Per capita water consumption (litres/day)') {
-            return `Per capita consumption measures the average litres of water each person uses per day across Thames Water's supply area, which includes Lewisham. Use spiked during the pandemic, then eased back before ticking up again in the latest year, leaving little net progress since the 2019/20 baseline. The Environment Act 2021 target - 122 litres by 2038, 110 by 2050 - responds to a growing supply-demand gap from climate change, population growth, and unsustainable abstraction from rivers and aquifers. Demand reduction is the fastest, cheapest of the three levers used, alongside leakage and new supply, and Thames Water's approved resource plan commits to meeting the same 110-litre target.`;
-        }
-
-        // Water provisioning (local ecological) copies these two indicators from the social water
-        // dimension; its page gets its own text, written to the current spec.
-        if (firstIndicator && firstIndicator.dimension === 'water_provisioning' && baseName === 'Areas of water stress') {
+        if (baseName === 'Areas of water stress') {
             return `Thames Water's supply area, which includes Lewisham, is classed as seriously water-stressed, meaning demand for water is high compared with the amount available. The government gave it this rating, on Environment Agency advice, in 2013 and again in 2021. The rating lets Thames Water consider making water meters compulsory, and its 2024 plan forecasts a shortfall in parts of its area by 2050 unless it cuts leakage and demand and builds new supply, including a reservoir and a water recycling scheme.`;
         }
 
-        if (firstIndicator && firstIndicator.dimension === 'water_provisioning' && baseName === 'Per capita water consumption (litres/day)') {
-            return `Each person in Thames Water's area, which includes Lewisham, used about 139 litres of water a day at home in 2025/26, above the national target of 122 litres by 2038. Use has fallen only a little since 2019/20. The longer-term target is 110 litres by 2050. The target responds to a growing gap between supply and demand, driven by climate change, a rising population and too much water taken from rivers and aquifers. Using less is often quicker and cheaper than building new supply, and Thames Water's approved plan commits to the 110-litre target.`;
-        }
-
-        if (baseName === 'Areas of water stress') {
-            return `This records a one-off regulatory classification, not a measurement that moves year to year: whether a water company's area has enough water resource, relative to expected demand, to avoid regular restrictions during a drought. Thames Water - which supplies Lewisham - was designated "seriously water stressed" when the Environment Agency first ran this assessment in 2013, and remained so when it repeated the exercise in 2021. The designation underpins Thames Water's ability to introduce compulsory water metering and its 2024 Water Resources Management Plan, which forecasts a supply deficit in parts of its area by 2050 without further leakage reduction, demand reduction, and new supply projects including a reservoir and a water recycling scheme.`;
-        }
-
-        if (baseName === 'Water leakage (% of total supply)') {
-            return `Leakage is the share of water Thames Water puts into its network that's lost to bursts and background leaks before reaching a customer's tap. It sat close to a third of supply in the mid-2000s and has fallen fairly steadily since, to just over a fifth more recently. The water industry committed in 2018 to halve total leakage by volume from 2017/18 levels by 2050, a target folded into the Environment Agency's National Framework for Water Resources - the same framework behind the per capita consumption target above.`;
+        if (baseName === 'Water used per household (litres a day)') {
+            return `The average household in Thames Water's area, which includes Lewisham, used about 379 litres of water a day in 2025/26. With 2.7 people in a typical home, that is about 139 litres each, above the national target of 122 litres by 2038. Household use is only about 3% lower than in 2019/20. People with a water meter use about 127 litres a day, against 160 for those without. This water comes from rivers and aquifers, the natural stores of water underground, so using less leaves more for wildlife and makes shortages less likely as the climate changes and the population grows.`;
         }
 
         // Mobility-specific explanations
@@ -843,14 +851,12 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
             return `The Mayor's Office for Policing and Crime surveys about 600 residents in every London borough each year. One question asks whether the Metropolitan Police is an organisation they can trust. In the year to March 2026, 60% of Lewisham respondents said yes, against 71% across London. On confidence the borough is level with the capital: 45% think police do a good job in their local area, the same as London. MOPAC publishes the survey by borough, not ward, so there is no Ladywell figure.`;
         }
 
-        // Local ecological: water provisioning (November 2026). Areas of water stress and per
-        // capita consumption reuse the social water dimension's text above.
         if (baseName === 'River water body status (Ravensbourne, Catford to Deptford)') {
             return `In 2025 the Environment Agency rated the Ravensbourne between Catford and Deptford, the stretch through Ladywell Fields, as moderate on a five-step scale from high to bad: short of the good status it aims for by 2027, an aim its current plan rates as low confidence. Its fish were rated bad when last assessed, in 2016, and phosphate, a nutrient that feeds algae, is rated poor. The Agency's listed reasons include barriers that block fish, sewage discharges, leaking sewers and household drains wrongly connected to the river. The river is classed as heavily modified, reshaped by flood protection and urban development. It has been rated moderate in every assessment since 2014.`;
         }
 
         if (baseName === '% of land not covered by vegetation (proxy for impervious surface)') {
-            return `Just over half of Ladywell's land, 53.4%, has no plant cover: roofs, roads, pavements, car parks and other hard surfaces, plus any bare ground or open water. That is less than Lewisham's 60.9% but more than London's 48.3%. Thames21, which is restoring the river in Ladywell Fields, says runoff from urban areas continues to affect the Ravensbourne's water quality, and the Environment Agency lists urban development, which has physically altered the river, among the reasons it falls short of good status.`;
+            return `Just over half of Ladywell's land, 53.4%, has no plant cover: roofs, roads, pavements, car parks and other hard surfaces, plus any bare ground or open water. That is less than Lewisham's 60.9% but more than London's 48.3%. Rain can't soak into hard surfaces, so it rushes into drains and raises the risk of flooding. Thames21, which is restoring the river in Ladywell Fields, says runoff from urban areas continues to affect the Ravensbourne's water quality, and the Environment Agency lists urban development, which has physically altered the river, among the reasons it falls short of good status.`;
         }
 
         // Local ecological: carbon sequestration and air quality (shared canopy indicator)
@@ -954,8 +960,47 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
     function getCouncilContext(dimensionName) {
         function ecoLocalContext(dimensionName) {
         if (dimensionName === 'water_provisioning') {
-            // Same Thames Water plan card as the social water dimension
-            return [getCouncilContext('water')[0]];
+            return [
+                {
+                    title: 'Thames Water Resources Management Plan 2024 (WRMP24)',
+                    year: '2024',
+                    url: 'https://www.thameswater.co.uk/news/2024/oct/thames-water-publishes-its-water-resources-management-plan',
+                    summary: `<p>Thames Water forecasts it will need an extra one billion litres of water a day for its customers by 2050, and that several of its supply zones would run into deficit under severe drought conditions without further action. Its October 2024 plan, approved by government, sets out three strands:</p>
+                    <ul>
+                        <li><strong>Cutting leakage</strong> - continuing to drive down losses from the distribution network, building on the reduction already achieved since the mid-2000s.</li>
+                        <li><strong>Reducing demand</strong> - bringing average consumption down to 110 litres per person per day by 2050, matching the government's national target.</li>
+                        <li><strong>New supply</strong> - a new reservoir for the South East and a water recycling project in West London, to close the gap leakage and demand reduction alone can't cover.</li>
+                    </ul>
+                    <p>Leakage and demand reduction together account for roughly four-fifths of the plan's contribution to closing the supply-demand gap.</p>`
+                },
+                {
+                    title: 'Lewisham Local Plan 2020-2040: flooding, drainage and saving water (Policies SD7, SD8 and SD10)',
+                    year: 'Adopted July 2025',
+                    sources: [
+                        { name: 'Lewisham Local Plan, adopted July 2025 (plain-text version, copy hosted by a planning news publisher)', url: 'https://cached.offlinehbpl.hbpl.co.uk/NewsAttachments/RLP/LocalPlanfinalWordcopyforadoption_150725_final.pdf' },
+                        { name: 'Adopted Lewisham Local Plan 2020-2040 - planning.data.gov.uk record', url: 'https://www.planning.data.gov.uk/entity/3801532' }
+                    ],
+                    summary: `<p>Building over open ground sends more rain into drains and rivers, and climate change is making downpours heavier. The council has identified nine parts of the borough that are especially prone to flooding from heavy rain. Its Local Plan, which sets planning rules until 2040, tells developers to:</p>
+                    <ul>
+                        <li><strong>Avoid flood-prone land</strong> - building should go first to the places least likely to flood, and must not raise the risk elsewhere.</li>
+                        <li><strong>Copy natural drainage</strong> - wherever feasible, rain should leave a site no faster than it would from open ground, using features such as ponds and planting to hold it back.</li>
+                        <li><strong>Limit paving</strong> - new hard surfaces, including on front gardens and driveways, will be refused unless they can't be avoided.</li>
+                        <li><strong>Save water</strong> - new homes must be designed to use no more than 110 litres per person a day.</li>
+                    </ul>
+                    <p>Slowing the rain down makes sudden floods in the streets less likely. The rules cover new building, not existing streets and homes.</p>`
+                },
+                {
+                    title: 'Global research on rain and rivers: lessons from Melbourne',
+                    summary: `<p>Holding rain back where it falls can make a city river cleaner. A 19-year experiment on streams in the outskirts of Melbourne, Australia, put this to the test. Almost 1,000 rain gardens, tanks and other measures were built on public and private land, to soak rain into the ground or store it for use.</p>
+                    <p>In dry weather, where enough of the runoff had been dealt with, phosphorus and summer temperatures fell to the levels of the healthier streams used for comparison. Phosphorus is also a problem in the Ravensbourne, where it feeds algae.</p>
+                    <p>The project also shows how much it takes. The benefits shrank after heavy rain, and early results for wildlife were mixed: one stream improved and the other changed little. The researchers say full recovery of water quality would mean catching the runoff from nearly every hard surface. Piping stored rain to toilets and hot water makes use of it all year, not just when gardens need watering.</p>`,
+                    sources: [
+                        { name: 'Dispersed urban-stormwater control improved stream water quality in a catchment-scale experiment - Walsh and others, Water Resources Research (2022)', url: 'https://doi.org/10.1029/2022WR032041' },
+                        { name: 'Restoring the health of urban streams through stormwater management - Hatt and others, Australian Stream Management Conference (2026)', url: 'https://12asm.p.asnevents.com.au/days/2026-09-07/abstract/138306' },
+                        { name: 'Little Stringybark Creek and the health of urban waterways - Rainwater Harvesting Association (2020)', url: 'https://rha.org.au/little-stringybark-creek-and-the-health-of-urban-waterways-snapshot/' }
+                    ]
+                }
+            ];
         }
 
         if (dimensionName === 'carbon_sequestration') {
@@ -1142,23 +1187,8 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
         }
 
         // Local ecological dimensions (November 2026): local plan cards, then a global
-        // research card for every dimension that opens with why the ecosystem service matters.
+        // research card for each dimension (water provisioning has its own above) that opens with why the ecosystem service matters.
         const ECO_RESEARCH = {
-            water_provisioning: {
-                title: 'Perspectives from wider river research',
-                sources: [
-                    { name: 'New data to drive action to improve England\'s rivers and lakes - Environment Agency (August 2026)', url: 'https://www.gov.uk/government/news/new-data-to-drive-action-to-improve-englands-rivers-and-lakes' },
-                    { name: 'State of the water environment indicator B3: supporting evidence - Environment Agency (May 2025)', url: 'https://www.gov.uk/government/publications/state-of-the-water-environment-indicator-b3-supporting-evidence/state-of-the-water-environment-indicator-b3-supporting-evidence' }
-                ],
-                summary: `<p>A river's health reflects how the land around it uses and drains water. Only 14.3% of England's surface waters reached good ecological status in the Environment Agency's 2025 classification. Its earlier evidence names what holds them back:</p>
-                    <ul>
-                        <li><strong>Farming</strong> - it affects 45% of water bodies.</li>
-                        <li><strong>Sewage and wastewater</strong> - the water industry affects 44%.</li>
-                        <li><strong>Towns, cities and transport</strong> - these affect 18%.</li>
-                        <li><strong>Reshaped rivers</strong> - many lowland rivers have been straightened, dredged or enclosed in culverts, to drain farmland, reduce flood risk and make space for homes and roads.</li>
-                    </ul>
-                    <p>The Ravensbourne's shortfall from good status is shared by most English waters.</p>`
-            },
             carbon_sequestration: {
                 title: 'Perspectives from global urban forest research',
                 sources: [
@@ -1233,6 +1263,9 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                     <p>It made no difference whether the time came in one long visit or several short ones, and the pattern held for older adults and people with long-term health conditions.</p>`
             }
         };
+        if (dimensionName === 'water_provisioning') {
+            return ecoLocalContext(dimensionName);
+        }
         if (ECO_RESEARCH[dimensionName]) {
             return [...(ecoLocalContext(dimensionName) || []), ECO_RESEARCH[dimensionName]];
         }
@@ -1364,46 +1397,46 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
             ];
         }
 
-        // Water dimension council context - 2 documents: Thames Water's own Water
-        // Resources Management Plan covers consumption/target and the water-stress driver
-        // behind it; the London Plan's water efficiency policy covers the planning-level
-        // response Lewisham (as local planning authority) actually applies.
+        // Water dimension council context - automatic discounts, Local Plan SD10 and
+        // affordability research. Water resources and flooding are on water_provisioning.
         if (dimensionName === 'water') {
             return [
                 {
-                    title: 'Thames Water Resources Management Plan 2024 (WRMP24)',
-                    year: '2024',
-                    url: 'https://www.thameswater.co.uk/news/2024/oct/thames-water-publishes-its-water-resources-management-plan',
-                    summary: `<p>Thames Water forecasts it will need an extra one billion litres of water a day for its customers by 2050, and that several of its supply zones would run into deficit under severe drought conditions without further action. Its October 2024 plan, approved by government, sets out three strands:</p>
+                    title: 'Automatic water bill discounts in Lewisham',
+                    year: '2025',
+                    url: 'https://www.thameswater.co.uk/news/2025/sep/thames-water-launches-scheme-automatically-to-cut-water-bills-for-low-income-households-across-london',
+                    summary: `<p>Help with water bills usually has to be applied for, so people who don't know about it or can't manage the form miss out. In 2025 Thames Water, 17 London councils including Lewisham, and the data company Policy in Practice began signing people up automatically:</p>
                     <ul>
-                        <li><strong>Cutting leakage</strong> - continuing to drive down losses from the distribution network, building on the reduction already achieved since the mid-2000s.</li>
-                        <li><strong>Reducing demand</strong> - bringing average consumption down to 110 litres per person per day by 2050, matching the government's national target.</li>
-                        <li><strong>New supply</strong> - a new reservoir for the South East and a water recycling project in West London, to close the gap leakage and demand reduction alone can't cover.</li>
+                        <li><strong>Finding people</strong> - council and benefits records show which households behind on their water bills are on a low enough income to qualify.</li>
+                        <li><strong>Cutting bills</strong> - most are put on WaterHelp, for homes whose bill takes more than 5% of their net income.</li>
+                        <li><strong>Other support</strong> - some qualify instead for WaterSure, which caps bills for metered homes on certain benefits with a medical need or three or more children, or for up to £700 of extra help.</li>
                     </ul>
-                    <p>Leakage and demand reduction together account for roughly four-fifths of the plan's contribution to closing the supply-demand gap.</p>`
+                    <p>About 33,000 households across the 17 boroughs were expected to save more than £300 a year on average. The scheme looks for people already in arrears, so anyone struggling but up to date with their bills still needs to apply.</p>`
                 },
                 {
-                    title: "The London Plan — Policy SI5 (Water infrastructure)",
-                    year: '2021',
-                    url: 'https://www.london.gov.uk/programmes-strategies/planning/london-plan/the-london-plan-2021-online/chapter-9-sustainable-infrastructure',
-                    summary: `<p>Thames Water's area is seriously water-stressed, so the London Plan sets rules to save water in Policy SI5:</p>
-                    <ul>
-                        <li><strong>New homes</strong> - they must be designed to use no more than 105 litres of mains water per person per day, or 110 including a small allowance.</li>
-                        <li><strong>Other large buildings</strong> - major non-residential schemes must meet the "excellent" water standard of BREEAM, a rating for sustainable buildings.</li>
-                        <li><strong>Fittings</strong> - smart meters, water-saving fittings and retrofit measures are also expected.</li>
-                    </ul>
-                    <p>Lewisham Council applies these rules when it approves development. The Mayor of London also presses water companies to cut leaks and demand, through the London Environment Strategy.</p>`
-                },
-                {
-                    title: 'Perspectives from global water research',
-                    summary: `<p>Pressure on water is rising worldwide, but how much leaks away depends partly on investment. Climate change is shifting when and how much rain falls, while growing populations, farms and industry all draw more.</p>
-                    <p>Stress depends on demand as well as rain. The World Resources Institute measures it by comparing how much water is taken with how much is naturally replaced. That is why South East England, with many people and high demand, counts as more stressed than some drier but emptier places.</p>
-                    <p>Leaks are one part that can be fixed. The UK loses around 20% of its treated water through leaking pipes. Tokyo had cut its losses to about 2% by 2013, by steadily replacing pipes and finding leaks early.</p>`,
+                    title: 'Lewisham Local Plan 2020-2040: water supply and sewers (Policy SD10)',
+                    year: 'Adopted July 2025',
                     sources: [
-                        { name: 'Aqueduct 4.0 - Updated Decision-Relevant Global Water Risk Indicators - World Resources Institute', url: 'https://www.wri.org/research/aqueduct-40-updated-decision-relevant-global-water-risk-indicators' },
-                        { name: '25 Countries, Housing One-Quarter of the Population, Face Extremely High Water Stress - World Resources Institute', url: 'https://www.wri.org/insights/highest-water-stressed-countries' },
-                        { name: 'Leakage - Water UK', url: 'https://www.water.org.uk/water-supply/leakage' },
-                        { name: "The Secret to Tokyo's Low Water Leakage Rate - Outokumpu", url: 'https://www.outokumpu.com/en/expertise/2021/the-secret-to-tokyos-low-water-leakage-rate' }
+                        { name: 'Lewisham Local Plan, adopted July 2025 (plain-text version, copy hosted by a planning news publisher)', url: 'https://cached.offlinehbpl.hbpl.co.uk/NewsAttachments/RLP/LocalPlanfinalWordcopyforadoption_150725_final.pdf' },
+                        { name: 'Adopted Lewisham Local Plan 2020-2040 - planning.data.gov.uk record', url: 'https://www.planning.data.gov.uk/entity/3801532' }
+                    ],
+                    summary: `<p>New homes add to the demand on water pipes and sewers. Lewisham has some sewers that carry only waste and others that carry rain as well, and either kind can flood when too much rain gets in. The council's Local Plan, which sets planning rules until 2040, tells developers to:</p>
+                    <ul>
+                        <li><strong>Show there is room</strong> - water pipes and sewers must be able to cope with the new development, or be upgraded before anyone moves in.</li>
+                        <li><strong>Keep rain out of waste sewers</strong> - rainwater must not drain into them, because the plan calls this the major contributor to sewer flooding.</li>
+                        <li><strong>Correct wrong connections</strong> - rain and waste pipes should be kept separate, including by fixing pipes joined to the wrong sewer.</li>
+                    </ul>
+                    <p>The rules only apply when something is built. Repairing and replacing existing pipes is up to Thames Water, whose investment plans the council says are too short-term to show everything the borough will need.</p>`
+                },
+                {
+                    title: 'Global research on affordable water',
+                    summary: `<p>A discount on water bills only protects people if it reaches them. When it doesn't, the cost falls on other basics. In Boston and nearby Chelsea in the United States, researchers interviewed people on low incomes who were struggling with water bills. Many had cut back on food, and some had skipped medicines or doctor's visits.</p>
+                    <p>Philadelphia shows how hard it is to reach people. Since 2017 it has limited water bills to a small share of income for households who apply. Despite heavy advertising, an analysis found that only about 28% of those eligible were enrolled. It blamed the effort of applying and staying on the scheme. Other customers' bills went up to pay for it, so it found that more people on low incomes lost out than gained.</p>
+                    <p>Automatic sign-up, as in Lewisham, removes the form. The Consumer Council for Water also wants one national discount for England and Wales, so that help no longer depends on which company supplies your home.</p>`,
+                    sources: [
+                        { name: 'The high health risks of unaffordable water - Sarango, Senier and Harlan, PLOS Water (2023)', url: 'https://doi.org/10.1371/journal.pwat.0000077' },
+                        { name: 'TAP Dance: lessons from six years of income-based water assistance in Philadelphia - Manny Teodoro (2023)', url: 'https://mannyteodoro.com/tap-dance-%f0%9f%92%bb/' },
+                        { name: '380,000 more households turn to social tariffs - Consumer Council for Water (November 2026)', url: 'https://www.ccw.org.uk/news/380000-more-households-turn-to-social-tariffs-to-ease-water-bill-pressures/' }
                     ]
                 }
             ];
@@ -1846,7 +1879,16 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                     text: `Thames21's restoration of the Ravensbourne in Ladywell Fields, naturalising its banks and waterside planting, involves local people through volunteer days for practical river work, training and citizen-science monitoring.`,
                     url: 'https://www.thames21.org.uk/improving-rivers/restoring-the-river-ravensbourne-in-ladywell-fields/'
                 },
-                getWaysToGetInvolved('water')[2]
+                {
+                    action: 'Join the 3 Rivers Clean Up on the Ravensbourne',
+                    text: `A yearly three-week volunteer campaign clearing rubbish and invasive plants from the Ravensbourne, which runs through Ladywell Fields, and the Pool and Quaggy. Dates are on its website.`,
+                    url: 'https://3riverscleanup.co.uk/'
+                },
+                {
+                    action: 'Join Quaggy Waterways Action Group',
+                    text: `A long-running South East London volunteer group that looks after the River Quaggy, which joins the Ravensbourne in Lewisham. It runs clean-ups and campaigns for a more natural river.`,
+                    url: 'https://qwag.org.uk/about-us/join-qwag/'
+                }
             ];
         }
 
@@ -2003,19 +2045,19 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
         if (dimensionName === 'water') {
             return [
                 {
-                    action: 'Join the 3 Rivers Clean Up on the Ravensbourne',
-                    text: `An annual three-week volunteer campaign clearing rubbish and invasive species from the Ravensbourne, Pool and Quaggy - the river that runs straight through Ladywell Fields. Check the website for this year's dates.`,
-                    url: 'https://3riverscleanup.co.uk/'
+                    action: 'Check if you can get a cheaper water bill',
+                    text: `If your water bill takes more than 5% of your household's net income, Thames Water's WaterHelp scheme may cut it. Apply online or by phone.`,
+                    url: 'https://www.thameswater.co.uk/help/account-and-billing/financial-support/waterhelp'
                 },
                 {
-                    action: 'Join Quaggy Waterways Action Group',
-                    text: `A long-running South East London volunteer group restoring local rivers, including coordinating work on the Ravensbourne catchment - one Lee Green clean-up alone removed over 200 bags of rubbish and medical waste.`,
-                    url: 'https://qwag.org.uk/about-us/join-qwag/'
+                    action: 'Report a leak in the street',
+                    text: `Thames Water repairs the public pipes under roads and pavements. Report any you see leaking on its website, which also explains who fixes leaks at home.`,
+                    url: 'https://www.thameswater.co.uk/help/emergencies/leaks'
                 },
                 {
-                    action: 'Book a free Thames Water home visit',
-                    text: `Thames Water - Lewisham's supplier, in an area classed as seriously water-stressed - fits free water-saving devices to taps, showers and toilets; high-usage households typically save around 100 litres a day.`,
-                    url: 'https://www.thameswater.co.uk/help/water-saving/smarter-home-visits'
+                    action: 'Get free help with a water complaint',
+                    text: `If Thames Water doesn't resolve a problem with your bill, supply or sewers, the independent Consumer Council for Water can review it for free, once you've complained to the company.`,
+                    url: 'https://www.ccw.org.uk/make-a-complaint/'
                 }
             ];
         }

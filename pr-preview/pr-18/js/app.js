@@ -456,14 +456,16 @@ function renderBreakdownChart(indicator) {
     const plotW = width - margin.left - margin.right;
     const plotH = height - margin.top - margin.bottom;
     const totals = periods.map((_, i) => parts.reduce((sum, p) => sum + p.values[i], 0));
-    const yMax = Math.ceil(Math.max(...totals));
+    const highest = Math.max(...totals);
+    const tickStep = highest > 12 ? 10 : 1;
+    const yMax = Math.ceil(highest / tickStep) * tickStep;
     const y = v => margin.top + plotH - (v / yMax) * plotH;
     const slot = plotW / periods.length;
     const barW = Math.min(32, slot * 0.7);
     const baseline = height - margin.bottom;
 
     let svg = '';
-    for (let tick = 0; tick <= yMax; tick++) {
+    for (let tick = 0; tick <= yMax; tick += tickStep) {
         svg += `<line x1="${margin.left}" y1="${y(tick)}" x2="${width - margin.right}" y2="${y(tick)}" stroke="${tick === 0 ? '#999' : '#DDD3BE'}" stroke-width="1"/>
             <text x="${margin.left - 10}" y="${y(tick) + 4}" text-anchor="end" font-size="10px" fill="#666">${tick}</text>`;
     }
@@ -477,11 +479,11 @@ function renderBreakdownChart(indicator) {
             // 1.5px gap between segments so neighbours read apart without relying on colour
             return `<rect x="${x}" y="${top}" width="${barW}" height="${Math.max(h - 1.5, 1)}" fill="${BREAKDOWN_COLORS[k]}"/>`;
         }).join('');
-        const rows = parts.map(p => `${p.label}: ${p.values[i].toFixed(2)} ${unit}`).reverse().join('|');
+        const rows = parts.map(p => `${p.label}: ${p.values[i].toFixed(tickStep > 1 ? 1 : 2)} ${unit}`).reverse().join('|');
         svg += `<g class="mark-tip" tabindex="0" role="img" aria-label="${period}. ${rows.replace(/\|/g, ', ')}" data-tip-title="${period}" data-tip-rows="${rows}">
                 <rect x="${margin.left + slot * i}" y="${margin.top}" width="${slot}" height="${plotH}" fill="transparent"/>${bars}
             </g>`;
-        if (i % 2 === 0 || i === periods.length - 1) {
+        if (periods.length <= 6 || i % 2 === 0 || i === periods.length - 1) {
             svg += `<text x="${x + barW / 2}" y="${baseline + 20}" text-anchor="middle" font-size="10px" fill="#666">${period}</text>`;
         }
     });
@@ -604,7 +606,7 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
         'water_provisioning': "Ladywell draws on a strained water supply: Thames Water's area is classed as seriously water-stressed, and each person uses about 139 litres a day, above the national target of 122 litres by 2038. The ward's own river, the Ravensbourne, is rated moderate, short of good, with sewage discharges, household drains wrongly connected to it and flood defences that block fish among the reasons. Just over half of Ladywell's land is roofs, roads and other surfaces without plants, and runoff from urban areas adds to the river's pollution.",
         'carbon_sequestration': "Ladywell has more tree cover than London on average: a quarter of the ward lies under tree canopy, against about a fifth across both Lewisham and London. Counting grass, gardens and shrubs too, almost half the ward (46.6%) is green, a little less than London's 51.7%. Trees and plants take carbon dioxide from the air and store it as they grow, and many of the borough's trees grow in private gardens, where the council has limited control.",
         'biodiversity_support': "London's first Local Nature Recovery Strategy marks about a quarter (26.5%) of Ladywell's land as a place where nature could recover, more than across Lewisham (19.5%). Most of it is parks and open spaces, with woodland, lowland meadow, floodplain and river habitat also identified. The map gives these places weight: planning decisions must take the strategy into account, and it is meant to steer money for nature towards them.",
-        'energy_harvesting': "Energy used in Lewisham works out at about 10.1 megawatt-hours per resident a year, less than London's 14.0, mainly because it has fewer workplaces for its size; home use per resident is close to London's. Very little energy is harvested locally: solar panels in the borough generated the equivalent of 1.1% of its electricity use in 2024. Household recycling reached 27.2% in 2024/25, missing the council's 40% target; its recycling plan says recycling is harder in flats, and the borough has a high proportion of them.",
+        'energy_harvesting': "Energy used in Lewisham works out at about 10.1 megawatt-hours per resident a year, less than London's 14.0, mainly because it has fewer workplaces for its size; home use per resident is close to London's. Lewisham's renewable sites could generate 46 megawatts of electricity at full output, but about three-quarters of that is one plant that burns rubbish, not all of it renewable, and the borough has less solar per household than London. Making more power locally can cut the energy lost along the wires and keep income in the area when communities own it. Household recycling reached 27.2% in 2024/25, missing the council's 40% target; its recycling plan says recycling is harder in flats, and the borough has a high proportion of them.",
         'air_quality_regulation': "Across London, the Greater London Authority largely attributes nitrogen dioxide's fall from 2019 to 2022 to the Ultra Low Emission Zone's expansion to inner London and cleaner vehicles. Ladywell's modelled background nitrogen dioxide, away from the busiest roads, was 13.3 micrograms per cubic metre of air in 2025, well under the legal limit of 40 but still about a third above the World Health Organization's guideline of 10.",
         'temperature_regulation': "Lewisham's greenhouse gas emissions have more than halved since 2005, to about 2.1 tonnes per resident, below London's 3.0. The council's target is a carbon-neutral borough by 2030. Homes are the largest source, at 45%, and the biggest fall in the past decade came from landfill. Greenhouse gases drive climate change, and hotter summers can be deadly: heat was linked to an estimated 5,258 deaths in England in summer 2026. Three of Ladywell's seven neighbourhoods are among the most vulnerable in England to extreme heat. The biggest difference from the rest of the ward is their housing, scored on overcrowding, energy efficiency and private outdoor space. Parks and water close by lower the risk in most of the ward.",
         'wellbeing': "Almost every Ladywell household (99.8%) lives within a 15-minute walk of green or blue space, against 63.4% across Lewisham. Most can also reach a river, lake or large pond, but small green spaces right by home are rarer: only a quarter of households have one. Time in nature matters: people who spend at least two hours a week in nature are more likely to report good health and wellbeing.",
@@ -855,8 +857,8 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
             return `Lewisham used about 10.1 megawatt-hours of energy per resident in 2024, against 14.0 across London and 19.2 across England. Homes use about as much as London's; most of the gap is energy used by workplaces. Lewisham has few workplaces for its size: 0.44 jobs for every working-age resident, against London's 1.05. England's figure is higher mainly because transport and workplaces use more. The government puts London's low emissions per person down to its transport system, dense population and few large industrial sites. Lewisham's use per resident has fallen 18% since 2015, slightly more than London's and England's, both 16%. The United Nations' energy efficiency target can't be compared directly: it tracks energy used against economic output, not per person.`;
         }
 
-        if (baseName === '% of electricity use matched by solar generated in the borough') {
-            return `Solar panels in Lewisham generated the equivalent of 1.1% of the borough's electricity use in 2024, above London's 0.7%. The share has roughly tripled since 2015 as more panels went up and electricity use fell. This counts solar only: Lewisham also has a plant that makes electricity by burning waste, but government figures withhold its output. Across the UK, far more comes from renewables: 50.5% of all electricity generated in 2024, more than half of it from wind. There is no target for local solar. Nationally, the government wants at least 95% of Great Britain's electricity generation to come from clean sources, mainly renewables and nuclear, by 2030.`;
+        if (baseName === 'Local renewable generation capacity (megawatts)') {
+            return `At full output, Lewisham's renewable sites could generate 46 megawatts (MW) in 2025. About three-quarters of that is one plant that burns rubbish; nationally, only around half of such waste counts as renewable. Solar panels are the other 11 MW. Solar has grown 62% since 2021, in line with London, but is smaller per household: 90 watts against 113. Making electricity near where it is used can cut the power lost as heat along the wires and delay grid upgrades. When communities own it, more of the income stays local. Local power adds to the national grid; across the UK, renewables made 52.1% of electricity in 2025. Lewisham has no capacity target, but the government's Local Power Plan aims to support over 1,000 council and community projects by 2030.`;
         }
 
         if (baseName === 'Household recycling and composting rate') {
@@ -963,6 +965,14 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                     { name: 'Lewisham Reduction and Recycling Plan - London Datastore (plan and annual updates)', url: 'https://data.london.gov.uk/dataset/lewisham-reduction-and-recycling-plan-ex4rm' }
                 ],
                 summary: `<p>Lewisham's Reduction and Recycling Plan, drawn up for the Mayor of London, covered April 2023 to March 2025. It says recycling is harder for residents in flats, and that Lewisham has a high proportion of flats. It aimed to raise household recycling from 27% to 40% by 2024/25, and to cut leftover rubbish per household by about a fifth. Its main action was extending separate food waste collections, already offered on kerbside rounds, to estates, then other flats, then flats above shops, to divert food waste from incineration. The council's November 2025 update reported that 30% of flats on communal collections had a food waste collection in 2023/24, and planned to reach all of them by April 2026. In 2024/25 the recycling rate reached 27.2% and leftover rubbish 502 kg per household, so both targets were missed.</p>`
+            }, {
+                title: 'Local Power Plan: community-owned clean energy',
+                year: 'February 2026',
+                sources: [
+                    { name: 'Local Power Plan - UK government and Great British Energy (February 2026)', url: 'https://www.gov.uk/government/publications/local-power-plan/local-power-plan-accessible-webpage' },
+                    { name: 'Great British Energy founding statement (July 2024)', url: 'https://www.gov.uk/government/publications/introducing-great-british-energy/great-british-energy-founding-statement' }
+                ],
+                summary: `<p>The Local Power Plan wants every community in the UK to have the chance to own a local energy project by 2030. Great British Energy, the publicly owned energy company, is putting in up to £1 billion through grants, loans and expert help, aiming to support over 1,000 council and community projects. The plan argues that ownership matters: solar panels on a library, school or leisure centre cut its bills, and community groups can spend their profits on local priorities such as fuel poverty. It also says that generating, storing and using energy locally can ease pressure when demand is high. Projects have been held back by a lack of funding and expertise, and by difficulty connecting to the grid, so the plan promises help with all three. When the government launched Great British Energy in 2024, it said the plan would develop up to 8 gigawatts of power, but the final version sets a number of projects instead.</p>`
             }];
         }
 

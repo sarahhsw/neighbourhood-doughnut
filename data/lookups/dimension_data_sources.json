@@ -313,7 +313,7 @@
     "indicator": "Overall poverty rate (after housing costs)",
     "source_url": "https://trustforlondon.org.uk/data/poverty-borough/",
     "granularity": null,
-    "notes": "Underlying source: DWP Households Below Average Income (HBAI), five-year pooled borough estimates by Trust for London (2020/21 excluded). Trend from earlier editions of the same chart, still live as CSVs at trustforlondon.org.uk/data/dataset/<id>/csv/ (638 = 2019/20, 926 = 2021/22, 1171 = 2022/23, 1354 = 2023/24). Poverty = household income below 60% of median, after housing costs. IMD 2025 findings used in this indicator's text come from MHCLG English Indices of Deprivation 2025 (File 7 LSOA data, File 10 local authority summaries)."
+    "notes": "Underlying source: DWP Households Below Average Income (HBAI), five-year pooled borough estimates by Trust for London (2020/21 excluded). 2024/25 is a four-year pool on DWP's new benefit-record method (dataset 1647), charted as an unjoined point (break). Trend from earlier editions of the same chart, still live as CSVs at trustforlondon.org.uk/data/dataset/<id>/csv/ (638 = 2019/20, 926 = 2021/22, 1171 = 2022/23, 1354 = 2023/24). Poverty = household income below 60% of median, after housing costs. IMD 2025 findings used in this indicator's text come from MHCLG English Indices of Deprivation 2025 (File 7 LSOA data, File 10 local authority summaries)."
   },
   {
     "lens": "local_social",
@@ -331,7 +331,7 @@
     "indicator": "% on out-of-work benefits",
     "source_url": "https://trustforlondon.org.uk/data/out-work-benefits-borough/",
     "granularity": null,
-    "notes": "Underlying source: DWP Benefit Combinations via Stat-Xplore, with ONS mid-year population estimates (working age 16-64). November snapshots from Trust for London datasets 1357 (2019, 2023) and 1614 (2020, 2024, 2025). Includes Incapacity Benefit, Income Support, JSA, Pension Credit and out-of-work Universal Credit - wider than the claimant count, which covers only those required to look for work."
+    "notes": "Underlying source: DWP Benefit Combinations via Stat-Xplore, with ONS mid-year population estimates (working age 16-64). November snapshots from Trust for London datasets 1357 (2019, 2023) and 1614 (2020, 2024, 2025); March 2026 from dataset 1648. Includes Incapacity Benefit, Income Support, JSA, Pension Credit and out-of-work Universal Credit - wider than the claimant count, which covers only those required to look for work."
   },
   {
     "lens": "local_social",

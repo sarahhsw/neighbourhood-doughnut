@@ -1627,23 +1627,23 @@
       },
       "indicator": "Overall poverty rate (after housing costs)",
       "threshold": {
-        "value": 26.0,
+        "value": 25.0,
         "unit": "%",
-        "description": "London average poverty rate"
+        "description": "London average poverty rate, 2024/25"
       },
       "snapshot": {
-        "value": 28.0,
+        "value": 27.0,
         "unit": "%",
-        "year": "2023/24",
-        "date": "Five-year pooled estimate, 2018/19-2023/24 (excluding 2020/21)"
+        "year": "2024/25",
+        "date": "Four-year pooled estimate, 2021/22-2024/25"
       },
       "status": "shortfall",
       "geography_of_data": "borough_inherited",
       "source": {
         "name": "Trust for London - Poverty rates by London borough",
         "url": "https://trustforlondon.org.uk/data/poverty-borough/",
-        "accessed": "2026-11-01",
-        "notes": "Share of people in households below 60% of median income after housing costs (AHC). Each point is a five-year pooled estimate from DWP's Households Below Average Income survey data, labelled by its final year (2020/21 excluded from pooled windows that span it, because of pandemic sample bias). Lewisham 2023/24: 28% (95% CI 22.1%-33.1%), London 26%, England 21%; Trust for London's own test finds Lewisham NOT significantly different from London (p=0.48) but significantly above England. Around two-thirds (66%) of people in poverty in Lewisham live in working families (same file, 'Proportion of people in poverty in working families'). Trend from earlier editions of the same chart, still live as CSVs: dataset 638 (2015/16-2019/20: Lewisham 35%, CI 26.3%-44.4%; no London figure in that file), 926 (2021/22: Lewisham 32%, London 27%), 1171 (2022/23: Lewisham 29%, London 26%), 1354 (2023/24). Windows overlap by four of five years, so the series is a rolling average, not independent annual readings. Trust for London's next borough update (2024/25) was due June 2026 but was not yet published when checked on 2026-11-01. IMD 2025 context used in the page text (IoD2025 File 7, LSOA21 codes from ONS LSOA21-to-ward 2024 best-fit lookup): Ladywell's 7 LSOAs are E01003273/74/75/76/78/79/91; E01003291 (Lewisham 041D) is IMD decile 2 and income and employment decile 1; the other six are IMD deciles 3-6. Lewisham is 46th most deprived of 296 local authorities on IMD 2025 rank of average rank (File 10)."
+        "accessed": "2026-12-29",
+        "notes": "2024/25: Lewisham 27%, London 25%, England 19%, from the published chart's own data (trustforlondon.org.uk/data/dataset/1647/settings/; the CSV download returned a server error on 29 December 2026, so no confidence interval could be read). Trust for London classes Lewisham as not significantly different from London but significantly different from England. It pools four years (2021/22-2024/25), all using benefit records linked by the government since the March 2026 release, which DWP calls a structural break, so its point is not joined to the earlier line. The working-families share is from the 2023/24 edition. Earlier editions: share of people in households below 60% of median income after housing costs (AHC). Each point is a five-year pooled estimate from DWP's Households Below Average Income survey data, labelled by its final year (2020/21 excluded from pooled windows that span it, because of pandemic sample bias). Lewisham 2023/24: 28% (95% CI 22.1%-33.1%), London 26%, England 21%; Trust for London's own test finds Lewisham NOT significantly different from London (p=0.48) but significantly above England. Around two-thirds (66%) of people in poverty in Lewisham live in working families (same file, 'Proportion of people in poverty in working families'). Trend from earlier editions of the same chart, still live as CSVs: dataset 638 (2015/16-2019/20: Lewisham 35%, CI 26.3%-44.4%; no London figure in that file), 926 (2021/22: Lewisham 32%, London 27%), 1171 (2022/23: Lewisham 29%, London 26%), 1354 (2023/24). Windows overlap by four of five years, so the series is a rolling average, not independent annual readings. IMD 2025 context used in the page text (IoD2025 File 7, LSOA21 codes from ONS LSOA21-to-ward 2024 best-fit lookup): Ladywell's 7 LSOAs are E01003273/74/75/76/78/79/91; E01003291 (Lewisham 041D) is IMD decile 2 and income and employment decile 1; the other six are IMD deciles 3-6. Lewisham is 46th most deprived of 296 local authorities on IMD 2025 rank of average rank (File 10)."
       },
       "confidence": "medium",
       "community_notes": [],
@@ -1669,6 +1669,12 @@
           "series": "Lewisham"
         },
         {
+          "period": "2024/25",
+          "value": 27.0,
+          "series": "Lewisham",
+          "break": true
+        },
+        {
           "period": "2021/22",
           "value": 27.0,
           "series": "London"
@@ -1682,6 +1688,12 @@
           "period": "2023/24",
           "value": 26.0,
           "series": "London"
+        },
+        {
+          "period": "2024/25",
+          "value": 25.0,
+          "series": "London",
+          "break": true
         }
       ]
     },
@@ -1842,14 +1854,14 @@
       },
       "indicator": "% on out-of-work benefits",
       "threshold": {
-        "value": 15.2,
+        "value": 15.4,
         "unit": "%",
-        "description": "London average, November 2025"
+        "description": "London average, March 2026"
       },
       "snapshot": {
-        "value": 17.7,
+        "value": 18.0,
         "unit": "%",
-        "year": "Nov 2025",
+        "year": "Mar 2026",
         "date": null
       },
       "status": "shortfall",
@@ -1857,8 +1869,8 @@
       "source": {
         "name": "Trust for London - People on out-of-work benefits, by London borough",
         "url": "https://trustforlondon.org.uk/data/out-work-benefits-borough/",
-        "accessed": "2026-11-01",
-        "notes": "% of residents aged 16-64 on out-of-work benefits: Incapacity Benefit (INCAP), Income Support, Jobseeker's Allowance, Pension Credit, out-of-work Universal Credit, and combinations (Trust for London chart note; underlying DWP Benefit Combinations via Stat-Xplore and ONS mid-year population estimates). November snapshots, each from the latest edition publishing that year: dataset 1357 (Nov 2019: Lewisham 10.5%, London 8.7%; Nov 2023: 15.4%, 13.0%) and dataset 1614 (Nov 2020: 16.8%, 14.5%; Nov 2024: 17.3%, 14.6%; Nov 2025: 17.7%, 15.2%). No Nov 2021/2022 % is published. Lewisham Nov 2025: 38,193 recipients, of which out-of-work UC 16.1% of working-age residents. 8th highest of 33 London areas (incl. City of London) in Nov 2025; Enfield highest 21.4%, Richmond lowest 8.0% (excl. City). The previous snapshot was labelled '2023' but 17.7%/15.2% is the November 2025 pair. For comparison, the Nomis claimant count (NM_162_1) for Lewisham in November 2025 was 14,545 - about two in five of the out-of-work total. The claimant count was shown as its own indicator until November 2026, when it was folded into this text at the user's request; Ladywell's ward rate was 6.5% in September 2026 (710 claimants), against Lewisham 6.8% and London 5.6%. Who isn't required to look for work on Universal Credit: Welfare Reform Act 2012 s19(2) (no work-related requirements for claimants with limited capability for work and work-related activity, or with regular and substantial caring responsibilities for a severely disabled person); gov.uk 'Universal Credit and your claimant commitment' (requirements removed if assessed as LCWRA, or caring at least 35 hours a week for someone getting a qualifying disability benefit)."
+        "accessed": "2026-12-29",
+        "notes": "March 2026: Lewisham 18.0%, seventh highest of 33, London 15.4%, from the published chart's own data (trustforlondon.org.uk/data/dataset/1648/settings/; the CSV download returned a server error on 29 December 2026). It uses mid-2025 population estimates; the same edition gives Lewisham 17.4% for February 2025. Claimant count: Lewisham 14,635 (6.8%) in March 2026; November 2026 Ladywell 690 (6.3%), Lewisham 6.6% (Nomis NM_162_1). Earlier points: % of residents aged 16-64 on out-of-work benefits: Incapacity Benefit (INCAP), Income Support, Jobseeker's Allowance, Pension Credit, out-of-work Universal Credit, and combinations (Trust for London chart note; underlying DWP Benefit Combinations via Stat-Xplore and ONS mid-year population estimates). November snapshots, each from the latest edition publishing that year: dataset 1357 (Nov 2019: Lewisham 10.5%, London 8.7%; Nov 2023: 15.4%, 13.0%) and dataset 1614 (Nov 2020: 16.8%, 14.5%; Nov 2024: 17.3%, 14.6%; Nov 2025: 17.7%, 15.2%). No Nov 2021/2022 % is published. Lewisham Nov 2025: 38,193 recipients, of which out-of-work UC 16.1% of working-age residents. 8th highest of 33 London areas (incl. City of London) in Nov 2025; Enfield highest 21.4%, Richmond lowest 8.0% (excl. City). The previous snapshot was labelled '2023' but 17.7%/15.2% is the November 2025 pair. For comparison, the Nomis claimant count (NM_162_1) for Lewisham in November 2025 was 14,545 - about two in five of the out-of-work total. The claimant count was shown as its own indicator until November 2026, when it was folded into this text at the user's request; Ladywell's ward rate was 6.5% in September 2026 (710 claimants), against Lewisham 6.8% and London 5.6%. Who isn't required to look for work on Universal Credit: Welfare Reform Act 2012 s19(2) (no work-related requirements for claimants with limited capability for work and work-related activity, or with regular and substantial caring responsibilities for a severely disabled person); gov.uk 'Universal Credit and your claimant commitment' (requirements removed if assessed as LCWRA, or caring at least 35 hours a week for someone getting a qualifying disability benefit)."
       },
       "confidence": "high",
       "community_notes": [],
@@ -1889,6 +1901,11 @@
           "series": "Lewisham"
         },
         {
+          "period": "Mar 2026",
+          "value": 18.0,
+          "series": "Lewisham"
+        },
+        {
           "period": "Nov 2019",
           "value": 8.7,
           "series": "London"
@@ -1911,6 +1928,11 @@
         {
           "period": "Nov 2025",
           "value": 15.2,
+          "series": "London"
+        },
+        {
+          "period": "Mar 2026",
+          "value": 15.4,
           "series": "London"
         }
       ]
@@ -3268,28 +3290,28 @@
         "source_body": "none_found",
         "has_official_target": false
       },
+      "indicator": "% of children with obesity (Reception)",
       "threshold": {
         "value": null,
         "unit": null,
         "description": null
       },
-      "status": "descriptive_only",
-      "geography_of_data": "borough_inherited",
-      "community_notes": [],
-      "indicator": "% of children with obesity (Reception)",
       "snapshot": {
-        "value": 10.02,
+        "value": 11.67,
         "unit": "%",
-        "year": "2024/25",
+        "year": "2025/26",
         "date": null
       },
+      "status": "descriptive_only",
+      "geography_of_data": "borough_inherited",
       "source": {
         "name": "NHS Digital National Child Measurement Programme (NCMP) via OHID Fingertips",
         "url": "https://fingertips.phe.org.uk/profile/national-child-measurement-programme",
-        "accessed": "2026-10-31",
-        "notes": "Reception-age (4-5 years) obesity prevalence (including severe obesity, BMI \u226595th centile), Lewisham, via Fingertips indicator 90319. 2024/25: 10.02%, close to the London average of 9.76% for the same year. Lewisham's Reception rate has mostly tracked close to the London average across the series, unlike Year 6 (shown as a separate indicator) which has run persistently above it. 2020/21 not published by NHS Digital for data quality reasons (pandemic disruption to measurement)."
+        "accessed": "2026-12-29",
+        "notes": "Reception-age (4-5 years) obesity prevalence (including severe obesity, BMI \u226595th centile), Lewisham, via Fingertips indicator 90319. 2025/26: 11.67% (95% CI 10.5-12.9, about 2,700 children measured), against 10.02% in 2024/25; London 10.19% (from 9.76%), England 10.73% (from 10.49%). Lewisham's Reception rate has mostly tracked close to the London average, unlike Year 6. 2020/21 not published by NHS Digital for data quality reasons (pandemic disruption to measurement). No published reason was found for Lewisham's year-to-year swings."
       },
       "confidence": "high",
+      "community_notes": [],
       "trend": [
         {
           "period": "2006/07",
@@ -3363,6 +3385,10 @@
         {
           "period": "2024/25",
           "value": 10.02
+        },
+        {
+          "period": "2025/26",
+          "value": 11.67
         }
       ]
     },
@@ -3376,28 +3402,28 @@
         "source_body": "none_found",
         "has_official_target": false
       },
+      "indicator": "% of children with obesity (Year 6)",
       "threshold": {
         "value": null,
         "unit": null,
         "description": null
       },
-      "status": "descriptive_only",
-      "geography_of_data": "borough_inherited",
-      "community_notes": [],
-      "indicator": "% of children with obesity (Year 6)",
       "snapshot": {
-        "value": 24.54,
+        "value": 25.59,
         "unit": "%",
-        "year": "2024/25",
+        "year": "2025/26",
         "date": null
       },
+      "status": "descriptive_only",
+      "geography_of_data": "borough_inherited",
       "source": {
         "name": "NHS Digital National Child Measurement Programme (NCMP) via OHID Fingertips",
         "url": "https://fingertips.phe.org.uk/profile/national-child-measurement-programme",
-        "accessed": "2026-10-31",
-        "notes": "Year 6 (10-11 years) obesity prevalence (including severe obesity, BMI \u226595th centile), Lewisham, via Fingertips indicator 90323. 2024/25: 24.54%, above the London average of 23.24% for the same year. Lewisham's Year 6 rate has run above the London average in every year on record except 2018/19 (2006/07-2024/25), unlike Reception (shown as a separate indicator), which has mostly tracked close to it. 2020/21 not published by NHS Digital for data quality reasons (pandemic disruption to measurement)."
+        "accessed": "2026-12-29",
+        "notes": "Year 6 (10-11 years) obesity prevalence (including severe obesity, BMI \u226595th centile), Lewisham, via Fingertips indicator 90323. 2025/26: 25.59% (95% CI 24.1-27.2, about 2,950 children measured), against 24.54% in 2024/25; London 23.75% (from 23.24%), England 22.81% (from 22.25%). Lewisham's Year 6 rate has run above the London average in every year on record except 2018/19. 2020/21 not published by NHS Digital for data quality reasons (pandemic disruption to measurement)."
       },
       "confidence": "high",
+      "community_notes": [],
       "trend": [
         {
           "period": "2006/07",
@@ -3471,6 +3497,10 @@
         {
           "period": "2024/25",
           "value": 24.54
+        },
+        {
+          "period": "2025/26",
+          "value": 25.59
         }
       ]
     },

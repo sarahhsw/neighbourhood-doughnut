@@ -266,33 +266,81 @@ def build_food_dimensions():
         ]
     )
 
-    obesity = create_descriptive_dimension(
+    obesity_reception = create_descriptive_dimension(
         ward=LADYWELL_WARD_NAME,
         ward_code=LADYWELL_WARD_CODE,
         lens=Lens.LOCAL_SOCIAL,
         dimension_name="food",
-        indicator="% of children in reception and year 6 with obesity",
-        snapshot=Snapshot(value=17.28, unit="%", year="2024/25"),
+        indicator="% of children with obesity (Reception)",
+        snapshot=Snapshot(value=11.67, unit="%", year="2025/26"),
         source=Source(
             name="NHS Digital National Child Measurement Programme (NCMP) via OHID Fingertips",
             url="https://fingertips.phe.org.uk/profile/national-child-measurement-programme",
-            accessed="2026-07-15",
-            notes="Combined average of Reception obesity (10.02%, including severe obesity) and Year 6 obesity (24.54%) for Lewisham, 2024/25 - the most recently published NCMP round (provisional/'cannot be calculated' trend flag). London averages for the same year: Reception 9.62%, Year 6 22.61% (combined 16.12%). Lewisham's Year 6 rate has consistently run above the London average every year since 2006/07; Reception has been closer to or below it. Note this is 'obesity' specifically (BMI ≥95th centile) - Lewisham's own Whole Systems Approach to Obesity report (Feb 2026) instead cites a broader 'excess weight' (overweight+obesity) figure of 21.8% (Reception) / 39% (Year 6) for the same year, which is a different, less strict threshold."
+            accessed="2026-12-29",
+            notes="Reception-age (4-5 years) obesity prevalence (including severe obesity, BMI ≥95th centile), Lewisham, via Fingertips indicator 90319. 2025/26: 11.67% (95% CI 10.5-12.9, about 2,700 children measured), against 10.02% in 2024/25; London 10.19% (from 9.76%), England 10.73% (from 10.49%). Lewisham's Reception rate has mostly tracked close to the London average, unlike Year 6. 2020/21 not published by NHS Digital for data quality reasons (pandemic disruption to measurement). No published reason was found for Lewisham's year-to-year swings."
         ),
         geography=GeographyLevel.BOROUGH_INHERITED,
         confidence=Confidence.HIGH,
         target_text="No official GLA or UK Government target established for this indicator. National ambition (NHS 10 Year Health Plan, 2025) is to raise 'the healthiest generation of children'. Separately, the 2018 Childhood Obesity Plan set a national ambition to halve childhood obesity by 2030 - Lewisham's own Whole Systems Approach to Obesity programme states it 'works toward the government's ambition', rather than setting its own distinct local target.",
         trend=[
-            {"period": "2006/07", "value": 20.22}, {"period": "2007/08", "value": 18.25},
-            {"period": "2008/09", "value": 17.78}, {"period": "2009/10", "value": 19.34},
-            {"period": "2010/11", "value": 17.84}, {"period": "2011/12", "value": 18.11},
-            {"period": "2012/13", "value": 17.25}, {"period": "2013/14", "value": 17.90},
-            {"period": "2014/15", "value": 18.01}, {"period": "2015/16", "value": 17.30},
-            {"period": "2016/17", "value": 16.90}, {"period": "2017/18", "value": 16.05},
-            {"period": "2018/19", "value": 16.50}, {"period": "2019/20", "value": 17.11,
-             "note": "2020/21 excluded - not published by NHS Digital for data quality reasons (pandemic disruption to measurement)"},
-            {"period": "2021/22", "value": 18.61}, {"period": "2022/23", "value": 17.75},
-            {"period": "2023/24", "value": 17.35}, {"period": "2024/25", "value": 17.28},
+            {"period": "2006/07", "value": 13.16},
+            {"period": "2007/08", "value": 11.11},
+            {"period": "2008/09", "value": 12.42},
+            {"period": "2009/10", "value": 13.93},
+            {"period": "2010/11", "value": 11.21},
+            {"period": "2011/12", "value": 11.16},
+            {"period": "2012/13", "value": 10.99},
+            {"period": "2013/14", "value": 10.89},
+            {"period": "2014/15", "value": 11.2},
+            {"period": "2015/16", "value": 10.14},
+            {"period": "2016/17", "value": 10.01},
+            {"period": "2017/18", "value": 8.14},
+            {"period": "2018/19", "value": 9.88},
+            {"period": "2019/20", "value": 10.02, "note": "2020/21 excluded - not published by NHS Digital for data quality reasons (pandemic disruption to measurement)"},
+            {"period": "2021/22", "value": 11.3},
+            {"period": "2022/23", "value": 9.03},
+            {"period": "2023/24", "value": 9.9},
+            {"period": "2024/25", "value": 10.02},
+            {"period": "2025/26", "value": 11.67},
+        ]
+    )
+
+    obesity_year_6 = create_descriptive_dimension(
+        ward=LADYWELL_WARD_NAME,
+        ward_code=LADYWELL_WARD_CODE,
+        lens=Lens.LOCAL_SOCIAL,
+        dimension_name="food",
+        indicator="% of children with obesity (Year 6)",
+        snapshot=Snapshot(value=25.59, unit="%", year="2025/26"),
+        source=Source(
+            name="NHS Digital National Child Measurement Programme (NCMP) via OHID Fingertips",
+            url="https://fingertips.phe.org.uk/profile/national-child-measurement-programme",
+            accessed="2026-12-29",
+            notes="Year 6 (10-11 years) obesity prevalence (including severe obesity, BMI ≥95th centile), Lewisham, via Fingertips indicator 90323. 2025/26: 25.59% (95% CI 24.1-27.2, about 2,950 children measured), against 24.54% in 2024/25; London 23.75% (from 23.24%), England 22.81% (from 22.25%). Lewisham's Year 6 rate has run above the London average in every year on record except 2018/19. 2020/21 not published by NHS Digital for data quality reasons (pandemic disruption to measurement)."
+        ),
+        geography=GeographyLevel.BOROUGH_INHERITED,
+        confidence=Confidence.HIGH,
+        target_text="No official GLA or UK Government target established for this indicator. National ambition (NHS 10 Year Health Plan, 2025) is to raise 'the healthiest generation of children'. Separately, the 2018 Childhood Obesity Plan set a national ambition to halve childhood obesity by 2030 - Lewisham's own Whole Systems Approach to Obesity programme states it 'works toward the government's ambition', rather than setting its own distinct local target.",
+        trend=[
+            {"period": "2006/07", "value": 27.27},
+            {"period": "2007/08", "value": 25.39},
+            {"period": "2008/09", "value": 23.15},
+            {"period": "2009/10", "value": 24.75},
+            {"period": "2010/11", "value": 24.46},
+            {"period": "2011/12", "value": 25.05},
+            {"period": "2012/13", "value": 23.51},
+            {"period": "2013/14", "value": 24.91},
+            {"period": "2014/15", "value": 24.83},
+            {"period": "2015/16", "value": 24.46},
+            {"period": "2016/17", "value": 23.78},
+            {"period": "2017/18", "value": 23.95},
+            {"period": "2018/19", "value": 23.12},
+            {"period": "2019/20", "value": 24.2, "note": "2020/21 excluded - not published by NHS Digital for data quality reasons (pandemic disruption to measurement)"},
+            {"period": "2021/22", "value": 25.91},
+            {"period": "2022/23", "value": 26.47},
+            {"period": "2023/24", "value": 24.8},
+            {"period": "2024/25", "value": 24.54},
+            {"period": "2025/26", "value": 25.59},
         ]
     )
 
@@ -350,7 +398,7 @@ def build_food_dimensions():
         ]
     )
 
-    return [food_insecurity, obesity, dental_decay, diabetes]
+    return [food_insecurity, obesity_reception, obesity_year_6, dental_decay, diabetes]
 
 def build_education():
     """
@@ -550,14 +598,14 @@ def build_income():
             has_official_target=True
         ),
         indicator="Overall poverty rate (after housing costs)",
-        threshold=Threshold(value=26.0, unit="%", description="London average poverty rate"),
-        snapshot=Snapshot(value=28.0, unit="%", year="2023/24", date="Five-year pooled estimate, 2018/19-2023/24 (excluding 2020/21)"),
+        threshold=Threshold(value=25.0, unit="%", description="London average poverty rate, 2024/25"),
+        snapshot=Snapshot(value=27.0, unit="%", year="2024/25", date="Four-year pooled estimate, 2021/22-2024/25"),
         status=Status.SHORTFALL,
         source=Source(
             name="Trust for London - Poverty rates by London borough",
             url="https://trustforlondon.org.uk/data/poverty-borough/",
-            accessed="2026-11-01",
-            notes="Share of people in households below 60% of median income after housing costs (AHC). Each point is a five-year pooled estimate from DWP's Households Below Average Income survey data, labelled by its final year (2020/21 excluded from pooled windows that span it, because of pandemic sample bias). Lewisham 2023/24: 28% (95% CI 22.1%-33.1%), London 26%, England 21%; Trust for London's own test finds Lewisham NOT significantly different from London (p=0.48) but significantly above England. Around two-thirds (66%) of people in poverty in Lewisham live in working families (same file, 'Proportion of people in poverty in working families'). Trend from earlier editions of the same chart, still live as CSVs: dataset 638 (2015/16-2019/20: Lewisham 35%, CI 26.3%-44.4%; no London figure in that file), 926 (2021/22: Lewisham 32%, London 27%), 1171 (2022/23: Lewisham 29%, London 26%), 1354 (2023/24). Windows overlap by four of five years, so the series is a rolling average, not independent annual readings. Trust for London's next borough update (2024/25) was due June 2026 but was not yet published when checked on 2026-11-01. IMD 2025 context used in the page text (IoD2025 File 7, LSOA21 codes from ONS LSOA21-to-ward 2024 best-fit lookup): Ladywell's 7 LSOAs are E01003273/74/75/76/78/79/91; E01003291 (Lewisham 041D) is IMD decile 2 and income and employment decile 1; the other six are IMD deciles 3-6. Lewisham is 46th most deprived of 296 local authorities on IMD 2025 rank of average rank (File 10)."
+            accessed="2026-12-29",
+            notes="2024/25: Lewisham 27%, London 25%, England 19%, from the published chart's own data (trustforlondon.org.uk/data/dataset/1647/settings/; the CSV download returned a server error on 29 December 2026, so no confidence interval could be read). Trust for London classes Lewisham as not significantly different from London but significantly different from England. It pools four years (2021/22-2024/25), all using benefit records linked by the government since the March 2026 release, which DWP calls a structural break, so its point is not joined to the earlier line. The working-families share is from the 2023/24 edition. Earlier editions: share of people in households below 60% of median income after housing costs (AHC). Each point is a five-year pooled estimate from DWP's Households Below Average Income survey data, labelled by its final year (2020/21 excluded from pooled windows that span it, because of pandemic sample bias). Lewisham 2023/24: 28% (95% CI 22.1%-33.1%), London 26%, England 21%; Trust for London's own test finds Lewisham NOT significantly different from London (p=0.48) but significantly above England. Around two-thirds (66%) of people in poverty in Lewisham live in working families (same file, 'Proportion of people in poverty in working families'). Trend from earlier editions of the same chart, still live as CSVs: dataset 638 (2015/16-2019/20: Lewisham 35%, CI 26.3%-44.4%; no London figure in that file), 926 (2021/22: Lewisham 32%, London 27%), 1171 (2022/23: Lewisham 29%, London 26%), 1354 (2023/24). Windows overlap by four of five years, so the series is a rolling average, not independent annual readings. IMD 2025 context used in the page text (IoD2025 File 7, LSOA21 codes from ONS LSOA21-to-ward 2024 best-fit lookup): Ladywell's 7 LSOAs are E01003273/74/75/76/78/79/91; E01003291 (Lewisham 041D) is IMD decile 2 and income and employment decile 1; the other six are IMD deciles 3-6. Lewisham is 46th most deprived of 296 local authorities on IMD 2025 rank of average rank (File 10)."
         ),
         geography=GeographyLevel.BOROUGH_INHERITED,
         confidence=Confidence.MEDIUM,
@@ -566,9 +614,11 @@ def build_income():
             {"period": "2021/22", "value": 32.0, "series": "Lewisham"},
             {"period": "2022/23", "value": 29.0, "series": "Lewisham"},
             {"period": "2023/24", "value": 28.0, "series": "Lewisham"},
+            {"period": "2024/25", "value": 27.0, "series": "Lewisham", "break": True},
             {"period": "2021/22", "value": 27.0, "series": "London"},
             {"period": "2022/23", "value": 26.0, "series": "London"},
             {"period": "2023/24", "value": 26.0, "series": "London"},
+            {"period": "2024/25", "value": 25.0, "series": "London", "break": True},
         ]
     )
 
@@ -605,9 +655,9 @@ def build_income():
     cc_lewisham = [2.5, 2.5, 2.6, 3.7, 9.3, 7.6, 5.7, 5.9, 6.9, 7.0, 6.8]
     cc_london = [1.9, 2.0, 2.2, 2.8, 7.8, 6.4, 4.6, 4.8, 5.6, 5.6, 5.6]
 
-    oow_years = ["Nov 2019", "Nov 2020", "Nov 2023", "Nov 2024", "Nov 2025"]
-    oow_lewisham = [10.5, 16.8, 15.4, 17.3, 17.7]
-    oow_london = [8.7, 14.5, 13.0, 14.6, 15.2]
+    oow_years = ["Nov 2019", "Nov 2020", "Nov 2023", "Nov 2024", "Nov 2025", "Mar 2026"]
+    oow_lewisham = [10.5, 16.8, 15.4, 17.3, 17.7, 18.0]
+    oow_london = [8.7, 14.5, 13.0, 14.6, 15.2, 15.4]
     out_of_work_benefits = create_targeted_dimension(
         ward=LADYWELL_WARD_NAME,
         ward_code=LADYWELL_WARD_CODE,
@@ -619,14 +669,14 @@ def build_income():
             has_official_target=True
         ),
         indicator="% on out-of-work benefits",
-        threshold=Threshold(value=15.2, unit="%", description="London average, November 2025"),
-        snapshot=Snapshot(value=17.7, unit="%", year="Nov 2025"),
+        threshold=Threshold(value=15.4, unit="%", description="London average, March 2026"),
+        snapshot=Snapshot(value=18.0, unit="%", year="Mar 2026"),
         status=Status.SHORTFALL,
         source=Source(
             name="Trust for London - People on out-of-work benefits, by London borough",
             url="https://trustforlondon.org.uk/data/out-work-benefits-borough/",
-            accessed="2026-11-01",
-            notes="% of residents aged 16-64 on out-of-work benefits: Incapacity Benefit (INCAP), Income Support, Jobseeker's Allowance, Pension Credit, out-of-work Universal Credit, and combinations (Trust for London chart note; underlying DWP Benefit Combinations via Stat-Xplore and ONS mid-year population estimates). November snapshots, each from the latest edition publishing that year: dataset 1357 (Nov 2019: Lewisham 10.5%, London 8.7%; Nov 2023: 15.4%, 13.0%) and dataset 1614 (Nov 2020: 16.8%, 14.5%; Nov 2024: 17.3%, 14.6%; Nov 2025: 17.7%, 15.2%). No Nov 2021/2022 % is published. Lewisham Nov 2025: 38,193 recipients, of which out-of-work UC 16.1% of working-age residents. 8th highest of 33 London areas (incl. City of London) in Nov 2025; Enfield highest 21.4%, Richmond lowest 8.0% (excl. City). The previous snapshot was labelled '2023' but 17.7%/15.2% is the November 2025 pair. For comparison, the Nomis claimant count (NM_162_1) for Lewisham in November 2025 was 14,545 - about two in five of the out-of-work total. The claimant count was shown as its own indicator until November 2026, when it was folded into this text at the user's request; Ladywell's ward rate was 6.5% in September 2026 (710 claimants), against Lewisham 6.8% and London 5.6%. Who isn't required to look for work on Universal Credit: Welfare Reform Act 2012 s19(2) (no work-related requirements for claimants with limited capability for work and work-related activity, or with regular and substantial caring responsibilities for a severely disabled person); gov.uk 'Universal Credit and your claimant commitment' (requirements removed if assessed as LCWRA, or caring at least 35 hours a week for someone getting a qualifying disability benefit)."
+            accessed="2026-12-29",
+            notes="March 2026: Lewisham 18.0%, seventh highest of 33, London 15.4%, from the published chart's own data (trustforlondon.org.uk/data/dataset/1648/settings/; the CSV download returned a server error on 29 December 2026). It uses mid-2025 population estimates; the same edition gives Lewisham 17.4% for February 2025. Claimant count: Lewisham 14,635 (6.8%) in March 2026; November 2026 Ladywell 690 (6.3%), Lewisham 6.6% (Nomis NM_162_1). Earlier points: % of residents aged 16-64 on out-of-work benefits: Incapacity Benefit (INCAP), Income Support, Jobseeker's Allowance, Pension Credit, out-of-work Universal Credit, and combinations (Trust for London chart note; underlying DWP Benefit Combinations via Stat-Xplore and ONS mid-year population estimates). November snapshots, each from the latest edition publishing that year: dataset 1357 (Nov 2019: Lewisham 10.5%, London 8.7%; Nov 2023: 15.4%, 13.0%) and dataset 1614 (Nov 2020: 16.8%, 14.5%; Nov 2024: 17.3%, 14.6%; Nov 2025: 17.7%, 15.2%). No Nov 2021/2022 % is published. Lewisham Nov 2025: 38,193 recipients, of which out-of-work UC 16.1% of working-age residents. 8th highest of 33 London areas (incl. City of London) in Nov 2025; Enfield highest 21.4%, Richmond lowest 8.0% (excl. City). The previous snapshot was labelled '2023' but 17.7%/15.2% is the November 2025 pair. For comparison, the Nomis claimant count (NM_162_1) for Lewisham in November 2025 was 14,545 - about two in five of the out-of-work total. The claimant count was shown as its own indicator until November 2026, when it was folded into this text at the user's request; Ladywell's ward rate was 6.5% in September 2026 (710 claimants), against Lewisham 6.8% and London 5.6%. Who isn't required to look for work on Universal Credit: Welfare Reform Act 2012 s19(2) (no work-related requirements for claimants with limited capability for work and work-related activity, or with regular and substantial caring responsibilities for a severely disabled person); gov.uk 'Universal Credit and your claimant commitment' (requirements removed if assessed as LCWRA, or caring at least 35 hours a week for someone getting a qualifying disability benefit)."
         ),
         geography=GeographyLevel.BOROUGH_INHERITED,
         confidence=Confidence.HIGH,

@@ -1129,7 +1129,7 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                     { name: 'Making recycling work for people in flats 2.0 - ReLondon (2022)', url: 'https://relondon.gov.uk/resources/report-making-recycling-work-for-people-in-flats-2-0' },
                     { name: 'Environmental Protection Act 1990, section 45', url: 'https://www.legislation.gov.uk/ukpga/1990/43/section/45' }
                 ],
-                summary: `<p>How a scheme is set up shapes what residents get from it. For <strong>community energy</strong>, a 2017 review of UK projects suggested the biggest gains come later, when projects invest what they earn in the community. For <strong>recycling</strong>, cities full of flats have used charges, better bins or both:</p>
+                summary: `<p>Residents may gain most from <strong>community energy</strong> when the money it earns is invested locally, a 2017 review of UK projects suggested. To cut <strong>waste</strong>, places with many flats have charged people for what they throw away, or made recycling easier:</p>
                     <ul>
                         <li><strong>Taipei</strong> - residents pay for each bag of rubbish, while recycling and food waste are collected free. The citywide recycling rate, not counting food waste, rose from 2% in 1997 to 57% in 2015.</li>
                         <li><strong>Seoul</strong> - some apartment blocks have shared bins that weigh each household's food waste and charge for it. A trial cut food waste by 31%.</li>

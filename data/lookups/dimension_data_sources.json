@@ -543,7 +543,7 @@
     "dimension": "air_quality_regulation",
     "category": "Air quality regulation",
     "indicator": "Annual average air pollution, micrograms per cubic metre (Nitrogen dioxide, NO2)",
-    "source_url": "https://uk-air.defra.gov.uk/data/pcm-data",
+    "source_url": "https://www.gov.uk/government/publications/air-quality-compliance-assessment-2025-modelled-data-and-reports",
     "granularity": "Ward"
   },
   {
@@ -551,7 +551,7 @@
     "dimension": "air_quality_regulation",
     "category": "Air quality regulation",
     "indicator": "Annual average air pollution, micrograms per cubic metre (Fine particles, PM2.5)",
-    "source_url": "https://uk-air.defra.gov.uk/data/pcm-data",
+    "source_url": "https://www.gov.uk/government/publications/air-quality-compliance-assessment-2025-modelled-data-and-reports",
     "granularity": "Ward"
   },
   {
@@ -559,7 +559,7 @@
     "dimension": "air_quality_regulation",
     "category": "Air quality regulation",
     "indicator": "Annual average air pollution, micrograms per cubic metre (All particles up to 10 microns, PM10)",
-    "source_url": "https://uk-air.defra.gov.uk/data/pcm-data",
+    "source_url": "https://www.gov.uk/government/publications/air-quality-compliance-assessment-2025-modelled-data-and-reports",
     "granularity": "Ward"
   },
   {
@@ -568,6 +568,14 @@
     "category": "Temperature regulation",
     "indicator": "Summer air temperature compared with the London average (°C)",
     "source_url": "https://data.london.gov.uk/dataset/properties-vulnerable-to-heat-impacts-in-london-e769n",
+    "granularity": "LSOA"
+  },
+  {
+    "lens": "local_ecological",
+    "dimension": "temperature_regulation",
+    "category": "Temperature regulation",
+    "indicator": "Extreme Heat Vulnerability Index (EHVI) rank",
+    "source_url": "https://ocsi.uk/2026/08/28/mapping-vulnerability-to-extreme-heat-a-new-neighbourhood-level-index-for-england/",
     "granularity": "LSOA"
   },
   {

@@ -11,19 +11,62 @@
  *   - OUTWARD (beyond ceiling) = Ecological overshoot
  */
 
+// Colours (December 2026 design spec). Named tokens, defined once. Shared beyond this chart -
+// app.js uses severityFillColor/severityTextColor for the sidebar dimension-card dot and the
+// dimension-page status pill, so all three surfaces (ring, dot, pill) always agree. This
+// replaced the older, separate --met/--shortfall/--overshoot/--descriptive CSS custom
+// properties for exactly those elements (trend-chart line colours elsewhere in app.js are
+// unrelated and still use their own palette).
 const COLORS = {
-    // Design spec status colors
-    met: '#3F8F5B',              // Green - met/within boundary
-    shortfall: '#E8A23A',        // Yellow/orange - social shortfall
-    overshoot: '#C22E4A',        // Red - ecological overshoot
-    descriptive: '#8C8478',      // Grey - no target/descriptive only
-
-    // Rings and zones
-    paper: '#F2E7D2',            // Background
-    safeSpace: '#E8F5E9',        // Light green - the safe space
-    socialRing: '#4B3F8F',       // ringB - social foundation boundary band
-    ecologicalRing: '#E8542D'    // ringA - ecological ceiling boundary band
+    ring: '#7F958F',              // Both boundary bands (social foundation + ecological ceiling)
+    safeSpace: '#D3EBE0',         // Band between the two rings
+    met: '#00897B',               // Within limit
+    moderate: '#F9A98B',          // Moderate overshoot/shortfall (either boundary, same hue)
+    significant: '#EE5A2A',       // Significant overshoot/shortfall (either boundary, same hue)
+    descriptive: '#B5ADA0',       // No threshold set yet
+    outline: '#FFFFFF',           // Centre disc and bar outlines
+    paper: '#F2E7D2'              // Page background (matches the site's own --paper)
 };
+
+// Significant vs moderate is a single cut-off on extent (0-1), shared by every surface's
+// colour and the text severity label so none of them ever disagree. Placeholder value - kept
+// as one named constant so it's a one-line change, not a hunt through two files.
+const SIGNIFICANT_EXTENT = 0.5;
+
+// Met/moderate/significant, plus a separate grey "no threshold set" state that isn't part of
+// the severity scale at all (status === 'descriptive_only' - there's no measured extent behind
+// it, so it never reads as a severity, however long its placeholder bar happens to be drawn).
+function severityBucket(status, extent) {
+    if (status === 'met' || status === 'within') return 'met';
+    if (status === 'shortfall' || status === 'overshoot') {
+        return extent >= SIGNIFICANT_EXTENT ? 'significant' : 'moderate';
+    }
+    return 'descriptive';
+}
+function severityFillColor(status, extent) {
+    return COLORS[severityBucket(status, extent)];
+}
+// Text colour that reads clearly on each of the four fill colours above (met and significant
+// are dark/saturated enough for light text; moderate and descriptive are pale enough that
+// light text loses contrast, so they get dark text instead).
+const SEVERITY_TEXT_COLOR = { met: COLORS.outline, moderate: '#241226', significant: COLORS.outline, descriptive: '#241226' };
+function severityTextColor(status, extent) {
+    return SEVERITY_TEXT_COLOR[severityBucket(status, extent)];
+}
+window.severityFillColor = severityFillColor;
+window.severityTextColor = severityTextColor;
+
+// Worst-status-wins across a dimension's indicators (shortfall/overshoot > descriptive_only >
+// met). Shared by the central ring (blendDimension below) and app.js's sidebar cards/detail
+// pill, so a dimension never shows one status on the ring and a different one elsewhere.
+function blendStatus(indicators) {
+    if (indicators.some(ind => ind.status === 'shortfall' || ind.status === 'overshoot')) {
+        return indicators[0].lens === 'local_social' ? 'shortfall' : 'overshoot';
+    }
+    if (indicators.some(ind => ind.status === 'descriptive_only')) return 'descriptive_only';
+    return 'met';
+}
+window.blendStatus = blendStatus;
 
 // Display names for dimensions whose ids don't title-case cleanly
 // (e.g. peace_justice would otherwise render as "Peace Justice").
@@ -33,28 +76,72 @@ const DIMENSION_DISPLAY_NAMES = {
 };
 window.DIMENSION_DISPLAY_NAMES = DIMENSION_DISPLAY_NAMES;
 
+// How far past its threshold(s) a dimension sits, 0-1 (capped at 100% deviation), averaged
+// across whichever of its indicators carry a real numeric threshold and snapshot. Shared by
+// the central ring's bar length (below) and the per-dimension page's severity label in
+// app.js, so the two always agree. `hasTarget` is false when none of the dimension's
+// indicators carry a real threshold - callers must not word a severity claim in that case,
+// only a bare status; `extent` still defaults to 0.5 then, to keep the ring's existing bar
+// length for purely descriptive dimensions unchanged.
+function computeDimensionExtent(indicators) {
+    const indicatorsWithTargets = indicators.filter(ind =>
+        ind.threshold && ind.threshold.value !== null && ind.threshold.value !== undefined &&
+        ind.snapshot && typeof ind.snapshot.value === 'number'
+    );
+    if (indicatorsWithTargets.length === 0) {
+        return { extent: 0.5, hasTarget: false };
+    }
+    const deviations = indicatorsWithTargets.map(ind => Math.abs((ind.snapshot.value - ind.threshold.value) / ind.threshold.value));
+    const avgExtent = Math.min(deviations.reduce((a, b) => a + b, 0) / deviations.length, 1.0);
+    return { extent: avgExtent, hasTarget: true };
+}
+window.computeDimensionExtent = computeDimensionExtent;
+
+// Plain-word severity bucket for a status + extent. Not an official Doughnut Economics
+// Action Lab category - DEAL's own city portraits draw bar length and prose, not named
+// severity tiers - this project adds words for accessibility, using the same magnitude the
+// bar already encodes. Graded only when hasTarget is true: with no real threshold behind it,
+// "extent" is just the ring's default bar length, not a measured magnitude, so grading it
+// would claim a severity the data doesn't support (worse than the plain label it replaces).
+function severityLabel(status, extent, hasTarget) {
+    const baseLabel = { met: 'Within bounds', shortfall: 'Shortfall', overshoot: 'Overshoot' }[status] || 'No data';
+    if (!hasTarget || status === 'met' || status === 'unknown' || status === 'descriptive_only') return baseLabel;
+    const bucket = extent < 0.15 ? 'Slight' : (extent < SIGNIFICANT_EXTENT ? 'Moderate' : 'Significant');
+    return `${bucket} ${baseLabel.toLowerCase()}`;
+}
+window.severityLabel = severityLabel;
+
 class DoughnutChart {
     constructor(containerId, data) {
         this.container = document.getElementById(containerId);
         this.data = data;
-        this.width = 600;
-        this.height = 600;
-        this.centerX = this.width / 2;
-        this.centerY = this.height / 2;
 
-        // Radii definitions
-        this.centerHoleRadius = 40;           // Empty center
-        this.socialFoundationRadius = 120;    // Inner boundary (social foundation floor)
-        this.ecologicalCeilingRadius = 173;   // Outer boundary (ecological ceiling)
-        this.maxOvershootRadius = 220;        // Maximum extent for overshoot bars
-        this.ringBandWidth = 13;              // Thickness of the boundary bands
-        this.wedgeFillFraction = 0.82;        // Portion of each dimension's sector filled by its wedge
+        // Fixed geometry (December 2026 design spec) - centre and viewBox are specified
+        // absolutes, not derived from content size.
+        this.centerX = 210;
+        this.centerY = 210;
+        this.viewBox = { x: -80, y: -80, size: 580 };
 
-        // Tight viewBox around the drawn content, so the rendered chart isn't surrounded by
-        // large blank margins at big sizes. Ecological labels are centred 17px outside the
-        // ceiling and run radially, so the longest ("Temperature Regulation", ~135px) reaches
-        // about 260px from the centre; the buffer must cover that, not just the bars.
-        this.contentRadius = this.maxOvershootRadius + 50;
+        this.centerHoleRadius = 35;           // Empty center
+        this.socialFoundationRadius = 83;     // Inner boundary (social foundation floor)
+        this.ecologicalCeilingRadius = 154;   // Outer boundary (ecological ceiling)
+        this.ringBandWidth = 12;              // Thickness of the boundary bands
+
+        // Inner (social/shortfall) bars: start at the foundation ring's inner edge and grow
+        // toward the centre hole. innerBarStart - innerBarTravel == centerHoleRadius exactly
+        // (77 - 42 == 35), per spec.
+        this.innerBarStart = this.socialFoundationRadius - this.ringBandWidth / 2; // 77
+        this.innerBarTravel = this.innerBarStart - this.centerHoleRadius;          // 42
+        this.innerMetLength = 10;             // Met bars, and very small extents, floor here
+        this.innerFillFraction = 0.78;        // Portion of each slot's angle the bar fills
+
+        // Outer (ecological/overshoot) bars: start at the ceiling ring's outer edge and grow
+        // outward. The length-per-extent scale (240) is an independent spec parameter, not
+        // derived from the ring radii.
+        this.outerBarStart = this.ecologicalCeilingRadius + this.ringBandWidth / 2; // 160
+        this.outerLengthScale = 240;
+        this.outerMinLength = 16;             // Met bars, and very small extents, floor here
+        this.outerFillFraction = 0.68;        // Portion of each slot's angle the bar fills
     }
 
     groupDimensions(dimensions) {
@@ -71,41 +158,10 @@ class DoughnutChart {
 
     blendDimension(indicators) {
         // Blend multiple indicators into a single dimension assessment
+        const status = blendStatus(indicators);
 
-        // 1. Determine overall status (worst status wins)
-        let status = 'met';
-        if (indicators.some(ind => ind.status === 'shortfall' || ind.status === 'overshoot')) {
-            status = indicators[0].lens === 'local_social' ? 'shortfall' : 'overshoot';
-        } else if (indicators.some(ind => ind.status === 'descriptive_only')) {
-            status = 'descriptive_only';
-        }
-
-        // 2. Calculate average shortfall/overshoot extent
-        const indicatorsWithTargets = indicators.filter(ind =>
-            ind.threshold && ind.threshold.value !== null &&
-            ind.snapshot && ind.snapshot.value !== null
-        );
-
-        let avgExtent = 0.5; // Default 50% if no targets
-
-        if (indicatorsWithTargets.length > 0) {
-            const deviations = indicatorsWithTargets.map(ind => {
-                const target = ind.threshold.value;
-                const actual = ind.snapshot.value;
-
-                // Calculate % deviation from target
-                // Positive = shortfall/overshoot, Negative = better than target
-                const deviation = (actual - target) / target;
-
-                return Math.abs(deviation); // Use absolute for extent
-            });
-
-            // Average of absolute deviations
-            avgExtent = deviations.reduce((a, b) => a + b, 0) / deviations.length;
-
-            // Normalize to 0-1 range (cap at 100% deviation)
-            avgExtent = Math.min(avgExtent, 1.0);
-        }
+        // Calculate average shortfall/overshoot extent (shared with app.js's severity label)
+        const { extent: avgExtent } = computeDimensionExtent(indicators);
 
         return {
             dimension: indicators[0].dimension,
@@ -123,11 +179,14 @@ class DoughnutChart {
 
         const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
         this.svgEl = svg;
-        const boxSize = this.contentRadius * 2;
-        const boxOrigin = this.centerX - this.contentRadius;
-        svg.setAttribute('width', boxSize);
-        svg.setAttribute('height', boxSize);
-        svg.setAttribute('viewBox', `${boxOrigin} ${boxOrigin} ${boxSize} ${boxSize}`);
+        const { x, y, size } = this.viewBox;
+        svg.setAttribute('width', size);
+        svg.setAttribute('height', size);
+        svg.setAttribute('viewBox', `${x} ${y} ${size} ${size}`);
+        // Attach to the document now, before any content is added - addDimensionLabel's
+        // shrink-to-fit uses getBBox(), which needs real layout and returns a zero/empty rect
+        // on an element still sitting in a detached (not-yet-in-document) SVG tree.
+        this.container.appendChild(svg);
 
         // The site covers the local lenses only (local social and local ecological)
         const socialIndicators = this.data.local_social;
@@ -151,19 +210,16 @@ class DoughnutChart {
             return;
         }
 
-        // Draw zones (background)
+        // Layering (bottom to top): safe space band + centre disc, then bars, then both
+        // rings (so a bar's base tucks under the ring band rather than sitting on top of
+        // it), then every dimension label last, on top of everything.
         this.drawZones(svg);
-
-        // Draw boundary rings
+        const labelQueue = [];
+        this.drawDimensionBars(svg, socialDimensions, ecologicalDimensions, labelQueue);
         this.drawBoundaryRings(svg);
+        labelQueue.forEach(l => this.addDimensionLabel(svg, l.dimensionName, l.angle, l.ringRadius, l.tipRadius, l.type));
 
-        // Draw center text
-        this.drawCenterText(svg);
-
-        // Draw dimension bars
-        this.drawDimensionBars(svg, socialDimensions, ecologicalDimensions);
-
-        this.container.appendChild(svg);
+        this.drawLegend();
     }
 
     drawZones(svg) {
@@ -176,11 +232,12 @@ class DoughnutChart {
         );
         svg.appendChild(safeSpace);
 
-        // Inner zone (social shortfall zone - white)
+        // Centre disc - matches the page background, so the hole reads as "outside the
+        // doughnut" rather than a separate white zone.
         const innerZone = this.createCircle(
             this.centerX, this.centerY,
             this.socialFoundationRadius,
-            '#FFFFFF'
+            COLORS.paper
         );
         svg.appendChild(innerZone);
     }
@@ -188,21 +245,21 @@ class DoughnutChart {
     drawBoundaryRings(svg) {
         const half = this.ringBandWidth / 2;
 
-        // Ecological ceiling band (outer boundary) - solid ringA band with curved label
+        // Ecological ceiling band (outer boundary) - solid band with curved label
         const ecoBand = this.createRing(
             this.centerX, this.centerY,
             this.ecologicalCeilingRadius - half,
             this.ecologicalCeilingRadius + half,
-            COLORS.ecologicalRing
+            COLORS.ring
         );
         svg.appendChild(ecoBand);
 
-        // Social foundation band (inner boundary) - solid ringB band with curved label
+        // Social foundation band (inner boundary) - solid band with curved label
         const socialBand = this.createRing(
             this.centerX, this.centerY,
             this.socialFoundationRadius - half,
             this.socialFoundationRadius + half,
-            COLORS.socialRing
+            COLORS.ring
         );
         svg.appendChild(socialBand);
 
@@ -242,105 +299,68 @@ class DoughnutChart {
         svg.appendChild(label);
     }
 
-    drawCenterText(svg) {
-        // Center text removed per user request
-    }
-
-    drawDimensionBars(svg, socialDimensions, ecologicalDimensions) {
-        const totalDimensions = socialDimensions.length + ecologicalDimensions.length;
-        const angleStep = (2 * Math.PI) / totalDimensions;
-        const halfWidthRad = (angleStep * this.wedgeFillFraction) / 2;
-        let currentAngle = -Math.PI / 2; // Start at top
-
-        // Draw social dimensions (bars extending inward for shortfalls)
+    drawDimensionBars(svg, socialDimensions, ecologicalDimensions, labelQueue) {
+        // Each ring spans the full circle independently (12 social dimensions all the way
+        // round the hole, 7 ecological ones all the way round the ceiling) - they used to
+        // share one combined angle budget sized by both counts together, which gave social
+        // 14/21 of the circle and ecological the remaining 7/21 immediately after it, so the
+        // ecological ring was squeezed into one clustered third of the circle instead of
+        // wrapping all the way round its own ring.
+        let angle = -Math.PI / 2; // Start at top
+        const socialAngleStep = (2 * Math.PI) / socialDimensions.length;
+        const socialHalfWidth = (socialAngleStep * this.innerFillFraction) / 2;
         socialDimensions.forEach(dim => {
-            this.drawSocialBar(svg, dim, currentAngle, halfWidthRad);
-            currentAngle += angleStep;
+            this.drawSocialBar(svg, dim, angle, socialHalfWidth, labelQueue);
+            angle += socialAngleStep;
         });
 
-        // Draw ecological dimensions (bars extending outward for overshoots)
+        angle = -Math.PI / 2; // Start at top, independently of the social ring
+        const ecoAngleStep = (2 * Math.PI) / ecologicalDimensions.length;
+        const ecoHalfWidth = (ecoAngleStep * this.outerFillFraction) / 2;
         ecologicalDimensions.forEach(dim => {
-            this.drawEcologicalBar(svg, dim, currentAngle, halfWidthRad);
-            currentAngle += angleStep;
+            this.drawEcologicalBar(svg, dim, angle, ecoHalfWidth, labelQueue);
+            angle += ecoAngleStep;
         });
     }
 
-    drawSocialBar(svg, dimension, angle, halfWidthRad) {
-        // Determine bar length based on blended status and extent
-        let barEndRadius;
-        let barColor;
+    drawSocialBar(svg, dimension, angle, halfWidthRad, labelQueue) {
+        // Inner bars start at the foundation ring and grow inward. Every dimension gets a
+        // visible bar - including "met" - at a fixed, shorter length, so the ring reads as a
+        // full flower of bars rather than a gap where good news lives.
+        const outerEdge = this.innerBarStart;
+        let barEndRadius = dimension.status === 'met'
+            ? outerEdge - this.innerMetLength
+            : outerEdge - this.innerBarTravel * dimension.extent;
+        // A real but tiny extent would otherwise draw a sliver too short for the on-bar label
+        // to sit along; floor every bar at the same length as a "met" one.
+        barEndRadius = Math.min(barEndRadius, outerEdge - this.innerMetLength);
+        const barColor = severityFillColor(dimension.status, dimension.extent);
 
-        if (dimension.status === 'met') {
-            // Met - no bar needed
-            barEndRadius = this.socialFoundationRadius;
-            barColor = COLORS.met;
-        } else if (dimension.status === 'shortfall') {
-            // Shortfall - bar extends inward based on blended extent
-            const shortfallExtent = dimension.extent; // Already calculated in blendDimension
+        const bar = this.createBar(this.centerX, this.centerY, barEndRadius, outerEdge, angle, halfWidthRad, barColor);
+        svg.appendChild(bar);
 
-            barEndRadius = this.socialFoundationRadius - (this.socialFoundationRadius - this.centerHoleRadius) * shortfallExtent;
-            barColor = COLORS.shortfall;
-        } else {
-            // Descriptive only - short indicator bar
-            barEndRadius = this.socialFoundationRadius - 13;
-            barColor = COLORS.descriptive;
-        }
-
-        // Draw bar from foundation inward to barEndRadius
-        if (dimension.status !== 'met') {
-            const bar = this.createBar(
-                this.centerX, this.centerY,
-                barEndRadius,
-                this.socialFoundationRadius - this.ringBandWidth / 2,
-                angle,
-                halfWidthRad,
-                barColor
-            );
-            svg.appendChild(bar);
-        }
-
-        // Add dimension label (close to the bars, just outside the foundation)
-        const labelRadius = this.socialFoundationRadius + 17;
-        this.addDimensionLabel(svg, dimension.dimension, angle, labelRadius, 'social');
+        // Label drawn later (after both rings), anchored at the social foundation ring (the
+        // bar's near edge) and reading inward - not centred on the bar's own length.
+        labelQueue.push({ dimensionName: dimension.dimension, angle, ringRadius: outerEdge, tipRadius: barEndRadius, type: 'social' });
     }
 
-    drawEcologicalBar(svg, dimension, angle, halfWidthRad) {
-        // Determine bar length based on blended status and extent
-        let barEndRadius;
-        let barColor;
+    drawEcologicalBar(svg, dimension, angle, halfWidthRad, labelQueue) {
+        // Outer bars start at the ceiling ring and grow outward.
+        const innerEdge = this.outerBarStart;
+        let barEndRadius = (dimension.status === 'met' || dimension.status === 'within')
+            ? innerEdge + this.outerMinLength
+            : innerEdge + this.outerLengthScale * dimension.extent;
+        // A real but tiny extent would otherwise draw a sliver too short for the on-bar label
+        // to sit along; floor every bar at the same length as a "met" one.
+        barEndRadius = Math.max(barEndRadius, innerEdge + this.outerMinLength);
+        const barColor = severityFillColor(dimension.status, dimension.extent);
 
-        if (dimension.status === 'met' || dimension.status === 'within') {
-            // Within boundary - no bar needed
-            barEndRadius = this.ecologicalCeilingRadius;
-            barColor = COLORS.met;
-        } else if (dimension.status === 'overshoot') {
-            // Overshoot - bar extends outward based on blended extent
-            const overshootExtent = dimension.extent; // Already calculated in blendDimension
+        const bar = this.createBar(this.centerX, this.centerY, innerEdge, barEndRadius, angle, halfWidthRad, barColor);
+        svg.appendChild(bar);
 
-            barEndRadius = this.ecologicalCeilingRadius + (this.maxOvershootRadius - this.ecologicalCeilingRadius) * overshootExtent;
-            barColor = COLORS.overshoot;
-        } else {
-            // Unknown - short indicator bar
-            barEndRadius = this.ecologicalCeilingRadius + 10;
-            barColor = COLORS.descriptive;
-        }
-
-        // Draw bar from ceiling outward to barEndRadius
-        if (dimension.status !== 'met' && dimension.status !== 'within') {
-            const bar = this.createBar(
-                this.centerX, this.centerY,
-                this.ecologicalCeilingRadius + this.ringBandWidth / 2,
-                barEndRadius,
-                angle,
-                halfWidthRad,
-                barColor
-            );
-            svg.appendChild(bar);
-        }
-
-        // Add dimension label (close to the bars, just outside the ceiling)
-        const labelRadius = this.ecologicalCeilingRadius + 17;
-        this.addDimensionLabel(svg, dimension.dimension, angle, labelRadius, 'ecological');
+        // Label drawn later (after both rings), anchored at the ecological ceiling ring (the
+        // bar's near edge) and reading outward - not centred on the bar's own length.
+        labelQueue.push({ dimensionName: dimension.dimension, angle, ringRadius: innerEdge, tipRadius: barEndRadius, type: 'ecological' });
     }
 
     createBar(cx, cy, innerR, outerR, angle, halfWidthRad, color) {
@@ -368,15 +388,35 @@ class DoughnutChart {
         const bar = document.createElementNS('http://www.w3.org/2000/svg', 'path');
         bar.setAttribute('d', path);
         bar.setAttribute('fill', color);
-        bar.setAttribute('stroke', 'white');
+        bar.setAttribute('stroke', COLORS.outline);
         bar.setAttribute('stroke-width', '1');
 
         return bar;
     }
 
-    addDimensionLabel(svg, dimensionName, angle, radius, type) {
-        const x = this.centerX + radius * Math.cos(angle);
-        const y = this.centerY + radius * Math.sin(angle);
+    addDimensionLabel(svg, dimensionName, angle, ringRadius, tipRadius, type) {
+        // Anchored at the boundary ring, reading along the bar towards its tip - not centred
+        // on the bar. The SVG rotate() transform maps local +X to the outward radial direction
+        // when not flipped, and to the inward direction when flipped 180° for readability - so
+        // which text-anchor ('start' or 'end') reads "towards the tip" depends on BOTH that
+        // flip AND which way this bar actually grows (outward for ecological, inward for
+        // social): they must agree (outward-growth + flip, or inward-growth + no flip) to read
+        // "end", and disagree to read "start". Getting this wrong (as a previous version did,
+        // by using the ecological-only answer for both ring types) anchors the inner ring's
+        // labels at the wrong end of the bar - flush with the tip instead of the ring.
+        const rotation = (angle * 180 / Math.PI);
+        const flip = rotation > 90 && rotation < 270;
+        const adjustedRotation = flip ? rotation + 180 : rotation;
+        const outwardGrowth = tipRadius > ringRadius;
+        const textAnchor = (outwardGrowth === flip) ? 'end' : 'start';
+
+        // Small inset so the label starts just inside the bar, not flush on the ring stroke.
+        // Always anchored at the ring (never the tip), so even a short label stays flush
+        // against the ring instead of floating near the tip with a gap before it.
+        const inset = 6;
+        const anchorRadius = ringRadius + Math.sign(tipRadius - ringRadius) * inset;
+        const x = this.centerX + anchorRadius * Math.cos(angle);
+        const y = this.centerY + anchorRadius * Math.sin(angle);
 
         // Format name
         const label = DIMENSION_DISPLAY_NAMES[dimensionName] || dimensionName
@@ -385,22 +425,47 @@ class DoughnutChart {
             .map(word => word.charAt(0).toUpperCase() + word.slice(1))
             .join(' ');
 
+        // Outer (ecological) labels run along longer bars and get the larger size; inner
+        // (social) bars are shorter, so their labels are smaller to match.
+        const fontSize = type === 'ecological' ? 9.5 : 7.5;
+
         const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
         text.setAttribute('x', x);
         text.setAttribute('y', y);
-        text.setAttribute('text-anchor', 'middle');
+        text.setAttribute('text-anchor', textAnchor);
         text.setAttribute('dominant-baseline', 'middle');
-        text.setAttribute('font-size', '11px');
+        text.setAttribute('font-size', `${fontSize}px`);
         text.setAttribute('font-weight', '600');
-        text.setAttribute('fill', '#333');
-
-        // Rotate text to be readable
-        const rotation = (angle * 180 / Math.PI);
-        const adjustedRotation = (rotation > 90 && rotation < 270) ? rotation + 180 : rotation;
+        // White fill with a dark semi-transparent outline (not a solid colour) so the label
+        // reads over any of the bar colours it sits on top of.
+        text.setAttribute('fill', COLORS.outline);
+        text.setAttribute('stroke', 'rgba(0,0,0,0.45)');
+        text.setAttribute('stroke-width', '3px');
+        text.setAttribute('paint-order', 'stroke');
         text.setAttribute('transform', `rotate(${adjustedRotation}, ${x}, ${y})`);
 
         text.textContent = label;
         svg.appendChild(text);
+    }
+
+    drawLegend() {
+        const legend = document.createElement('div');
+        legend.style.cssText = 'display:flex; flex-wrap:wrap; justify-content:center; gap:16px 24px; margin-top:12px; font-family:inherit;';
+        [
+            ['Met / within limit', COLORS.met],
+            ['Moderate', COLORS.moderate],
+            ['Significant', COLORS.significant],
+            ['No threshold yet', COLORS.descriptive]
+        ].forEach(([label, color]) => {
+            const item = document.createElement('span');
+            item.style.cssText = 'display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:600;';
+            const swatch = document.createElement('span');
+            swatch.style.cssText = `display:inline-block; width:12px; height:12px; border-radius:3px; background:${color}; border:1px solid rgba(0,0,0,0.15); flex-shrink:0;`;
+            item.appendChild(swatch);
+            item.appendChild(document.createTextNode(label));
+            legend.appendChild(item);
+        });
+        this.container.appendChild(legend);
     }
 
     drawEmptyState(svg) {

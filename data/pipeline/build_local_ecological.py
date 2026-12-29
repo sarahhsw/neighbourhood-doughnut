@@ -311,37 +311,62 @@ def build_energy_harvesting():
 
 def build_air_quality_regulation():
     """
-    Air quality regulation - one concentration indicator split into NO2 / PM2.5 / PM10 sub-indicators (November 2026 revision). The separate 'residents above
+    Air quality regulation - one concentration indicator split into NO2 / PM2.5 / PM10 sub-indicators (December 2026 revision). The separate 'residents above
     legal limits' indicator was folded into the concentration indicator at the user's request (one
-    finding, one indicator), and the concentration series moved from LAEI 2019/2022 to Defra's
-    yearly PCM background maps, 2015-2024.
+    finding, one indicator). The concentration series runs on Defra's yearly PCM background maps,
+    2015-2024, with 2025 added as a separate series: Defra replaced PCM with a new model,
+    CMAQ-Urban, for the 2025 compliance assessment (published on GOV.UK, not the old
+    uk-air.defra.gov.uk/data/pcm-data archive, which now points there for 2025+), so 2025 is not
+    joined to the PCM line (spec 2.5, "mixing geographies or survey versions"). The 2025 ward/LA/
+    region figures are self-computed (area-weighted mean of the 1x1km CMAQ-Urban background grid
+    cells overlapping each boundary, Ladywell 7 cells / Lewisham 52 cells / London 1,725 cells, the
+    same method as the PCM series), since Defra doesn't publish ward or London-region means
+    directly - only each local authority's *maximum* background cell (Local_Authority_Statistics
+    table), which is used below only as a sanity check (it must exceed the computed Lewisham mean,
+    and did for all three pollutants).
     """
     conc = create_descriptive_dimension(
         ward=WARD, ward_code=WARD_CODE, lens=ECO,
         dimension_name="air_quality_regulation",
         indicator="Annual average air pollution concentration (µg/m³)",
-        snapshot=Snapshot(value=18.5, unit="µg/m³", year="2024", date="nitrogen dioxide (NO2), background"),
+        snapshot=Snapshot(value=13.3, unit="µg/m³", year="2025", date="nitrogen dioxide (NO2), background, CMAQ-Urban model"),
         source=Source(
-            name="Defra UK-AIR - Modelled background pollution data (PCM 1x1 km annual mean maps, 2015-2024)",
-            url="https://uk-air.defra.gov.uk/data/pcm-data",
-            accessed="2026-11-20",
+            name="Defra - Air quality compliance assessment 2025: modelled data and reports (CMAQ-Urban); UK-AIR PCM background maps, 2015-2024",
+            url="https://www.gov.uk/government/publications/air-quality-compliance-assessment-2025-modelled-data-and-reports",
+            accessed="2026-12-28",
             notes=(
-                "Area-weighted mean of the 1x1 km background cells overlapping the ONS 2022 Ladywell ward boundary (7 cells), "
+                "2015-2024 (Defra UK-AIR, Modelled background pollution data, PCM 1x1 km annual mean maps, uk-air.defra.gov.uk/data/pcm-data): "
+                "area-weighted mean of the 1x1 km background cells overlapping the ONS 2022 Ladywell ward boundary (7 cells), "
                 "from mapno2YYYY.csv, mappm25YYYYg.csv and mappm10YYYYg.csv. Ladywell NO2 2015-2024: 25.4, 26.3, 25.4, 24.0, 23.5, 21.0, 22.3, 21.4, 18.3, 18.5; "
                 "PM2.5: 11.0, 12.4, 12.3, 12.5, 12.0, 10.1, 8.8, 9.4, 8.3, 9.0; PM10: 17.2, 18.5, 17.8, 18.6, 18.4, 16.6, 15.2, 17.1, 14.0, 14.4. "
-                "2024 comparators (same method): Lewisham NO2 17.5, PM2.5 9.0, PM10 14.2; London (ONS region) NO2 15.9, PM2.5 8.5, "
+                "2024 comparators (same PCM method): Lewisham NO2 17.5, PM2.5 9.0, PM10 14.2; London (ONS region) NO2 15.9, PM2.5 8.5, "
                 "PM10 13.7. Background maps represent levels away from the immediate influence of busy roads. Defra: 'The models are "
                 "continually updated and improved and so the methodology often changes each year... Users should be mindful of these "
                 "year to year changes when comparing model outputs between years.' "
+                "2025 (Defra, Air quality compliance assessment 2025: modelled data and reports, gov.uk, published 9 October 2026, from a "
+                "new model, CMAQ-Urban - a different emissions/meteorology/chemistry model chain (NAEI/MEGAN emissions, WRF meteorology, "
+                "CMAQ chemical transport regridded from 2km to the 1km UK grid), not a continuation of PCM, hence the separate series): "
+                "NO2_OSGBgrid_2025.shp, PM2.5_OSGBgrid_2025.shp and PM10_OSGBgrid_2025.shp (1x1 km background grid, µg/m3, confirmed by the "
+                "accompanying 'Air Pollution in the UK 2025' table workbooks' Model_Metadata sheet), area-weighted mean of the grid cells "
+                "overlapping each boundary (ONS Dec 2022 Ladywell ward, ONS LAD May 2024 Lewisham, ONS Dec 2023 London region; all three "
+                "gave 100% cell-overlap coverage of the boundary area, confirming no gaps). Ladywell 2025: NO2 13.3, PM2.5 8.6, PM10 14.9. "
+                "Comparators (same CMAQ-Urban method): Lewisham NO2 13.0, PM2.5 8.6, PM10 14.9; London (ONS region) NO2 13.8, PM2.5 8.8, "
+                "PM10 15.0. Sanity check against Defra's own published figures (Air Pollution in the UK 2025 table workbooks, "
+                "Local_Authority_Statistics sheet, Table 8/9, 'Maximum Background Annual Mean 2025'): Lewisham's maximum single background "
+                "cell is NO2 16.0, PM2.5 8.9, PM10 15.3, each above the computed Lewisham area-weighted mean as expected. The CMAQ-Urban "
+                "NO2 figures are noticeably lower than the final PCM year (Ladywell 13.3 vs 18.5 in 2024) - this is consistent with it being "
+                "a different model, not a one-year drop in pollution, so the two series must not be read as a continuous fall. "
                 "Exceedance (moved from the former separate indicator; TfL/GLA LAEI 2022 Population Exposure statistics, November "
                 "2025, data.london.gov.uk/dataset/london-atmospheric-emissions-inventory-laei-2022-2lg5g): in 2022, 0 of Lewisham's "
                 "298,700 residents lived where NO2 exceeded the 40 µg/m³ legal limit; 272,900 (91.4%) lived above 20 µg/m³, the WHO's "
                 "strictest interim target and the EU limit from 2030 (London 70.2%); every Londoner lived above the WHO 2021 guideline "
                 "of 10. London: about 161,000 people above the NO2 legal limit in 2019, just over 1,000 in 2022. LAEI's 20m model gave "
-                "a Ladywell area mean of 21.9 µg/m³ NO2 in 2022 (27.6 in 2019), including roadside cells, so it is not joined to the "
-                "PCM series. WHO 2021 guidelines: NO2 10, PM2.5 5, PM10 15 (Ladywell PM10 was below 15 in 2023 and 2024). "
-                "Defra published 2025 modelled maps on 9 October 2026 (Air quality compliance assessment 2025) from a new model, "
-                "CMAQ-Urban; that is a method break, so 2025 is not added to this PCM line. Health effects text: OHID/UKHSA, 'Air pollution: applying All Our Health' (gov.uk, February 2022): short-term exposure can cause coughing, wheezing, shortness of breath and exacerbation of asthma; long-term exposure can cause cardiovascular and respiratory disease and lung cancer; children, the elderly and people with existing cardiovascular or respiratory disease are more susceptible. ULEZ attribution: GLA LAEI 2022 Summary Note (May 2026), London-wide NO2 fall 2019-2022."
+                "a Ladywell area mean of 21.9 µg/m³ NO2 in 2022 (27.6 in 2019), including roadside cells, so it is not joined to either "
+                "background series. WHO 2021 guidelines: NO2 10, PM2.5 5, PM10 15 (Ladywell PM10 was below 15 in 2023, 2024 and 2025). "
+                "Each pollutant's threshold.value and status (used for the ecological-ceiling ring's overshoot bar and the page's "
+                "severity label) is set from this WHO guideline, not the legal limit: NO2 13.3 vs 10 and PM2.5 8.6 vs 5 are Overshoot; "
+                "PM10 14.9 vs 15 is Met. "
+                "Health effects text: OHID/UKHSA, 'Air pollution: applying All Our Health' (gov.uk, February 2022): short-term exposure can cause coughing, wheezing, shortness of breath and exacerbation of asthma; long-term exposure can cause cardiovascular and respiratory disease and lung cancer; children, the elderly and people with existing cardiovascular or respiratory disease are more susceptible. ULEZ attribution: GLA LAEI 2022 Summary Note (May 2026), London-wide NO2 fall 2019-2022."
             ),
         ),
         geography=GeographyLevel.WARD,
@@ -358,6 +383,7 @@ def build_air_quality_regulation():
             {"period": "2022", "value": 21.4, "series": "Nitrogen dioxide (NO2)"},
             {"period": "2023", "value": 18.3, "series": "Nitrogen dioxide (NO2)"},
             {"period": "2024", "value": 18.5, "series": "Nitrogen dioxide (NO2)"},
+            {"period": "2025", "value": 13.3, "series": "Nitrogen dioxide (NO2), CMAQ-Urban model"},
             {"period": "2015", "value": 17.2, "series": "All particles up to 10 microns (PM10)"},
             {"period": "2016", "value": 18.5, "series": "All particles up to 10 microns (PM10)"},
             {"period": "2017", "value": 17.8, "series": "All particles up to 10 microns (PM10)"},
@@ -368,6 +394,7 @@ def build_air_quality_regulation():
             {"period": "2022", "value": 17.1, "series": "All particles up to 10 microns (PM10)"},
             {"period": "2023", "value": 14.0, "series": "All particles up to 10 microns (PM10)"},
             {"period": "2024", "value": 14.4, "series": "All particles up to 10 microns (PM10)"},
+            {"period": "2025", "value": 14.9, "series": "All particles up to 10 microns (PM10), CMAQ-Urban model"},
             {"period": "2015", "value": 11.0, "series": "Fine particles (PM2.5)"},
             {"period": "2016", "value": 12.4, "series": "Fine particles (PM2.5)"},
             {"period": "2017", "value": 12.3, "series": "Fine particles (PM2.5)"},
@@ -377,23 +404,50 @@ def build_air_quality_regulation():
             {"period": "2021", "value": 8.8, "series": "Fine particles (PM2.5)"},
             {"period": "2022", "value": 9.4, "series": "Fine particles (PM2.5)"},
             {"period": "2023", "value": 8.3, "series": "Fine particles (PM2.5)"},
-            {"period": "2024", "value": 9.0, "series": "Fine particles (PM2.5)"}
+            {"period": "2024", "value": 9.0, "series": "Fine particles (PM2.5)"},
+            {"period": "2025", "value": 8.6, "series": "Fine particles (PM2.5), CMAQ-Urban model"},
         ],
     )
     # One chart, three sub-indicators (grouped on the page by their bracketed suffix), so the
     # headline can name its pollutant (NO2). Tree canopy was removed from this dimension at the
-    # user's request (it stays in carbon sequestration).
+    # user's request (it stays in carbon sequestration). The legend has no business naming a
+    # modelling methodology on a page already split by pollutant, so the 2025 CMAQ-Urban point
+    # isn't a second named `series` (no legend entry) - it just carries `break: True` so
+    # renderTrendChart draws it as a disconnected point, not joined to the PCM line. The method
+    # change itself is explained in source.notes and the "what this measures" text instead.
+    #
+    # Threshold/status (December 2026, at the user's request): each pollutant now carries a real
+    # numeric threshold - the WHO 2021 guideline, not the much weaker UK legal limit - so the
+    # ecological-ceiling ring draws a genuine data-driven overshoot bar instead of the fixed short
+    # grey "descriptive_only" tick it drew before. WHO is used because the framework's ecological
+    # ceiling is meant to be the safe/health-based boundary, not a compliance limit Ladywell is
+    # nowhere near; status is set per pollutant by direct comparison, so PM10 (14.9 vs 15) comes
+    # out Met while NO2 and PM2.5 come out Overshoot - the chart's blended wedge and the page's
+    # severity label both average across all three, same as every other multi-indicator dimension.
+    who_guideline = Target(
+        text="UK legal annual limits: NO2 40 µg/m³, PM10 40 µg/m³, PM2.5 20 µg/m³ (10 µg/m³ by 2040). WHO 2021 guidelines, used here as the ecological ceiling: NO2 10, PM2.5 5, PM10 15 µg/m³.",
+        source_body="World Health Organization - WHO global air quality guidelines (2021)",
+        has_official_target=True,
+    )
     parts = []
-    for label, series, value in [
-        ("Nitrogen dioxide, NO2", "Nitrogen dioxide (NO2)", 18.5),
-        ("Fine particles, PM2.5", "Fine particles (PM2.5)", 9.0),
-        ("All particles up to 10 microns, PM10", "All particles up to 10 microns (PM10)", 14.4),
+    for label, pcm_series, cmaq_series, value, who_value, status in [
+        ("Nitrogen dioxide, NO2", "Nitrogen dioxide (NO2)", "Nitrogen dioxide (NO2), CMAQ-Urban model", 13.3, 10.0, Status.OVERSHOOT),
+        ("Fine particles, PM2.5", "Fine particles (PM2.5)", "Fine particles (PM2.5), CMAQ-Urban model", 8.6, 5.0, Status.OVERSHOOT),
+        ("All particles up to 10 microns, PM10", "All particles up to 10 microns (PM10)", "All particles up to 10 microns (PM10), CMAQ-Urban model", 14.9, 15.0, Status.MET),
     ]:
         parts.append(replace(
             conc,
             indicator=f"Annual average air pollution, micrograms per cubic metre ({label})",
-            snapshot=Snapshot(value=value, unit="µg/m³", year="2024", date="background, away from the busiest roads"),
-            trend=[{"period": t["period"], "value": t["value"]} for t in conc.trend if t["series"] == series],
+            target=who_guideline,
+            threshold=Threshold(value=who_value, unit="µg/m³", description=f"World Health Organization 2021 guideline for annual mean {label.split(', ')[0].lower()}"),
+            snapshot=Snapshot(value=value, unit="µg/m³", year="2025", date="background, away from the busiest roads, CMAQ-Urban model"),
+            status=status,
+            trend=[
+                {"period": t["period"], "value": t["value"], "break": True}
+                if t["series"] == cmaq_series else
+                {"period": t["period"], "value": t["value"]}
+                for t in conc.trend if t["series"] in (pcm_series, cmaq_series)
+            ],
         ))
     return parts
 
@@ -454,7 +508,44 @@ def build_temperature_regulation():
         confidence=Confidence.MEDIUM,
         target_text="No official target for local air temperature.",
     )
-    return [ghg, uhi]
+
+    ehvi = create_descriptive_dimension(
+        ward=WARD, ward_code=WARD_CODE, lens=ECO,
+        dimension_name="temperature_regulation",
+        indicator="Extreme Heat Vulnerability Index (EHVI) rank",
+        snapshot=Snapshot(value=10196, unit="of 33,755 English LSOAs", year="2026"),
+        source=Source(
+            name="OCSI - Extreme Heat Vulnerability Index (August 2026), LSOA scores and ranks",
+            url="https://ocsi.uk/2026/08/28/mapping-vulnerability-to-extreme-heat-a-new-neighbourhood-level-index-for-england/",
+            accessed="2026-12-29",
+            notes=(
+                "Unweighted mean of the EHVI score (continuous, higher = more vulnerable) across Ladywell's 7 LSOAs (E01003273/74/75/76/78/79/91), "
+                "relocated within the full ranked list of all 33,755 English LSOA scores to give a single 'Ladywell area' rank. Per the index's own "
+                "methodology report (p.21): 'For the final Index rank, 1 represents the LSOA with the highest Extreme Heat Vulnerability, with "
+                "progressively larger rank values representing lower relative levels of vulnerability' - i.e. a LOWER rank number is MORE vulnerable "
+                "(confirmed directly from the downloaded scores/ranks workbook, cross-checked against the methodology PDF; an earlier automated "
+                "summary of the source's own web page had this backwards). Ladywell's 7 LSOAs individually: E01003291 (Lewisham 041D) rank 4,100 "
+                "(score 173.53, most vulnerable of the 7), E01003275 (014C) 5,269 (161.59), E01003278 (011C) 6,217 (154.08), E01003276 (014D) "
+                "13,915 (111.38), E01003274 (014B) 14,784 (107.61), E01003273 (011A) 15,634 (104.17), E01003279 (011D) 19,274 (90.22, least "
+                "vulnerable of the 7). Ladywell mean score 128.94 -> implied rank 10,196 of 33,755 (30.2% from the most-vulnerable end). Comparators, "
+                "same method: Lewisham (175 LSOAs) mean score 165.28 -> implied rank 4,895 (14.5%); London (4,994 LSOAs) mean score 161.70 -> "
+                "implied rank 5,257 (15.6%); England mean score 108.46 -> implied rank 14,572 (43.2%). So Ladywell is more vulnerable than the "
+                "England average but less vulnerable than its own borough or region, plausibly reflecting its lower density and larger green share "
+                "(Ladywell Fields) relative to Lewisham overall. The Index combines five equally-weighted domains (exponentially transformed "
+                "domain ranks, summed): low ability to respond/prepare (income deprivation, private/social renting, English proficiency, "
+                "healthcare connectivity), access to cool spaces (green/blue space), enhanced physical risk (residents 75+, under-5s, limiting "
+                "disability/long-term condition), outdoor environment (tree cover, air quality, projected days over 28C), and housing (EPC rating, "
+                "overcrowding, lack of private outdoor space). First release (August 2026), built from indicators of varying vintage (mostly "
+                "2021-2025), so there is no earlier edition to trend against. A map of Ladywell's 7 LSOAs, coloured by EHVI score, is built by "
+                "data/pipeline/build_heat_vulnerability_map.py from this same workbook plus ONS LSOA (Dec 2021) boundaries, written to "
+                "site/data/ladywell_heat_vulnerability_map.json."
+            ),
+        ),
+        geography=GeographyLevel.LSOA_AGGREGATED,
+        confidence=Confidence.MEDIUM,
+        target_text="No official target; this is a relative national ranking of neighbourhoods against each other, not a pass/fail threshold.",
+    )
+    return [ghg, uhi, ehvi]
 
 
 def build_wellbeing():

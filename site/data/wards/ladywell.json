@@ -4473,29 +4473,29 @@
       "lens": "local_ecological",
       "dimension": "air_quality_regulation",
       "target": {
-        "text": "UK legal annual limits: NO2 40 \u00b5g/m\u00b3, PM10 40 \u00b5g/m\u00b3, PM2.5 20 \u00b5g/m\u00b3 (10 \u00b5g/m\u00b3 by 2040). WHO 2021 guidelines: NO2 10, PM2.5 5, PM10 15.",
-        "source_body": "none_found",
-        "has_official_target": false
+        "text": "UK legal annual limits: NO2 40 \u00b5g/m\u00b3, PM10 40 \u00b5g/m\u00b3, PM2.5 20 \u00b5g/m\u00b3 (10 \u00b5g/m\u00b3 by 2040). WHO 2021 guidelines, used here as the ecological ceiling: NO2 10, PM2.5 5, PM10 15 \u00b5g/m\u00b3.",
+        "source_body": "World Health Organization - WHO global air quality guidelines (2021)",
+        "has_official_target": true
       },
       "indicator": "Annual average air pollution, micrograms per cubic metre (Nitrogen dioxide, NO2)",
       "threshold": {
-        "value": null,
-        "unit": null,
-        "description": null
+        "value": 10.0,
+        "unit": "\u00b5g/m\u00b3",
+        "description": "World Health Organization 2021 guideline for annual mean nitrogen dioxide"
       },
       "snapshot": {
-        "value": 18.5,
+        "value": 13.3,
         "unit": "\u00b5g/m\u00b3",
-        "year": "2024",
-        "date": "background, away from the busiest roads"
+        "year": "2025",
+        "date": "background, away from the busiest roads, CMAQ-Urban model"
       },
-      "status": "descriptive_only",
+      "status": "overshoot",
       "geography_of_data": "ward",
       "source": {
-        "name": "Defra UK-AIR - Modelled background pollution data (PCM 1x1 km annual mean maps, 2015-2024)",
-        "url": "https://uk-air.defra.gov.uk/data/pcm-data",
-        "accessed": "2026-11-20",
-        "notes": "Area-weighted mean of the 1x1 km background cells overlapping the ONS 2022 Ladywell ward boundary (7 cells), from mapno2YYYY.csv, mappm25YYYYg.csv and mappm10YYYYg.csv. Ladywell NO2 2015-2024: 25.4, 26.3, 25.4, 24.0, 23.5, 21.0, 22.3, 21.4, 18.3, 18.5; PM2.5: 11.0, 12.4, 12.3, 12.5, 12.0, 10.1, 8.8, 9.4, 8.3, 9.0; PM10: 17.2, 18.5, 17.8, 18.6, 18.4, 16.6, 15.2, 17.1, 14.0, 14.4. 2024 comparators (same method): Lewisham NO2 17.5, PM2.5 9.0, PM10 14.2; London (ONS region) NO2 15.9, PM2.5 8.5, PM10 13.7. Background maps represent levels away from the immediate influence of busy roads. Defra: 'The models are continually updated and improved and so the methodology often changes each year... Users should be mindful of these year to year changes when comparing model outputs between years.' Exceedance (moved from the former separate indicator; TfL/GLA LAEI 2022 Population Exposure statistics, November 2025, data.london.gov.uk/dataset/london-atmospheric-emissions-inventory-laei-2022-2lg5g): in 2022, 0 of Lewisham's 298,700 residents lived where NO2 exceeded the 40 \u00b5g/m\u00b3 legal limit; 272,900 (91.4%) lived above 20 \u00b5g/m\u00b3, the WHO's strictest interim target and the EU limit from 2030 (London 70.2%); every Londoner lived above the WHO 2021 guideline of 10. London: about 161,000 people above the NO2 legal limit in 2019, just over 1,000 in 2022. LAEI's 20m model gave a Ladywell area mean of 21.9 \u00b5g/m\u00b3 NO2 in 2022 (27.6 in 2019), including roadside cells, so it is not joined to the PCM series. WHO 2021 guidelines: NO2 10, PM2.5 5, PM10 15 (Ladywell PM10 was below 15 in 2023 and 2024). Defra published 2025 modelled maps on 9 October 2026 (Air quality compliance assessment 2025) from a new model, CMAQ-Urban; that is a method break, so 2025 is not added to this PCM line. Health effects text: OHID/UKHSA, 'Air pollution: applying All Our Health' (gov.uk, February 2022): short-term exposure can cause coughing, wheezing, shortness of breath and exacerbation of asthma; long-term exposure can cause cardiovascular and respiratory disease and lung cancer; children, the elderly and people with existing cardiovascular or respiratory disease are more susceptible. ULEZ attribution: GLA LAEI 2022 Summary Note (May 2026), London-wide NO2 fall 2019-2022."
+        "name": "Defra - Air quality compliance assessment 2025: modelled data and reports (CMAQ-Urban); UK-AIR PCM background maps, 2015-2024",
+        "url": "https://www.gov.uk/government/publications/air-quality-compliance-assessment-2025-modelled-data-and-reports",
+        "accessed": "2026-12-28",
+        "notes": "2015-2024 (Defra UK-AIR, Modelled background pollution data, PCM 1x1 km annual mean maps, uk-air.defra.gov.uk/data/pcm-data): area-weighted mean of the 1x1 km background cells overlapping the ONS 2022 Ladywell ward boundary (7 cells), from mapno2YYYY.csv, mappm25YYYYg.csv and mappm10YYYYg.csv. Ladywell NO2 2015-2024: 25.4, 26.3, 25.4, 24.0, 23.5, 21.0, 22.3, 21.4, 18.3, 18.5; PM2.5: 11.0, 12.4, 12.3, 12.5, 12.0, 10.1, 8.8, 9.4, 8.3, 9.0; PM10: 17.2, 18.5, 17.8, 18.6, 18.4, 16.6, 15.2, 17.1, 14.0, 14.4. 2024 comparators (same PCM method): Lewisham NO2 17.5, PM2.5 9.0, PM10 14.2; London (ONS region) NO2 15.9, PM2.5 8.5, PM10 13.7. Background maps represent levels away from the immediate influence of busy roads. Defra: 'The models are continually updated and improved and so the methodology often changes each year... Users should be mindful of these year to year changes when comparing model outputs between years.' 2025 (Defra, Air quality compliance assessment 2025: modelled data and reports, gov.uk, published 9 October 2026, from a new model, CMAQ-Urban - a different emissions/meteorology/chemistry model chain (NAEI/MEGAN emissions, WRF meteorology, CMAQ chemical transport regridded from 2km to the 1km UK grid), not a continuation of PCM, hence the separate series): NO2_OSGBgrid_2025.shp, PM2.5_OSGBgrid_2025.shp and PM10_OSGBgrid_2025.shp (1x1 km background grid, \u00b5g/m3, confirmed by the accompanying 'Air Pollution in the UK 2025' table workbooks' Model_Metadata sheet), area-weighted mean of the grid cells overlapping each boundary (ONS Dec 2022 Ladywell ward, ONS LAD May 2024 Lewisham, ONS Dec 2023 London region; all three gave 100% cell-overlap coverage of the boundary area, confirming no gaps). Ladywell 2025: NO2 13.3, PM2.5 8.6, PM10 14.9. Comparators (same CMAQ-Urban method): Lewisham NO2 13.0, PM2.5 8.6, PM10 14.9; London (ONS region) NO2 13.8, PM2.5 8.8, PM10 15.0. Sanity check against Defra's own published figures (Air Pollution in the UK 2025 table workbooks, Local_Authority_Statistics sheet, Table 8/9, 'Maximum Background Annual Mean 2025'): Lewisham's maximum single background cell is NO2 16.0, PM2.5 8.9, PM10 15.3, each above the computed Lewisham area-weighted mean as expected. The CMAQ-Urban NO2 figures are noticeably lower than the final PCM year (Ladywell 13.3 vs 18.5 in 2024) - this is consistent with it being a different model, not a one-year drop in pollution, so the two series must not be read as a continuous fall. Exceedance (moved from the former separate indicator; TfL/GLA LAEI 2022 Population Exposure statistics, November 2025, data.london.gov.uk/dataset/london-atmospheric-emissions-inventory-laei-2022-2lg5g): in 2022, 0 of Lewisham's 298,700 residents lived where NO2 exceeded the 40 \u00b5g/m\u00b3 legal limit; 272,900 (91.4%) lived above 20 \u00b5g/m\u00b3, the WHO's strictest interim target and the EU limit from 2030 (London 70.2%); every Londoner lived above the WHO 2021 guideline of 10. London: about 161,000 people above the NO2 legal limit in 2019, just over 1,000 in 2022. LAEI's 20m model gave a Ladywell area mean of 21.9 \u00b5g/m\u00b3 NO2 in 2022 (27.6 in 2019), including roadside cells, so it is not joined to either background series. WHO 2021 guidelines: NO2 10, PM2.5 5, PM10 15 (Ladywell PM10 was below 15 in 2023, 2024 and 2025). Each pollutant's threshold.value and status (used for the ecological-ceiling ring's overshoot bar and the page's severity label) is set from this WHO guideline, not the legal limit: NO2 13.3 vs 10 and PM2.5 8.6 vs 5 are Overshoot; PM10 14.9 vs 15 is Met. Health effects text: OHID/UKHSA, 'Air pollution: applying All Our Health' (gov.uk, February 2022): short-term exposure can cause coughing, wheezing, shortness of breath and exacerbation of asthma; long-term exposure can cause cardiovascular and respiratory disease and lung cancer; children, the elderly and people with existing cardiovascular or respiratory disease are more susceptible. ULEZ attribution: GLA LAEI 2022 Summary Note (May 2026), London-wide NO2 fall 2019-2022."
       },
       "confidence": "medium",
       "community_notes": [],
@@ -4539,6 +4539,11 @@
         {
           "period": "2024",
           "value": 18.5
+        },
+        {
+          "period": "2025",
+          "value": 13.3,
+          "break": true
         }
       ]
     },
@@ -4548,29 +4553,29 @@
       "lens": "local_ecological",
       "dimension": "air_quality_regulation",
       "target": {
-        "text": "UK legal annual limits: NO2 40 \u00b5g/m\u00b3, PM10 40 \u00b5g/m\u00b3, PM2.5 20 \u00b5g/m\u00b3 (10 \u00b5g/m\u00b3 by 2040). WHO 2021 guidelines: NO2 10, PM2.5 5, PM10 15.",
-        "source_body": "none_found",
-        "has_official_target": false
+        "text": "UK legal annual limits: NO2 40 \u00b5g/m\u00b3, PM10 40 \u00b5g/m\u00b3, PM2.5 20 \u00b5g/m\u00b3 (10 \u00b5g/m\u00b3 by 2040). WHO 2021 guidelines, used here as the ecological ceiling: NO2 10, PM2.5 5, PM10 15 \u00b5g/m\u00b3.",
+        "source_body": "World Health Organization - WHO global air quality guidelines (2021)",
+        "has_official_target": true
       },
       "indicator": "Annual average air pollution, micrograms per cubic metre (Fine particles, PM2.5)",
       "threshold": {
-        "value": null,
-        "unit": null,
-        "description": null
+        "value": 5.0,
+        "unit": "\u00b5g/m\u00b3",
+        "description": "World Health Organization 2021 guideline for annual mean fine particles"
       },
       "snapshot": {
-        "value": 9.0,
+        "value": 8.6,
         "unit": "\u00b5g/m\u00b3",
-        "year": "2024",
-        "date": "background, away from the busiest roads"
+        "year": "2025",
+        "date": "background, away from the busiest roads, CMAQ-Urban model"
       },
-      "status": "descriptive_only",
+      "status": "overshoot",
       "geography_of_data": "ward",
       "source": {
-        "name": "Defra UK-AIR - Modelled background pollution data (PCM 1x1 km annual mean maps, 2015-2024)",
-        "url": "https://uk-air.defra.gov.uk/data/pcm-data",
-        "accessed": "2026-11-20",
-        "notes": "Area-weighted mean of the 1x1 km background cells overlapping the ONS 2022 Ladywell ward boundary (7 cells), from mapno2YYYY.csv, mappm25YYYYg.csv and mappm10YYYYg.csv. Ladywell NO2 2015-2024: 25.4, 26.3, 25.4, 24.0, 23.5, 21.0, 22.3, 21.4, 18.3, 18.5; PM2.5: 11.0, 12.4, 12.3, 12.5, 12.0, 10.1, 8.8, 9.4, 8.3, 9.0; PM10: 17.2, 18.5, 17.8, 18.6, 18.4, 16.6, 15.2, 17.1, 14.0, 14.4. 2024 comparators (same method): Lewisham NO2 17.5, PM2.5 9.0, PM10 14.2; London (ONS region) NO2 15.9, PM2.5 8.5, PM10 13.7. Background maps represent levels away from the immediate influence of busy roads. Defra: 'The models are continually updated and improved and so the methodology often changes each year... Users should be mindful of these year to year changes when comparing model outputs between years.' Exceedance (moved from the former separate indicator; TfL/GLA LAEI 2022 Population Exposure statistics, November 2025, data.london.gov.uk/dataset/london-atmospheric-emissions-inventory-laei-2022-2lg5g): in 2022, 0 of Lewisham's 298,700 residents lived where NO2 exceeded the 40 \u00b5g/m\u00b3 legal limit; 272,900 (91.4%) lived above 20 \u00b5g/m\u00b3, the WHO's strictest interim target and the EU limit from 2030 (London 70.2%); every Londoner lived above the WHO 2021 guideline of 10. London: about 161,000 people above the NO2 legal limit in 2019, just over 1,000 in 2022. LAEI's 20m model gave a Ladywell area mean of 21.9 \u00b5g/m\u00b3 NO2 in 2022 (27.6 in 2019), including roadside cells, so it is not joined to the PCM series. WHO 2021 guidelines: NO2 10, PM2.5 5, PM10 15 (Ladywell PM10 was below 15 in 2023 and 2024). Defra published 2025 modelled maps on 9 October 2026 (Air quality compliance assessment 2025) from a new model, CMAQ-Urban; that is a method break, so 2025 is not added to this PCM line. Health effects text: OHID/UKHSA, 'Air pollution: applying All Our Health' (gov.uk, February 2022): short-term exposure can cause coughing, wheezing, shortness of breath and exacerbation of asthma; long-term exposure can cause cardiovascular and respiratory disease and lung cancer; children, the elderly and people with existing cardiovascular or respiratory disease are more susceptible. ULEZ attribution: GLA LAEI 2022 Summary Note (May 2026), London-wide NO2 fall 2019-2022."
+        "name": "Defra - Air quality compliance assessment 2025: modelled data and reports (CMAQ-Urban); UK-AIR PCM background maps, 2015-2024",
+        "url": "https://www.gov.uk/government/publications/air-quality-compliance-assessment-2025-modelled-data-and-reports",
+        "accessed": "2026-12-28",
+        "notes": "2015-2024 (Defra UK-AIR, Modelled background pollution data, PCM 1x1 km annual mean maps, uk-air.defra.gov.uk/data/pcm-data): area-weighted mean of the 1x1 km background cells overlapping the ONS 2022 Ladywell ward boundary (7 cells), from mapno2YYYY.csv, mappm25YYYYg.csv and mappm10YYYYg.csv. Ladywell NO2 2015-2024: 25.4, 26.3, 25.4, 24.0, 23.5, 21.0, 22.3, 21.4, 18.3, 18.5; PM2.5: 11.0, 12.4, 12.3, 12.5, 12.0, 10.1, 8.8, 9.4, 8.3, 9.0; PM10: 17.2, 18.5, 17.8, 18.6, 18.4, 16.6, 15.2, 17.1, 14.0, 14.4. 2024 comparators (same PCM method): Lewisham NO2 17.5, PM2.5 9.0, PM10 14.2; London (ONS region) NO2 15.9, PM2.5 8.5, PM10 13.7. Background maps represent levels away from the immediate influence of busy roads. Defra: 'The models are continually updated and improved and so the methodology often changes each year... Users should be mindful of these year to year changes when comparing model outputs between years.' 2025 (Defra, Air quality compliance assessment 2025: modelled data and reports, gov.uk, published 9 October 2026, from a new model, CMAQ-Urban - a different emissions/meteorology/chemistry model chain (NAEI/MEGAN emissions, WRF meteorology, CMAQ chemical transport regridded from 2km to the 1km UK grid), not a continuation of PCM, hence the separate series): NO2_OSGBgrid_2025.shp, PM2.5_OSGBgrid_2025.shp and PM10_OSGBgrid_2025.shp (1x1 km background grid, \u00b5g/m3, confirmed by the accompanying 'Air Pollution in the UK 2025' table workbooks' Model_Metadata sheet), area-weighted mean of the grid cells overlapping each boundary (ONS Dec 2022 Ladywell ward, ONS LAD May 2024 Lewisham, ONS Dec 2023 London region; all three gave 100% cell-overlap coverage of the boundary area, confirming no gaps). Ladywell 2025: NO2 13.3, PM2.5 8.6, PM10 14.9. Comparators (same CMAQ-Urban method): Lewisham NO2 13.0, PM2.5 8.6, PM10 14.9; London (ONS region) NO2 13.8, PM2.5 8.8, PM10 15.0. Sanity check against Defra's own published figures (Air Pollution in the UK 2025 table workbooks, Local_Authority_Statistics sheet, Table 8/9, 'Maximum Background Annual Mean 2025'): Lewisham's maximum single background cell is NO2 16.0, PM2.5 8.9, PM10 15.3, each above the computed Lewisham area-weighted mean as expected. The CMAQ-Urban NO2 figures are noticeably lower than the final PCM year (Ladywell 13.3 vs 18.5 in 2024) - this is consistent with it being a different model, not a one-year drop in pollution, so the two series must not be read as a continuous fall. Exceedance (moved from the former separate indicator; TfL/GLA LAEI 2022 Population Exposure statistics, November 2025, data.london.gov.uk/dataset/london-atmospheric-emissions-inventory-laei-2022-2lg5g): in 2022, 0 of Lewisham's 298,700 residents lived where NO2 exceeded the 40 \u00b5g/m\u00b3 legal limit; 272,900 (91.4%) lived above 20 \u00b5g/m\u00b3, the WHO's strictest interim target and the EU limit from 2030 (London 70.2%); every Londoner lived above the WHO 2021 guideline of 10. London: about 161,000 people above the NO2 legal limit in 2019, just over 1,000 in 2022. LAEI's 20m model gave a Ladywell area mean of 21.9 \u00b5g/m\u00b3 NO2 in 2022 (27.6 in 2019), including roadside cells, so it is not joined to either background series. WHO 2021 guidelines: NO2 10, PM2.5 5, PM10 15 (Ladywell PM10 was below 15 in 2023, 2024 and 2025). Each pollutant's threshold.value and status (used for the ecological-ceiling ring's overshoot bar and the page's severity label) is set from this WHO guideline, not the legal limit: NO2 13.3 vs 10 and PM2.5 8.6 vs 5 are Overshoot; PM10 14.9 vs 15 is Met. Health effects text: OHID/UKHSA, 'Air pollution: applying All Our Health' (gov.uk, February 2022): short-term exposure can cause coughing, wheezing, shortness of breath and exacerbation of asthma; long-term exposure can cause cardiovascular and respiratory disease and lung cancer; children, the elderly and people with existing cardiovascular or respiratory disease are more susceptible. ULEZ attribution: GLA LAEI 2022 Summary Note (May 2026), London-wide NO2 fall 2019-2022."
       },
       "confidence": "medium",
       "community_notes": [],
@@ -4614,6 +4619,11 @@
         {
           "period": "2024",
           "value": 9.0
+        },
+        {
+          "period": "2025",
+          "value": 8.6,
+          "break": true
         }
       ]
     },
@@ -4623,29 +4633,29 @@
       "lens": "local_ecological",
       "dimension": "air_quality_regulation",
       "target": {
-        "text": "UK legal annual limits: NO2 40 \u00b5g/m\u00b3, PM10 40 \u00b5g/m\u00b3, PM2.5 20 \u00b5g/m\u00b3 (10 \u00b5g/m\u00b3 by 2040). WHO 2021 guidelines: NO2 10, PM2.5 5, PM10 15.",
-        "source_body": "none_found",
-        "has_official_target": false
+        "text": "UK legal annual limits: NO2 40 \u00b5g/m\u00b3, PM10 40 \u00b5g/m\u00b3, PM2.5 20 \u00b5g/m\u00b3 (10 \u00b5g/m\u00b3 by 2040). WHO 2021 guidelines, used here as the ecological ceiling: NO2 10, PM2.5 5, PM10 15 \u00b5g/m\u00b3.",
+        "source_body": "World Health Organization - WHO global air quality guidelines (2021)",
+        "has_official_target": true
       },
       "indicator": "Annual average air pollution, micrograms per cubic metre (All particles up to 10 microns, PM10)",
       "threshold": {
-        "value": null,
-        "unit": null,
-        "description": null
+        "value": 15.0,
+        "unit": "\u00b5g/m\u00b3",
+        "description": "World Health Organization 2021 guideline for annual mean all particles up to 10 microns"
       },
       "snapshot": {
-        "value": 14.4,
+        "value": 14.9,
         "unit": "\u00b5g/m\u00b3",
-        "year": "2024",
-        "date": "background, away from the busiest roads"
+        "year": "2025",
+        "date": "background, away from the busiest roads, CMAQ-Urban model"
       },
-      "status": "descriptive_only",
+      "status": "met",
       "geography_of_data": "ward",
       "source": {
-        "name": "Defra UK-AIR - Modelled background pollution data (PCM 1x1 km annual mean maps, 2015-2024)",
-        "url": "https://uk-air.defra.gov.uk/data/pcm-data",
-        "accessed": "2026-11-20",
-        "notes": "Area-weighted mean of the 1x1 km background cells overlapping the ONS 2022 Ladywell ward boundary (7 cells), from mapno2YYYY.csv, mappm25YYYYg.csv and mappm10YYYYg.csv. Ladywell NO2 2015-2024: 25.4, 26.3, 25.4, 24.0, 23.5, 21.0, 22.3, 21.4, 18.3, 18.5; PM2.5: 11.0, 12.4, 12.3, 12.5, 12.0, 10.1, 8.8, 9.4, 8.3, 9.0; PM10: 17.2, 18.5, 17.8, 18.6, 18.4, 16.6, 15.2, 17.1, 14.0, 14.4. 2024 comparators (same method): Lewisham NO2 17.5, PM2.5 9.0, PM10 14.2; London (ONS region) NO2 15.9, PM2.5 8.5, PM10 13.7. Background maps represent levels away from the immediate influence of busy roads. Defra: 'The models are continually updated and improved and so the methodology often changes each year... Users should be mindful of these year to year changes when comparing model outputs between years.' Exceedance (moved from the former separate indicator; TfL/GLA LAEI 2022 Population Exposure statistics, November 2025, data.london.gov.uk/dataset/london-atmospheric-emissions-inventory-laei-2022-2lg5g): in 2022, 0 of Lewisham's 298,700 residents lived where NO2 exceeded the 40 \u00b5g/m\u00b3 legal limit; 272,900 (91.4%) lived above 20 \u00b5g/m\u00b3, the WHO's strictest interim target and the EU limit from 2030 (London 70.2%); every Londoner lived above the WHO 2021 guideline of 10. London: about 161,000 people above the NO2 legal limit in 2019, just over 1,000 in 2022. LAEI's 20m model gave a Ladywell area mean of 21.9 \u00b5g/m\u00b3 NO2 in 2022 (27.6 in 2019), including roadside cells, so it is not joined to the PCM series. WHO 2021 guidelines: NO2 10, PM2.5 5, PM10 15 (Ladywell PM10 was below 15 in 2023 and 2024). Defra published 2025 modelled maps on 9 October 2026 (Air quality compliance assessment 2025) from a new model, CMAQ-Urban; that is a method break, so 2025 is not added to this PCM line. Health effects text: OHID/UKHSA, 'Air pollution: applying All Our Health' (gov.uk, February 2022): short-term exposure can cause coughing, wheezing, shortness of breath and exacerbation of asthma; long-term exposure can cause cardiovascular and respiratory disease and lung cancer; children, the elderly and people with existing cardiovascular or respiratory disease are more susceptible. ULEZ attribution: GLA LAEI 2022 Summary Note (May 2026), London-wide NO2 fall 2019-2022."
+        "name": "Defra - Air quality compliance assessment 2025: modelled data and reports (CMAQ-Urban); UK-AIR PCM background maps, 2015-2024",
+        "url": "https://www.gov.uk/government/publications/air-quality-compliance-assessment-2025-modelled-data-and-reports",
+        "accessed": "2026-12-28",
+        "notes": "2015-2024 (Defra UK-AIR, Modelled background pollution data, PCM 1x1 km annual mean maps, uk-air.defra.gov.uk/data/pcm-data): area-weighted mean of the 1x1 km background cells overlapping the ONS 2022 Ladywell ward boundary (7 cells), from mapno2YYYY.csv, mappm25YYYYg.csv and mappm10YYYYg.csv. Ladywell NO2 2015-2024: 25.4, 26.3, 25.4, 24.0, 23.5, 21.0, 22.3, 21.4, 18.3, 18.5; PM2.5: 11.0, 12.4, 12.3, 12.5, 12.0, 10.1, 8.8, 9.4, 8.3, 9.0; PM10: 17.2, 18.5, 17.8, 18.6, 18.4, 16.6, 15.2, 17.1, 14.0, 14.4. 2024 comparators (same PCM method): Lewisham NO2 17.5, PM2.5 9.0, PM10 14.2; London (ONS region) NO2 15.9, PM2.5 8.5, PM10 13.7. Background maps represent levels away from the immediate influence of busy roads. Defra: 'The models are continually updated and improved and so the methodology often changes each year... Users should be mindful of these year to year changes when comparing model outputs between years.' 2025 (Defra, Air quality compliance assessment 2025: modelled data and reports, gov.uk, published 9 October 2026, from a new model, CMAQ-Urban - a different emissions/meteorology/chemistry model chain (NAEI/MEGAN emissions, WRF meteorology, CMAQ chemical transport regridded from 2km to the 1km UK grid), not a continuation of PCM, hence the separate series): NO2_OSGBgrid_2025.shp, PM2.5_OSGBgrid_2025.shp and PM10_OSGBgrid_2025.shp (1x1 km background grid, \u00b5g/m3, confirmed by the accompanying 'Air Pollution in the UK 2025' table workbooks' Model_Metadata sheet), area-weighted mean of the grid cells overlapping each boundary (ONS Dec 2022 Ladywell ward, ONS LAD May 2024 Lewisham, ONS Dec 2023 London region; all three gave 100% cell-overlap coverage of the boundary area, confirming no gaps). Ladywell 2025: NO2 13.3, PM2.5 8.6, PM10 14.9. Comparators (same CMAQ-Urban method): Lewisham NO2 13.0, PM2.5 8.6, PM10 14.9; London (ONS region) NO2 13.8, PM2.5 8.8, PM10 15.0. Sanity check against Defra's own published figures (Air Pollution in the UK 2025 table workbooks, Local_Authority_Statistics sheet, Table 8/9, 'Maximum Background Annual Mean 2025'): Lewisham's maximum single background cell is NO2 16.0, PM2.5 8.9, PM10 15.3, each above the computed Lewisham area-weighted mean as expected. The CMAQ-Urban NO2 figures are noticeably lower than the final PCM year (Ladywell 13.3 vs 18.5 in 2024) - this is consistent with it being a different model, not a one-year drop in pollution, so the two series must not be read as a continuous fall. Exceedance (moved from the former separate indicator; TfL/GLA LAEI 2022 Population Exposure statistics, November 2025, data.london.gov.uk/dataset/london-atmospheric-emissions-inventory-laei-2022-2lg5g): in 2022, 0 of Lewisham's 298,700 residents lived where NO2 exceeded the 40 \u00b5g/m\u00b3 legal limit; 272,900 (91.4%) lived above 20 \u00b5g/m\u00b3, the WHO's strictest interim target and the EU limit from 2030 (London 70.2%); every Londoner lived above the WHO 2021 guideline of 10. London: about 161,000 people above the NO2 legal limit in 2019, just over 1,000 in 2022. LAEI's 20m model gave a Ladywell area mean of 21.9 \u00b5g/m\u00b3 NO2 in 2022 (27.6 in 2019), including roadside cells, so it is not joined to either background series. WHO 2021 guidelines: NO2 10, PM2.5 5, PM10 15 (Ladywell PM10 was below 15 in 2023, 2024 and 2025). Each pollutant's threshold.value and status (used for the ecological-ceiling ring's overshoot bar and the page's severity label) is set from this WHO guideline, not the legal limit: NO2 13.3 vs 10 and PM2.5 8.6 vs 5 are Overshoot; PM10 14.9 vs 15 is Met. Health effects text: OHID/UKHSA, 'Air pollution: applying All Our Health' (gov.uk, February 2022): short-term exposure can cause coughing, wheezing, shortness of breath and exacerbation of asthma; long-term exposure can cause cardiovascular and respiratory disease and lung cancer; children, the elderly and people with existing cardiovascular or respiratory disease are more susceptible. ULEZ attribution: GLA LAEI 2022 Summary Note (May 2026), London-wide NO2 fall 2019-2022."
       },
       "confidence": "medium",
       "community_notes": [],
@@ -4689,6 +4699,11 @@
         {
           "period": "2024",
           "value": 14.4
+        },
+        {
+          "period": "2025",
+          "value": 14.9,
+          "break": true
         }
       ]
     },
@@ -4914,6 +4929,39 @@
       "ward": "Ladywell",
       "ward_code": "E05013725",
       "lens": "local_ecological",
+      "dimension": "temperature_regulation",
+      "target": {
+        "text": "No official target; this is a relative national ranking of neighbourhoods against each other, not a pass/fail threshold.",
+        "source_body": "none_found",
+        "has_official_target": false
+      },
+      "indicator": "Extreme Heat Vulnerability Index (EHVI) rank",
+      "threshold": {
+        "value": null,
+        "unit": null,
+        "description": null
+      },
+      "snapshot": {
+        "value": 10196,
+        "unit": "of 33,755 English LSOAs",
+        "year": "2026",
+        "date": null
+      },
+      "status": "descriptive_only",
+      "geography_of_data": "lsoa_aggregated",
+      "source": {
+        "name": "OCSI - Extreme Heat Vulnerability Index (August 2026), LSOA scores and ranks",
+        "url": "https://ocsi.uk/2026/08/28/mapping-vulnerability-to-extreme-heat-a-new-neighbourhood-level-index-for-england/",
+        "accessed": "2026-12-29",
+        "notes": "Unweighted mean of the EHVI score (continuous, higher = more vulnerable) across Ladywell's 7 LSOAs (E01003273/74/75/76/78/79/91), relocated within the full ranked list of all 33,755 English LSOA scores to give a single 'Ladywell area' rank. Per the index's own methodology report (p.21): 'For the final Index rank, 1 represents the LSOA with the highest Extreme Heat Vulnerability, with progressively larger rank values representing lower relative levels of vulnerability' - i.e. a LOWER rank number is MORE vulnerable (confirmed directly from the downloaded scores/ranks workbook, cross-checked against the methodology PDF; an earlier automated summary of the source's own web page had this backwards). Ladywell's 7 LSOAs individually: E01003291 (Lewisham 041D) rank 4,100 (score 173.53, most vulnerable of the 7), E01003275 (014C) 5,269 (161.59), E01003278 (011C) 6,217 (154.08), E01003276 (014D) 13,915 (111.38), E01003274 (014B) 14,784 (107.61), E01003273 (011A) 15,634 (104.17), E01003279 (011D) 19,274 (90.22, least vulnerable of the 7). Ladywell mean score 128.94 -> implied rank 10,196 of 33,755 (30.2% from the most-vulnerable end). Comparators, same method: Lewisham (175 LSOAs) mean score 165.28 -> implied rank 4,895 (14.5%); London (4,994 LSOAs) mean score 161.70 -> implied rank 5,257 (15.6%); England mean score 108.46 -> implied rank 14,572 (43.2%). So Ladywell is more vulnerable than the England average but less vulnerable than its own borough or region, plausibly reflecting its lower density and larger green share (Ladywell Fields) relative to Lewisham overall. The Index combines five equally-weighted domains (exponentially transformed domain ranks, summed): low ability to respond/prepare (income deprivation, private/social renting, English proficiency, healthcare connectivity), access to cool spaces (green/blue space), enhanced physical risk (residents 75+, under-5s, limiting disability/long-term condition), outdoor environment (tree cover, air quality, projected days over 28C), and housing (EPC rating, overcrowding, lack of private outdoor space). First release (August 2026), built from indicators of varying vintage (mostly 2021-2025), so there is no earlier edition to trend against. A map of Ladywell's 7 LSOAs, coloured by EHVI score, is built by data/pipeline/build_heat_vulnerability_map.py from this same workbook plus ONS LSOA (Dec 2021) boundaries, written to site/data/ladywell_heat_vulnerability_map.json."
+      },
+      "confidence": "medium",
+      "community_notes": []
+    },
+    {
+      "ward": "Ladywell",
+      "ward_code": "E05013725",
+      "lens": "local_ecological",
       "dimension": "wellbeing",
       "target": {
         "text": "Environmental Improvement Plan 2025: everyone in England should have access to green or blue space within a 15-minute walk from home.",
@@ -4944,5 +4992,5 @@
       "community_notes": []
     }
   ],
-  "generated_at": "2026-11-21T08:01:15+00:00"
+  "generated_at": "2026-12-29T00:52:36+00:00"
 }

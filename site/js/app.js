@@ -101,15 +101,16 @@ function renderPinnedCards() {
     } else {
         socialCardsContainer.innerHTML = Object.keys(socialGrouped).sort().map(dimName => {
             const indicators = socialGrouped[dimName];
-            // Determine overall status (worst status wins)
-            let status = 'met';
-            if (indicators.some(d => d.status === 'shortfall')) status = 'shortfall';
-            else if (indicators.some(d => d.status === 'descriptive_only')) status = 'shortfall';
+            // Same status/extent/colour logic as the central ring (chart.js), so the dot
+            // always agrees with that dimension's wedge.
+            const status = blendStatus(indicators);
+            const { extent } = computeDimensionExtent(indicators);
+            const dotColor = severityFillColor(status, extent);
 
             return `
                 <button class="dimension-card" data-dimension="${dimName}" data-ring="social">
                     ${formatDimensionName(dimName)}
-                    <span class="status-dot ${status}"></span>
+                    <span class="status-dot" style="background:${dotColor}"></span>
                 </button>
             `;
         }).join('');
@@ -123,15 +124,16 @@ function renderPinnedCards() {
     } else {
         ecoCardsContainer.innerHTML = Object.keys(ecoGrouped).sort().map(dimName => {
             const indicators = ecoGrouped[dimName];
-            // Determine overall status
-            let status = 'met';
-            if (indicators.some(d => d.status === 'overshoot')) status = 'overshoot';
-            else if (indicators.some(d => d.status === 'descriptive_only')) status = 'overshoot';
+            // Same status/extent/colour logic as the central ring (chart.js), so the dot
+            // always agrees with that dimension's wedge.
+            const status = blendStatus(indicators);
+            const { extent } = computeDimensionExtent(indicators);
+            const dotColor = severityFillColor(status, extent);
 
             return `
                 <button class="dimension-card" data-dimension="${dimName}" data-ring="ecological">
                     ${formatDimensionName(dimName)}
-                    <span class="status-dot ${status}"></span>
+                    <span class="status-dot" style="background:${dotColor}"></span>
                 </button>
             `;
         }).join('');
@@ -258,16 +260,32 @@ function renderTrendChart(allIndicators, dimension) {
     seriesList.forEach((series, seriesIndex) => {
         const color = namedColors[series.label] || colors[seriesIndex % colors.length];
         const ind = series.ind;
-        const points = series.points.map(point => {
-            const x = xScale(allPeriods.indexOf(point.period));
-            const y = yScale(point.value);
-            return `${x},${y}`;
-        }).join(' ');
+
+        // A point can carry `break: true` to mean "not continuous with the previous
+        // point" (e.g. a modelling-method change the reader doesn't need a second
+        // legend entry to understand) - split the line into separate polyline
+        // segments there, same colour, no extra legend entry.
+        const segments = [[]];
+        series.points.forEach(point => {
+            if (point.break && segments[segments.length - 1].length > 0) {
+                segments.push([]);
+            }
+            segments[segments.length - 1].push(point);
+        });
+        segments.forEach(segment => {
+            if (segment.length === 0) return;
+            const points = segment.map(point => {
+                const x = xScale(allPeriods.indexOf(point.period));
+                const y = yScale(point.value);
+                return `${x},${y}`;
+            }).join(' ');
+            svg += `
+                <!-- Line for ${ind.indicator} - ${series.label} -->
+                <polyline points="${points}" fill="none" stroke="${color}" stroke-width="2"/>
+            `;
+        });
 
         svg += `
-            <!-- Line for ${ind.indicator} - ${series.label} -->
-            <polyline points="${points}" fill="none" stroke="${color}" stroke-width="2"/>
-
             <!-- Data points -->
         `;
 
@@ -391,22 +409,18 @@ function geographyLabel(geo) {
 function renderDimensionDetail(dimension, allIndicators, ring) {
     const container = document.getElementById('detail-container');
 
-    // Determine overall status
-    let status = dimension.status;
-    if (ring === 'social') {
-        if (allIndicators.some(d => d.status === 'shortfall')) status = 'shortfall';
-        else if (!status || status === 'descriptive_only') status = 'shortfall';
-    } else {
-        if (allIndicators.some(d => d.status === 'overshoot')) status = 'overshoot';
-        else if (!status || status === 'descriptive_only') status = 'overshoot';
-    }
+    // Same status/extent/colour logic as the central ring and the sidebar card's dot
+    // (chart.js's blendStatus/severityFillColor), so this page never disagrees with either.
+    const status = blendStatus(allIndicators);
 
     const ringLabel = ring === 'social' ? 'SOCIAL FOUNDATION' : 'ECOLOGICAL CEILING';
-    const statusLabel = {
-        'met': 'Within bounds',
-        'shortfall': 'Shortfall',
-        'overshoot': 'Overshoot'
-    }[status] || 'No data';
+    // Graded label (e.g. "Moderate overshoot") where the dimension has a real numeric
+    // threshold behind it, same magnitude the central ring's bar length already encodes
+    // (computeDimensionExtent/severityLabel, chart.js); otherwise the plain status word.
+    const { extent, hasTarget } = computeDimensionExtent(allIndicators);
+    const statusLabel = severityLabel(status, extent, hasTarget);
+    const pillBg = severityFillColor(status, extent);
+    const pillText = severityTextColor(status, extent);
 
     // Group indicators by their base name (without gender/age-group suffix)
     const indicatorGroups = {};
@@ -439,7 +453,7 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
         'carbon_sequestration': "Ladywell has more tree cover than London on average: a quarter of the ward lies under tree canopy, against about a fifth across both Lewisham and London. Counting grass, gardens and shrubs too, almost half the ward (46.6%) is green, a little less than London's 51.7%. Trees and plants take carbon dioxide from the air and store it as they grow, and many of the borough's trees grow in private gardens, where the council has limited control.",
         'biodiversity_support': "London's first Local Nature Recovery Strategy marks about a quarter (26.5%) of Ladywell's land as a place where nature could recover, more than across Lewisham (19.5%). Most of it is parks and open spaces, with woodland, lowland meadow, floodplain and river habitat also identified. The map gives these places weight: planning decisions must take the strategy into account, and it is meant to steer money for nature towards them.",
         'energy_harvesting': "Energy used in Lewisham works out at about 10.1 megawatt-hours per resident a year (a megawatt-hour is 1,000 kilowatt-hours, the unit on household bills), less than London's 14.0, because businesses, industry and transport use less here; home use per resident is close to London's. Very little energy is harvested locally: solar panels in the borough generated the equivalent of 1.1% of its electricity use in 2024. Household recycling reached 27.2% in 2024/25, missing the council's 40% target; its recycling plan says recycling is harder in flats, and the borough has a high proportion of them.",
-        'air_quality_regulation': "Ladywell's air is cleaner than it was in 2019; across London, the Greater London Authority largely attributes the fall in nitrogen dioxide to 2022 to the Ultra Low Emission Zone's expansion to inner London and cleaner vehicles. Modelled background nitrogen dioxide, away from the busiest roads, was 18.5 micrograms per cubic metre of air in 2024, much lower than the legal limit of 40 but still almost double the World Health Organization's guideline of 10.",
+        'air_quality_regulation': "Across London, the Greater London Authority largely attributes nitrogen dioxide's fall from 2019 to 2022 to the Ultra Low Emission Zone's expansion to inner London and cleaner vehicles. Ladywell's modelled background nitrogen dioxide, away from the busiest roads, was 13.3 micrograms per cubic metre of air in 2025, well under the legal limit of 40 but still about a third above the World Health Organization's guideline of 10.",
         'temperature_regulation': "Lewisham's greenhouse gas emissions have more than halved since 2005, to about 2.1 tonnes per resident, below London's 3.0. Homes are the largest source, at 45%, and the biggest fall since 2015 came from landfill. Locally, Ladywell runs slightly warm in summer, about 0.25°C above London's average, which matters because high summer temperatures are linked to early deaths in cities.",
         'wellbeing': "Almost every Ladywell household (99.8%) lives within a 15-minute walk of green or blue space, against 63.4% across Lewisham. Most can also reach a river, lake or large pond, but small green spaces right by home are rarer: only a quarter of households have one. Time in nature matters: people who spend at least two hours a week in nature are more likely to report good health and wellbeing.",
     };
@@ -700,7 +714,7 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
         // Local ecological: air quality regulation
 
         if (baseName === 'Annual average air pollution, micrograms per cubic metre') {
-            return `In 2024, Ladywell's modelled background nitrogen dioxide level, away from the busiest roads, was 18.5 micrograms per cubic metre of air. That is well under the legal limit of 40, but almost double the World Health Organization's (WHO) guideline of 10. Fine particles follow the same pattern: 9.0, against a legal limit of 20 and a WHO guideline of 5. Both are lower than in 2019. The Greater London Authority largely credits London's fall in nitrogen dioxide from 2019 to 2022 to the Ultra Low Emission Zone's expansion to inner London and cleaner vehicles. Pollution like this can harm the airways, heart and lungs, from coughing and asthma attacks to long-term heart and lung disease; children, older people and those with heart or lung conditions are more vulnerable.`;
+            return `In 2025, Ladywell's modelled background nitrogen dioxide, away from the busiest roads, was 13.3 micrograms per cubic metre of air, under the legal limit of 40 but about a third above the World Health Organization's (WHO) guideline of 10. Fine particles were 8.6, against a legal limit of 20 and a WHO guideline of 5. The government switched to a new model this year, so these figures aren't comparable with earlier years; under the old model, nitrogen dioxide fell from 2019, credited by the Greater London Authority to the Ultra Low Emission Zone's expansion to inner London and cleaner vehicles. This pollution can harm the airways, heart and lungs, from coughing and asthma attacks to long-term disease; children, older people and those with heart or lung conditions are more vulnerable.`;
         }
 
         // Local ecological: temperature regulation
@@ -710,6 +724,10 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
 
         if (baseName === 'Summer air temperature compared with the London average (°C)') {
             return `Across Ladywell's seven neighbourhoods, the average summer air temperature from 2018 to 2022 was 18.21°C: 0.25°C above the London average and warmer than Lewisham's 18.05°C. One corner of the ward, covering two neighbourhoods, ran almost 0.8°C above London's average. Heat matters for health: a study of 93 European cities linked urban heat to around 4% of summer deaths in 2015. Street Trees for Living, a Lewisham tree charity, notes that trees shading pavements and homes help reduce summer temperatures.`;
+        }
+
+        if (baseName === 'Extreme Heat Vulnerability Index (EHVI) rank') {
+            return `Ladywell's 7 neighbourhoods rank, on average, 10,196th most vulnerable to extreme heat of England's 33,755 neighbourhoods - lower ranks mean greater vulnerability. Ladywell is less vulnerable than Lewisham's average (4,895th) or London's (5,257th). The index combines five factors: ability to prepare and respond (income, renting, English proficiency, healthcare access), access to cooling green and blue space, numbers of older people, young children and people with a limiting condition, the outdoor environment (tree cover, air quality, future hot days), and housing (energy efficiency, overcrowding, private outdoor space). A 2026 heatwave killed over 2,700 people in England and Wales, with older people, young children and those with health conditions most at risk. This is the index's first release, so no trend exists yet.`;
         }
 
         // Local ecological: wellbeing
@@ -1434,6 +1452,11 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                     action: "Join Mums for Lungs' Lewisham group",
                     text: `Volunteers campaigning for cleaner air in Lewisham, pressing the council and raising awareness locally, especially of the harm from wood burning. Get in touch through its website to join.`,
                     url: 'https://www.mumsforlungs.org/local-groups'
+                },
+                {
+                    action: 'Sign up for Lewisham\'s air pollution alerts',
+                    text: `Lewisham's air quality service sends free SMS or email alerts when pollution is forecast moderate, high or very high, so people with asthma or lung conditions can plan ahead.`,
+                    url: 'https://airquality.lewisham.gov.uk/'
                 }
             ];
         }
@@ -1769,7 +1792,7 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
     let html = `
         <div class="ring-label ${ring}">${ringLabel}</div>
         <h2 class="detail-dimension-name">${formatDimensionName(dimension.dimension)}</h2>
-        <div class="detail-status-pill ${status}">${statusLabel}</div>
+        <div class="detail-status-pill" style="background:${pillBg}; color:${pillText}">${statusLabel}</div>
         <p class="plain-english">${plainEnglishText}</p>
         <div class="section-divider"></div>
     `;
@@ -1814,8 +1837,15 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
             `;
         });
 
-        // Render trend chart for this group (no divider before chart)
-        html += renderTrendChart(indicators, firstIndicator);
+        // Render trend chart for this group (no divider before chart). The EHVI indicator has
+        // no trend yet (first release, nothing to compare against) - a choropleth of Ladywell's
+        // 7 LSOAs is more useful there, filled in asynchronously after this HTML is injected
+        // (renderHeatVulnerabilityMap, called below after container.innerHTML is set).
+        if (baseName === 'Extreme Heat Vulnerability Index (EHVI) rank') {
+            html += '<div class="detail-section"><div id="heat-vulnerability-map"></div></div>';
+        } else {
+            html += renderTrendChart(indicators, firstIndicator);
+        }
 
         // Add source line for this group
         const geoLabel = geographyLabel(firstIndicator.geography_of_data);
@@ -1943,6 +1973,68 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
     }
 
     container.innerHTML = html;
+    if (document.getElementById('heat-vulnerability-map')) {
+        renderHeatVulnerabilityMap();
+    }
+}
+
+// 5 nationally-calibrated bands across all 33,755 English LSOAs (quintiles of 6,751 LSOAs
+// each), green-to-maroon colours sampled from OCSI/CDRC's own EHVI map tool. Lower rank =
+// more vulnerable, so band 1 (the lowest rank numbers) is the darkest colour.
+const EHVI_BANDS = [
+    { max: 6751, color: '#650004' },
+    { max: 13502, color: '#CA0010' },
+    { max: 20253, color: '#E49040' },
+    { max: 27004, color: '#FED86D' },
+    { max: Infinity, color: '#94C47F' }
+];
+function ehviColor(rank) {
+    return EHVI_BANDS.find(b => rank <= b.max).color;
+}
+
+async function renderHeatVulnerabilityMap() {
+    const container = document.getElementById('heat-vulnerability-map');
+    if (!container) return;
+    try {
+        const response = await fetch('data/ladywell_heat_vulnerability_map.json?v=' + Date.now());
+        const data = await response.json();
+
+        // Rest-of-Lewisham context first (grey, so Ladywell's 7 neighbourhoods read against
+        // the borough they sit in, not floating in blank space), then the Ravensbourne (the
+        // river that runs through Ladywell Fields) as a landmark, then Ladywell's own 7
+        // neighbourhoods on top, coloured and with a bolder outline so they stand out.
+        const contextPolygons = (data.contextLsoas || []).map(l =>
+            `<path d="${l.path}" fill="#D8D2C4" stroke="#F2E7D2" stroke-width="1"/>`
+        ).join('');
+        const river = data.riverPath
+            ? `<path d="${data.riverPath}" fill="none" stroke="#7FB3D5" stroke-width="2.5" stroke-linecap="round"/>`
+            : '';
+        const polygons = data.lsoas.map(l => `
+            <path d="${l.path}" fill="${ehviColor(l.ehviRank)}" stroke="#FFFFFF" stroke-width="2">
+                <title>${l.name}: rank ${l.ehviRank.toLocaleString('en-GB')} of 33,755 (score ${l.ehviScore.toFixed(1)})</title>
+            </path>
+        `).join('');
+
+        const legendStrip = EHVI_BANDS.map(b => `<span style="flex:1; background:${b.color};"></span>`).join('');
+
+        container.innerHTML = `
+            <h3>Extreme heat vulnerability by neighbourhood</h3>
+            <svg viewBox="${data.viewBox}" style="width:100%; max-width:480px; height:auto; display:block;">
+                ${contextPolygons}
+                ${river}
+                ${polygons}
+            </svg>
+            <div style="display:flex; height:12px; border-radius:3px; overflow:hidden; margin-top:10px; max-width:480px;">${legendStrip}</div>
+            <div style="display:flex; justify-content:space-between; font-size:11.5px; opacity:0.7; max-width:480px; margin-top:3px;">
+                <span>Most vulnerable fifth nationally</span>
+                <span>Least vulnerable fifth</span>
+            </div>
+            <p style="font-size:12.5px; opacity:0.7; margin-top:8px;">Ladywell's 7 neighbourhoods (LSOAs, coloured), shown against the rest of Lewisham (grey) and the Ravensbourne, for context. Hover a neighbourhood for its exact rank and score.</p>
+        `;
+    } catch (e) {
+        console.log('Could not load heat vulnerability map:', e);
+        container.innerHTML = '';
+    }
 }
 
 function groupDimensions(dimensions) {

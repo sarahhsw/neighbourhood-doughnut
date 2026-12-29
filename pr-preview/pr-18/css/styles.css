@@ -203,7 +203,7 @@ h1 {
 #mark-tooltip {
     position: fixed;
     display: none;
-    max-width: 260px;
+    max-width: 300px;
     padding: 10px 14px;
     background: #fff;
     border: 1px solid rgba(0, 0, 0, 0.15);

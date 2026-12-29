@@ -226,6 +226,19 @@ g.mark-tip:hover, g.mark-tip:focus-visible { opacity: 0.8; }
 .chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .chart-legend i { width: 11px; height: 11px; border-radius: 2px; }
 
+/* Buttons that switch a map between layers */
+.map-switch { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.map-switch button {
+    background: var(--card);
+    border: 2px solid var(--ink);
+    border-radius: 20px;
+    padding: 6px 12px;
+    font: 600 12.5px var(--font-sans);
+    color: var(--ink);
+    cursor: pointer;
+}
+.map-switch button[aria-pressed="true"] { background: var(--ink); color: var(--card); }
+
 /* Empty state */
 .empty-state {
     font-size: 12.5px;

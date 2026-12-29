@@ -261,14 +261,15 @@ function renderTrendChart(allIndicators, dimension) {
     });
     const showLegend = seriesList.length > 1;
 
-    // Chart dimensions - widen the right margin when legend labels are long (on phones the
-    // legend goes under the chart instead, so the plot takes the full width)
+    // Chart dimensions - the legend sits in the right margin when its labels are short. On
+    // phones, or when they are long, it goes under the chart so the plot takes the full width.
     const { compact, width } = chartFrame();
-    const height = 280;
     const longestLabel = showLegend ? Math.max(...seriesList.map(s => s.label.length)) : 0;
+    const legendBelow = showLegend && (compact || longestLabel > 20);
+    const height = legendBelow && !compact ? 340 : 280;
     const margin = compact
         ? { top: 12, right: 20, bottom: 30, left: 40 }
-        : { top: 20, right: Math.max(120, Math.ceil(40 + longestLabel * 6.2)), bottom: 35, left: 50 };
+        : { top: 20, right: legendBelow ? 20 : Math.max(120, Math.ceil(40 + longestLabel * 6.2)), bottom: 35, left: 50 };
     const chartWidth = width - margin.left - margin.right;
     const chartHeight = height - margin.top - margin.bottom;
 
@@ -358,7 +359,7 @@ function renderTrendChart(allIndicators, dimension) {
         // series label, or the same suffix extraction as the headline value-readout
         // labels, not the full indicator name - otherwise a long base name (e.g. "% of
         // children with obesity (Reception)") gets clipped instead of just reading "Reception".
-        if (showLegend && !compact) {
+        if (showLegend && !legendBelow) {
             const legendY = margin.top + seriesIndex * 20;
             svg += `
                 <line x1="${width - margin.right + 10}" y1="${legendY}" x2="${width - margin.right + 30}" y2="${legendY}" stroke="${color}" stroke-width="2"/>
@@ -407,7 +408,7 @@ function renderTrendChart(allIndicators, dimension) {
 
     svg += `
             </svg>
-            ${showLegend && compact ? chartLegend(seriesList.map((s, i) => ({ label: s.label, color: seriesColor(s, i) }))) : ''}
+            ${legendBelow ? chartLegend(seriesList.map((s, i) => ({ label: s.label, color: seriesColor(s, i) }))) : ''}
         </div>
     `;
 
@@ -1225,8 +1226,7 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                     { name: 'Spending at least 120 minutes a week in nature is associated with good health and wellbeing - White et al., Scientific Reports (2019)', url: 'https://www.nature.com/articles/s41598-019-44097-3' }
                 ],
                 summary: `<p>People who spend two hours a week in nature tend to report better health and wellbeing. A study of nearly 20,000 people in England, published in Scientific Reports in 2019, found that people who spent at least that long were significantly more likely to report good health and high wellbeing than those who spent none. The benefit levelled off at about three to five hours.</p>
-                    <p>It made no difference whether the time came in one long visit or several short ones, and the pattern held for older adults and people with long-term health conditions.</p>
-                    <p>The link appeared in greener and less green neighbourhoods alike. People do travel to reach nature: those in the least green areas were more likely to spend two hours a week in it than people in greener ones. Nature close to home spares people that journey.</p>`
+                    <p>It made no difference whether the time came in one long visit or several short ones, and the pattern held for older adults and people with long-term health conditions.</p>`
             }
         };
         if (ECO_RESEARCH[dimensionName]) {
@@ -2424,7 +2424,7 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
     if (document.getElementById('nature-recovery-map')) {
         renderNatureRecoveryMap();
     }
-    container.querySelectorAll('.area-map').forEach(renderAreaMap);
+    container.querySelectorAll('.area-map').forEach(el => renderAreaMap(el));
 }
 
 // Data: data/pipeline/build_nature_recovery_map.py. APIB = Areas of Particular Importance for
@@ -2505,10 +2505,30 @@ const AREA_MAPS = {
         caption: "Ladywell is outlined, with the Ravensbourne in blue. Hover over or tap a park, a cemetery or the streets around them to see how much of it is woodland or under trees. The map draws on different surveys from the 25% above: laser scans from 2018 and 2020 for street and garden trees, and a 2025 map of larger woods."
     },
     'Annual average air pollution, micrograms per cubic metre': {
-        file: 'air',
-        title: 'Nitrogen dioxide street by street, 2022',
-        bands: [['#FBE9C0', 'Under 21'], ['#F5CC86', '21 to 22'], ['#E9A055', '22 to 24'], ['#CF6B38', '24 to 30'], ['#9E3527', '30 to 40'], ['#560A14', 'Over 40, the legal limit']],
-        caption: "Micrograms per cubic metre of air, averaged over 2022 and modelled for every 20-metre square. Pollution follows the main roads, but every part of the ward was above the World Health Organization's guideline of 10. Hover over or tap a main road to see its level. These figures include each road's own traffic, so don't compare them with the background figure above."
+        choose: 'Pollutant',
+        layers: [
+            {
+                label: 'Nitrogen dioxide',
+                file: 'air',
+                title: 'Nitrogen dioxide street by street, 2022',
+                bands: [['#FBE9C0', 'Under 21'], ['#F5CC86', '21 to 22'], ['#E9A055', '22 to 24'], ['#CF6B38', '24 to 30'], ['#9E3527', '30 to 40'], ['#560A14', 'Over 40, the legal limit']],
+                caption: "Micrograms per cubic metre of air, averaged over 2022 and modelled for every 20-metre square. Pollution follows the main roads, but every part of the ward was above the World Health Organization's guideline of 10. Hover over or tap a main road to see its level. These figures include each road's own traffic, so don't compare them with the background figure above."
+            },
+            {
+                label: 'Fine particles (PM2.5)',
+                file: 'air_pm25',
+                title: 'Fine particles street by street, 2022',
+                bands: [['#FBE9C0', 'Under 9.2'], ['#F5CC86', '9.2 to 9.4'], ['#E9A055', '9.4 to 9.8'], ['#CF6B38', '9.8 to 10.5'], ['#9E3527', '10.5 or more']],
+                caption: "Micrograms per cubic metre of air, averaged over 2022 and modelled for every 20-metre square. Levels vary less from street to street than nitrogen dioxide, and are strongly influenced by pollution from the wider region. Every part of the ward was under the legal limit of 20 but above the World Health Organization's guideline of 5. Hover over or tap a main road to see its level. These 2022 figures include each road's own traffic, so don't compare them with the background figures above."
+            },
+            {
+                label: 'Up to 10 microns (PM10)',
+                file: 'air_pm10',
+                title: 'All particles up to 10 microns street by street, 2022',
+                bands: [['#FBE9C0', 'Under 16'], ['#F5CC86', '16 to 16.5'], ['#E9A055', '16.5 to 18'], ['#CF6B38', '18 to 20'], ['#9E3527', '20 or more']],
+                caption: "Micrograms per cubic metre of air, averaged over 2022 and modelled for every 20-metre square. PM10 is every particle up to 10 microns (thousandths of a millimetre) across: fine particles plus larger ones, such as dust from building work and traffic. Every part of the ward was under the annual legal limit of 40 but above the World Health Organization's guideline of 15. Hover over or tap a main road to see its level. These 2022 figures include each road's own traffic, so don't compare them with the background figures above."
+            }
+        ]
     },
     '% of households within a 15-minute walk of green or blue space': {
         file: 'doorstep',
@@ -2548,11 +2568,15 @@ const AREA_MAPS = {
     }
 };
 
-async function renderAreaMap(container) {
-    const map = AREA_MAPS[container.dataset.indicator];
+// A map with `layers` gets a row of buttons that switch between them; `picked` is the one shown.
+async function renderAreaMap(container, picked = 0) {
+    const entry = AREA_MAPS[container.dataset.indicator];
+    const map = entry.layers ? entry.layers[picked] : entry;
+    container.dataset.picked = picked;
     try {
         const response = await fetch(`data/maps/${map.file}.json?v=${Date.now()}`);
         const data = await response.json();
+        if (Number(container.dataset.picked) !== picked) return; // another layer was picked while this one loaded
         const tip = (name, rows) => `class="mark-tip" tabindex="0" role="img" aria-label="${name}. ${rows.replace(/\|/g, '. ')}" data-tip-title="${name}" data-tip-rows="${rows}"`;
         // Shapes with a name are the ones a reader can hover over or tap; `inside: false` with
         // no name is surrounding context, so it is faded.
@@ -2570,8 +2594,13 @@ async function renderAreaMap(container) {
                 <span style="flex:none; width:14px; height:14px; border-radius:3px; background:${colour}; border:1px solid rgba(58,58,58,0.35);"></span>${label}
             </span>`).join('');
 
+        const switcher = entry.layers ? `<div class="map-switch" role="group" aria-label="${entry.choose}">${entry.layers.map((l, i) =>
+            `<button type="button" aria-pressed="${i === picked}">${l.label}</button>`).join('')}</div>` : '';
+        const hadFocus = container.contains(document.activeElement);
+
         container.innerHTML = `
             <h3>${map.title}</h3>
+            ${switcher}
             <svg viewBox="${data.viewBox}" style="width:100%; max-width:480px; height:auto; display:block; background:#E4DCCB; border-radius:4px;">
                 ${data.zones ? `<path d="${data.wardPath}" fill="#FBF6EA"/>` : ''}
                 ${areas}
@@ -2584,6 +2613,9 @@ async function renderAreaMap(container) {
             <p style="font-size:11px; opacity:0.6; margin-top:4px; max-width:480px;">Map data: ${data.source}</p>
         `;
         attachMarkTooltips(container);
+        const buttons = container.querySelectorAll('.map-switch button');
+        buttons.forEach((b, i) => b.addEventListener('click', () => renderAreaMap(container, i)));
+        if (hadFocus && buttons.length) buttons[picked].focus({ preventScroll: true });
     } catch (e) {
         console.log(`Could not load the ${map.file} map:`, e);
         container.innerHTML = '';

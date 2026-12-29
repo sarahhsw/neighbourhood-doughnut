@@ -116,6 +116,8 @@ when you're doing something this file doesn't cover.
 - When explaining why something helps, cover the main benefits to the wider system, to bills and to the community before trimming to the cap. [2.5]
 - Never tell the reader about our research process: no targets that don't fit, no figures a document dropped, no mismatches between sources, no version history ("first covered 2023 to 2025; its latest update runs to 2026": the title carries the dates). Test each sentence: does it tell the reader about Ladywell or the policy, or about how we checked it? Put them in `source.notes` or the claims log. [2.2]
 - On phones, charts fill the column and legends sit under them; use `chartFrame()` and `chartLegend()`. [2.5]
+- A long legend goes under the chart on every screen, never beside it where it squeezes the plot; a chart should not look smaller than the map next to it. [2.5]
+- If a map's source covers every measure the page's chart plots, offer them all with buttons (`layers` in `AREA_MAPS`). [2.5]
 
 ## Context cards [3]
 
@@ -131,7 +133,7 @@ when you're doing something this file doesn't cover.
 - If a card's document is more than about five years old, look for the programme or strategy that superseded it. [3.1]
 - Structure a council-plan card as problem, response, takeaway; end with the one thing the reader should remember. [3.2]
 - Never label a sentence "The takeaway:"; let the narrative carry the point, and cut a closing sentence that only repeats the card. [3.2]
-- Never pass on a study's statistical controls as a finding ("neighbourhood greenness did not explain the link"); say what it means for the reader, and how it squares with the page's own indicator. [3.1]
+- Leave out what a study statistically controlled for; if such a sentence confuses, cut it rather than explain it. [3.1]
 - Order a council-plan card: what the plan is and its aims, what it does, its priorities, then the so-what. [3.2]
 - If a strategy sets out its own principles or aims, list them in its card before its legal status and tools; they say why it exists. [3.2]
 - Make policy cards scannable: when a plan has three or more aims, actions or barriers, use a short lead-in, one bold-labelled bullet each (a full sentence), and a short close. No paragraph over 100 words in any card. [3.2]

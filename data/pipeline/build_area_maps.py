@@ -1,8 +1,9 @@
 """
-Builds eight maps drawn by renderAreaMap() in site/js/app.js, one JSON file each in site/data/maps/:
+Builds the maps drawn by renderAreaMap() in site/js/app.js, one JSON file each in site/data/maps/:
 
     trees.json      tree crowns (Forest Research trees outside woodland v2 + National Forest Inventory 2025)
-    air.json        nitrogen dioxide in 20 m squares (London Atmospheric Emissions Inventory 2022)
+    air.json        nitrogen dioxide in 20 m squares (London Atmospheric Emissions Inventory 2022); same for
+                    air_pm25.json and air_pm10.json, the other two choices on that map
     doorstep.json   % of homes with a green space of 0.5 ha within a 200 m walk (Defra, March 2026), by Output Area
     fuel.json       % of households in fuel poverty (DESNZ, 2024 data), by LSOA, whole borough
     flood.json      flood risk from rivers and surface water, High/Medium/Low (Environment Agency, late 2026)
@@ -195,16 +196,26 @@ def trees(ward):
     })
 
 
-NO2_LIMITS = [21, 22, 24, 30, 40]
+# One map per pollutant: file name, layer in the inventory's download, name, band limits, legal limit, WHO guideline
+POLLUTANTS = [
+    ("air", "NO2", "nitrogen dioxide", [21, 22, 24, 30, 40], 40, 10),
+    ("air_pm25", "PM25", "fine particles, PM2.5", [9.2, 9.4, 9.8, 10.5], 20, 5),
+    ("air_pm10", "PM10m", "particles up to 10 microns, PM10", [16, 16.5, 18, 20], 40, 15),
+]
 MAIN_ROADS = ["Lewisham High Street", "Brockley Road", "Loampit Vale", "Loampit Hill", "Ladywell Road", "Courthill Road", "Adelaide Avenue"]
 
 
 def air(ward):
+    for pollutant in POLLUTANTS:
+        air_map(ward, *pollutant)
+
+
+def air_map(ward, name, layer, label, limits, legal, guideline):
     f = Frame(ward, 60)
-    grid_file = CACHE / "no2.npy"
-    head_file = CACHE / "no2.json"
+    grid_file = CACHE / f"{layer.lower()}.npy"
+    head_file = CACHE / f"{layer.lower()}.json"
     if not grid_file.exists():
-        with zipfile.ZipFile(cached("laei.zip", LAEI_ZIP)).open("ASCII/LAEI2022_V1_NO2.asc") as fh:
+        with zipfile.ZipFile(cached("laei.zip", LAEI_ZIP)).open(f"ASCII/LAEI2022_V1_{layer}.asc") as fh:
             lines = io.TextIOWrapper(fh)
             head = {k.lower(): float(v) for k, v in (next(lines).split() for _ in range(6))}
             np.save(grid_file, np.loadtxt(lines))
@@ -220,23 +231,25 @@ def air(ward):
             cells.append((grid[row, col], box(x, y - cs, x + cs, y)))
     c = gpd.GeoDataFrame({"v": [v for v, _ in cells]}, geometry=[g for _, g in cells], crs=27700)
     c = c[c.intersects(ward)].copy()
-    c["band"] = [band(v, NO2_LIMITS) for v in c.v]
+    c["band"] = [band(v, limits) for v in c.v]
     centre = c[c.within(ward) | c.centroid.within(ward)]
-    print(f"  ward mean {centre.v.mean():.1f}, min {centre.v.min():.1f}, max {centre.v.max():.1f}; "
-          f"over 40: {(centre.v > 40).sum()} of {len(centre)} squares; over 20: {(centre.v > 20).mean():.0%}")
+    print(f"  {layer}: ward mean {centre.v.mean():.1f}, min {centre.v.min():.1f}, max {centre.v.max():.1f}; over legal limit: "
+          f"{(centre.v > legal).sum()} of {len(centre)} squares; over WHO guideline: {(centre.v > guideline).mean():.0%}; "
+          f"deciles {np.percentile(centre.v, range(10, 100, 10)).round(1).tolist()}")
 
     roads = in_box(ROADS, ward)
     lines = []
-    for name in MAIN_ROADS:
-        line = roads[roads.name1 == name].union_all().intersection(ward)
+    digits = 0 if layer == "NO2" else 1  # particles vary too little for whole numbers
+    for road in MAIN_ROADS:
+        line = roads[roads.name1 == road].union_all().intersection(ward)
         parts = [g for g in getattr(line, "geoms", [line]) if g.length]
         along = [grid[int((top - p.y) / cs), int((p.x - left) / cs)]
                  for g in parts for p in (g.interpolate(d) for d in np.arange(0, g.length, 1))]
-        rows = f"Average along the road: {np.mean(along):.0f}|Highest point: {max(along):.0f}"
-        print(f"  {name}: {rows}")
-        lines.append({"name": name, "path": f.path(line, 2), "rows": rows})
-    save("air", {
-        "source": "Greater London Authority and Transport for London, London Atmospheric Emissions Inventory 2022 (nitrogen dioxide, 20 m grid), Open Government Licence v3" + BOUNDARY_CREDIT,
+        rows = f"Average along the road: {np.mean(along):.{digits}f}|Highest point: {max(along):.{digits}f}"
+        print(f"  {road}: {rows}")
+        lines.append({"name": road, "path": f.path(line, 2), "rows": rows})
+    save(name, {
+        "source": f"Greater London Authority and Transport for London, London Atmospheric Emissions Inventory 2022 ({label}, 20 m grid), Open Government Licence v3" + BOUNDARY_CREDIT,
         "wardPath": f.path(ward), "riverPath": "",
         "areas": [{"band": int(b), "path": f.path(s.union_all().intersection(ward), 0.5)} for b, s in c.groupby("band")],
         "lines": lines,

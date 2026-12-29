@@ -1431,7 +1431,7 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                 {
                     title: 'Global research on cutting leaks and sewer blockages',
                     summary: `<p>Leaks and sewer blockages often build up out of sight. Tokyo and Dublin cut them by tackling the source: leak-prone pipes and kitchen grease.</p>
-                    <p>Tokyo lost 10.2% of its water in 1992 and 3.5% in 2024, after a low of 2% in 2012. It has replaced nearly all its lead pipes, which corroded and leaked, and crews check the network block by block, listening at night for hidden leaks. About 97% of repairs are on the small pipes that serve individual buildings. Customers own these, but the city usually fixes them for free up to the water meter.</p>
+                    <p>Tokyo lost 10.2% of its water in 1992 and 3.5% in 2024. It has replaced nearly all its lead pipes, which corroded and leaked, and crews check the network block by block, listening at night for hidden leaks. About 97% of repairs are on the small pipes that serve individual buildings. Customers own these, but the city usually fixes them for free up to the water meter.</p>
                     <p>Dublin began licensing food outlets in 2008, inspecting them about three times a year on average. By 2014 the share with suitable grease traps had risen from 14% to 80%. Grease blockages fell from over 1,000 a year to under 100.</p>
                     <p>Thames Water has over 70,000 sensors listening for leaks. Its food outlet inspections are targeted at some businesses, while Dublin's programme covered them all.</p>`,
                     sources: [

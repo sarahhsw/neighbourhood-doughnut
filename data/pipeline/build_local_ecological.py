@@ -264,8 +264,10 @@ def build_energy_harvesting():
                 "aren't comparable: 134,195 solar sites in Great Britain had no local authority in 2018, against 1,158 in 2019, and the 2020 capacity figures "
                 "drop below 2019 (Lewisham 5.49 to 3.94 MW) while the number of sites rises. 2025 is slightly low: 31,900 "
                 "of 1.93 million UK solar sites not yet assigned to an authority. UK renewable share of generation 2025: 52.1% (DUKES 6.2). "
-                "Benefits of local generation: Local Power Plan and its evidence annex, sections 4.2.1, 5.2.1 and 5.2.2 (February 2026), "
-                "which adds that losses can rise if power is exported across local networks."
+                "Benefits of local generation: Local Power Plan and its evidence annex, sections 4.2.1 and 5.2.1 to 5.2.3 (February 2026), "
+                "which adds that losses can rise if power is exported across local networks. Grid congestion: National Energy System Operator, "
+                "Outturn Balancing Costs 2025/26 (November 2026): GBP 2.0bn on thermal constraints in Great Britain, up 15%; about 75% of the "
+                "cost linked to turning wind down went to other generators, typically gas, for replacement power."
             ),
         ),
         geography=GeographyLevel.BOROUGH_INHERITED,

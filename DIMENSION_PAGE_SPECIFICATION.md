@@ -1542,6 +1542,8 @@ claiming growth. The user also changed "Making electricity" to "Generating elect
 shouldn't replace the ordinary word for something. "Smaller per household: 90 watts against 113" also
 needed explaining: say how the average is made ("shared equally among all households") and name both
 places.
+The user then pointed out that the benefits listed missed grid congestion and lower bills. When asked for
+the benefits of something, check the list covers the system, bills and community before trimming to fit.
 
 **On phones, charts fill the column and legends go underneath (December 2026).** Trend charts kept
 their desktop 600px layout on phones, so the plot shrank beside its legend with tiny labels and

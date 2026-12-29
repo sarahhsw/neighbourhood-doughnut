@@ -1,0 +1,360 @@
+"""
+Builds five maps drawn by renderAreaMap() in site/js/app.js, one JSON file each in site/data/maps/:
+
+    trees.json      tree crowns (Forest Research trees outside woodland v2 + National Forest Inventory 2025)
+    air.json        nitrogen dioxide in 20 m squares (London Atmospheric Emissions Inventory 2022)
+    doorstep.json   % of homes with a green space of 0.5 ha within a 200 m walk (Defra, March 2026), by Output Area
+    fuel.json       % of households in fuel poverty (DESNZ, 2024 data), by LSOA, whole borough
+    digital.json    Digital Exclusion Risk Index v1.5 score (GMCA), by 2011 LSOA, whole borough
+
+All sources are under the Open Government Licence. City Hall's own tree canopy and green cover shapes
+(Datastore 2w4m3 and e56n0) are "All Rights Reserved", so they are not used here.
+
+Tree cover here (about 18% of the ward) is lower than City Hall's 25%, which is the page's headline:
+different surveys, dates and methods. The page says so.
+
+Needs: pip install geopandas shapely requests openpyxl numpy
+Run from the repo root:  python3 data/pipeline/build_area_maps.py [map ...]
+Downloads are kept in the folder named by MAP_CACHE (default: a temporary folder).
+"""
+import csv
+import io
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import zipfile
+from pathlib import Path
+
+import geopandas as gpd
+import numpy as np
+import openpyxl
+import requests
+from shapely.geometry import box
+
+sys.path.insert(0, str(Path(__file__).parent))
+from build_heat_vulnerability_map import EHVI_XLSX_URL, LADYWELL_LSOAS  # noqa: E402
+from build_nature_recovery_map import GREENSPACE_ZIP, RIVERS_URL, WARD, WARDS_URL, fetch_geojson, fetch_zip  # noqa: E402
+
+ROOT = Path(__file__).parent.parent.parent
+OUT = ROOT / "site" / "data" / "maps"
+CACHE = Path(os.environ.get("MAP_CACHE") or tempfile.mkdtemp())
+SIZE = 400
+ONS = "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/"
+LSOA21 = ONS + "LSOA_2021_EW_BSC_V4_RUC/FeatureServer/0/query"
+OA21 = ONS + "OA_2021_EW_BGC_V2_RUC/FeatureServer/0/query"
+OA11 = ONS + "OA_DEC_2011_BGC_EW_joined/FeatureServer/0/query"
+OA11_LOOKUP = ONS + "OA11_LSOA11_MSOA11_LAD11_EW_LUv2_b3fe7c68f4b2420185eaff6284d4c125/FeatureServer/0/query"
+ROADS = "https://services.arcgis.com/qHLhLQrcvEnxjtPr/arcgis/rest/services/OS_OpenRoads/FeatureServer/1/query"
+NFI = ("https://services2.arcgis.com/mHXjwgl3OARRqqD4/arcgis/rest/services/"
+       "National_Forest_Inventory_England_2025/FeatureServer/0/query")
+TOW = "https://environment.data.gov.uk/spatialdata/national-trees-outside-woodland-map-v2/wfs"
+TOW_LAYER = "dataset-bcf02d42-7467-44f2-aa23-43819c9a3526:FR_TOW_V2_London"
+LAEI_ZIP = "https://data.london.gov.uk/download/2lg5g/d44/LAEI2022-Concentrations-Data-ASCII.zip"
+GREEN_ODS = "https://assets.publishing.service.gov.uk/media/69a184aef534e7e99adaeab4/Access_to_green_and_blue_space_England_data_table.ods"
+FUEL_XLSX = "https://assets.publishing.service.gov.uk/media/6a02febf81a251700a20b42a/fuel-poverty-sub-regional-2026-2024-data-tables.xlsx"
+DERI = "https://raw.githubusercontent.com/GreaterManchesterODA/Digital-Exclusion-Risk-Index/main/Version%201.5/"
+DERI_SCORES = "LSOA calculations and scores (Great Britain level)_v1.5.csv"
+DERI_DATA = "DERI dataset_v1.5.csv"
+
+
+def cached(name, url):
+    path = CACHE / name
+    if not path.exists():
+        r = requests.get(url, timeout=120)
+        r.raise_for_status()
+        path.write_bytes(r.content)
+    return path
+
+
+def in_box(url, geom, **extra):
+    """Every feature of an ArcGIS layer that touches geom's bounding box, page by page."""
+    pages = []
+    while True:
+        page = fetch_geojson(url, where="1=1", geometry=",".join(map(str, geom.bounds)), inSR="27700",
+                             geometryType="esriGeometryEnvelope", spatialRel="esriSpatialRelIntersects",
+                             resultOffset=sum(map(len, pages)), resultRecordCount=1000, **extra)
+        pages.append(page)
+        if len(page) < 1000:
+            break
+    out = gpd.pd.concat(pages) if len(pages) > 1 else pages[0]
+    out["geometry"] = out.make_valid()
+    return out
+
+
+class Frame:
+    """A square window on the British National Grid, drawn as a 400 x 400 SVG."""
+
+    def __init__(self, geom, margin):
+        x0, y0, x1, y1 = geom.bounds
+        side = max(x1 - x0, y1 - y0) + 2 * margin
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        self.box = box(cx - side / 2, cy - side / 2, cx + side / 2, cy + side / 2)
+        self.x0, self.y1, self.k = cx - side / 2, cy + side / 2, SIZE / side
+
+    def path(self, geom, tolerance=1.5, digits=1):
+        out = []
+        for g in getattr(geom.simplify(tolerance), "geoms", [geom.simplify(tolerance)]):
+            if g.is_empty or g.geom_type not in ("Polygon", "LineString"):
+                continue
+            for ring in ([g.exterior, *g.interiors] if g.geom_type == "Polygon" else [g]):
+                pts = [f"{(x - self.x0) * self.k:.{digits}f},{(self.y1 - y) * self.k:.{digits}f}" for x, y, *_ in ring.coords]
+                out.append("M" + "L".join(pts) + ("Z" if g.geom_type == "Polygon" else ""))
+        return "".join(out)
+
+
+def river(frame):
+    r = in_box(RIVERS_URL, frame.box)
+    return frame.path(r[r.name1.fillna("").str.strip() == "Ravensbourne River"].union_all().intersection(frame.box), 3)
+
+
+def save(name, data):
+    OUT.mkdir(parents=True, exist_ok=True)
+    path = OUT / f"{name}.json"
+    path.write_text(json.dumps({"viewBox": f"0 0 {SIZE} {SIZE}", **data}, ensure_ascii=False, separators=(",", ":")) + "\n")
+    print(f"{name}: {len(data['areas'])} areas, {path.stat().st_size // 1024} KB")
+
+
+def band(value, limits):
+    """Index of the first limit the value is below; the last band is open-ended."""
+    return next((i for i, top in enumerate(limits) if value < top), len(limits))
+
+
+BOUNDARY_CREDIT = (". Boundaries: Office for National Statistics licensed under the Open Government Licence v3.0. "
+                   "Contains Ordnance Survey data © Crown copyright and database right 2026.")
+
+
+def pct(x):
+    return f"{x:.0f}%"
+
+
+def lsoa_names():
+    """LSOA code -> the House of Commons Library name of the wider area it sits in."""
+    ws = openpyxl.load_workbook(cached("ehvi.xlsx", EHVI_XLSX_URL), read_only=True, data_only=True)["Data"]
+    rows = ws.iter_rows(values_only=True)
+    head = next(rows)
+    code, name = head.index("LSOA Code"), head.index("MSOA Name")
+    return {r[code]: r[name] for r in rows}
+
+
+# ---------------------------------------------------------------- maps
+
+def trees(ward):
+    f = Frame(ward, 60)
+    target = CACHE / "tow.json"
+    if not target.exists():
+        b = ",".join(map(str, ward.buffer(50).bounds))
+        r = requests.get(TOW, timeout=60, params={
+            "service": "WFS", "version": "2.0.0", "request": "GetFeature", "typeNames": TOW_LAYER,
+            "bbox": b + ",EPSG:27700", "srsName": "EPSG:27700", "outputFormat": "application/json"})
+        r.raise_for_status()
+        target.write_bytes(r.content)
+    t = gpd.read_file(target).set_crs(27700, allow_override=True)
+    t["geometry"] = t.make_valid()
+    t = t[t.intersects(ward)]
+    woods = in_box(NFI, ward)
+    woods = woods[woods.CATEGORY == "Woodland"].union_all().intersection(ward)
+    lone = t[t.woodland_type == "Lone Tree"].union_all().intersection(ward).difference(woods)
+    groups = t[t.woodland_type != "Lone Tree"].union_all().intersection(ward).difference(woods).difference(lone)
+    cover = woods.union(lone).union(groups)
+
+    fetch_zip(GREENSPACE_ZIP, CACHE / "greenspace")
+    g = gpd.read_file(next((CACHE / "greenspace").rglob("*GreenspaceSite.shp")), bbox=ward.bounds)
+    places = {
+        "Brockley and Ladywell Cemeteries": ["Brockley Cemetery", "Ladywell Cemetery"],
+        "Hilly Fields": ["Hilly Fields Park"], "Ladywell Fields": ["Ladywell Fields"], "Lewisham Park": ["Lewisham Park"],
+    }
+    zones, rest = [], ward
+    for name, sites in places.items():
+        z = g[g.distName1.isin(sites)].make_valid().union_all().buffer(8).buffer(-8).intersection(ward)
+        zones.append((name, z))
+        rest = rest.difference(z)
+    zones.append(("Everywhere else: streets, gardens and smaller green spaces", rest))
+    for name, z in zones:
+        print(f"  {name}: {100 * cover.intersection(z).area / z.area:.1f}% of {z.area / 1e4:.1f} ha")
+    print(f"  ward: {100 * cover.area / ward.area:.1f}%; crowns {len(t)}; lidar years {t.lidar_year.value_counts().to_dict()}")
+    save("trees", {
+        "source": "Forest Research, Trees Outside Woodland Map v2, and Forestry Commission, National Forest Inventory England 2025, Open Government Licence v3. "
+                  "© Forestry Commission copyright" + BOUNDARY_CREDIT,
+        "wardPath": f.path(ward), "riverPath": river(f),
+        "areas": [{"band": i, "path": f.path(geom, 0.8)} for i, geom in enumerate((woods, groups, lone))],
+        "zones": [{"name": n, "path": f.path(z), "rows": f"About {pct(100 * cover.intersection(z).area / z.area)} is under trees"}
+                  for n, z in zones],
+    })
+
+
+NO2_LIMITS = [21, 22, 24, 30, 40]
+MAIN_ROADS = ["Lewisham High Street", "Brockley Road", "Loampit Vale", "Loampit Hill", "Ladywell Road", "Courthill Road", "Adelaide Avenue"]
+
+
+def air(ward):
+    f = Frame(ward, 60)
+    grid_file = CACHE / "no2.npy"
+    head_file = CACHE / "no2.json"
+    if not grid_file.exists():
+        with zipfile.ZipFile(cached("laei.zip", LAEI_ZIP)).open("ASCII/LAEI2022_V1_NO2.asc") as fh:
+            lines = io.TextIOWrapper(fh)
+            head = {k.lower(): float(v) for k, v in (next(lines).split() for _ in range(6))}
+            np.save(grid_file, np.loadtxt(lines))
+        head_file.write_text(json.dumps(head))
+    grid, h = np.load(grid_file), json.loads(head_file.read_text())
+    cs, left, top = h["cellsize"], h["xllcorner"], h["yllcorner"] + h["nrows"] * h["cellsize"]
+
+    x0, y0, x1, y1 = ward.bounds
+    cells = []
+    for row in range(int((top - y1) / cs), int((top - y0) / cs) + 1):
+        for col in range(int((x0 - left) / cs), int((x1 - left) / cs) + 1):
+            x, y = left + col * cs, top - row * cs
+            cells.append((grid[row, col], box(x, y - cs, x + cs, y)))
+    c = gpd.GeoDataFrame({"v": [v for v, _ in cells]}, geometry=[g for _, g in cells], crs=27700)
+    c = c[c.intersects(ward)].copy()
+    c["band"] = [band(v, NO2_LIMITS) for v in c.v]
+    centre = c[c.within(ward) | c.centroid.within(ward)]
+    print(f"  ward mean {centre.v.mean():.1f}, min {centre.v.min():.1f}, max {centre.v.max():.1f}; "
+          f"over 40: {(centre.v > 40).sum()} of {len(centre)} squares; over 20: {(centre.v > 20).mean():.0%}")
+
+    roads = in_box(ROADS, ward)
+    lines = []
+    for name in MAIN_ROADS:
+        line = roads[roads.name1 == name].union_all().intersection(ward)
+        parts = [g for g in getattr(line, "geoms", [line]) if g.length]
+        along = [grid[int((top - p.y) / cs), int((p.x - left) / cs)]
+                 for g in parts for p in (g.interpolate(d) for d in np.arange(0, g.length, 1))]
+        rows = f"Average along the road: {np.mean(along):.0f}|Highest point: {max(along):.0f}"
+        print(f"  {name}: {rows}")
+        lines.append({"name": name, "path": f.path(line, 2), "rows": rows})
+    save("air", {
+        "source": "Greater London Authority and Transport for London, London Atmospheric Emissions Inventory 2022 (nitrogen dioxide, 20 m grid), Open Government Licence v3" + BOUNDARY_CREDIT,
+        "wardPath": f.path(ward), "riverPath": "",
+        "areas": [{"band": int(b), "path": f.path(s.union_all().intersection(ward), 0.5)} for b, s in c.groupby("band")],
+        "lines": lines,
+    })
+
+
+DOORSTEP_LIMITS = [0.01, 25, 50, 75]
+
+
+def green_space_table():
+    """Defra's row for every Lewisham Output Area; it also says which LSOA each one is in."""
+    csv_dir = CACHE / "green"
+    if not (csv_dir / "1.csv").exists():
+        ods = cached("green.ods", GREEN_ODS)
+        subprocess.run([sys.executable, str(ROOT / "scripts" / "ods2csv.py"), str(ods), str(csv_dir)], check=True, stdout=subprocess.DEVNULL)
+    with open(csv_dir / "1.csv", newline="") as fh:
+        rows = csv.reader(fh)
+        head = next(r for r in rows if r and r[0] == "OA21CD")
+        return {r[0]: dict(zip(head, r)) for r in rows if len(r) > 5 and r[head.index("LAD25NM")] == "Lewisham"}
+
+
+def lewisham_output_areas(data):
+    oas = in_box(OA21, fetch_geojson(LSOA21, where="LSOA21NM LIKE 'Lewisham%'").union_all())
+    oas = oas[oas.OA21CD.isin(data)].drop_duplicates("OA21CD").copy()
+    oas["lsoa"] = [data[c]["LSOA21CD"] for c in oas.OA21CD]
+    if len(oas) != len(data):
+        raise RuntimeError(f"{len(oas)} boundaries for {len(data)} Output Areas")
+    return oas
+
+
+def doorstep(ward):
+    data = green_space_table()
+    oas = lewisham_output_areas(data)
+    lsoas = oas[oas.lsoa.isin(LADYWELL_LSOAS)].union_all()
+    f = Frame(lsoas, 150)
+    oas = oas[oas.intersects(f.box)]
+    roads = in_box(ROADS, f.box)
+    roads = roads[roads.name1.fillna("").str.strip() != ""]
+    areas = []
+    for _, o in oas.iterrows():
+        d = data[o.OA21CD]
+        inside = d["LSOA21CD"] in LADYWELL_LSOAS
+        homes, near = int(d["total_uprn"]), int(d["uprn_in_doorstep"])
+        a = {"band": band(100 * near / homes, DOORSTEP_LIMITS), "path": f.path(o.geometry.intersection(f.box)), "inside": inside}
+        if inside:
+            here = roads.assign(m=roads.intersection(o.geometry.buffer(6)).length).groupby("name1").m.sum()
+            a["name"] = f"Around {here.idxmax()}"
+            a["rows"] = f"{near} of {homes} homes have a green space on the doorstep"
+        areas.append(a)
+    shown = [d for d in data.values() if d["LSOA21CD"] in LADYWELL_LSOAS]
+    homes, near = (sum(int(d[k]) for d in shown) for k in ("total_uprn", "uprn_in_doorstep"))
+    print(f"  7 neighbourhoods: {near} of {homes} = {100 * near / homes:.1f}%; {len(shown)} groups, "
+          f"{sum(int(d['uprn_in_doorstep']) == 0 for d in shown)} with none, {sum(d['uprn_in_doorstep'] == d['total_uprn'] for d in shown)} with all")
+    if sum(a["inside"] for a in areas) != len(shown):
+        raise RuntimeError("Some Output Areas have no boundary")
+    save("doorstep", {
+        "source": "Defra, Access to green and blue space in England (March 2026), Open Government Licence v3" + BOUNDARY_CREDIT,
+        "wardPath": f.path(lsoas), "riverPath": river(f), "areas": sorted(areas, key=lambda a: a["inside"])})
+
+
+FUEL_LIMITS = [8, 10, 12, 14]  # on whole percentages, as the legend shows
+
+
+def fuel(ward):
+    ws = openpyxl.load_workbook(cached("fuel.xlsx", FUEL_XLSX), read_only=True, data_only=True)["Table 4"]
+    data = {r[0]: r for r in ws.iter_rows(values_only=True) if r[2] == "E09000023"}
+    geo = lewisham_output_areas(green_space_table())[["lsoa", "geometry"]].dissolve("lsoa").reset_index().rename(columns={"lsoa": "LSOA21CD"})
+    names = lsoa_names()
+    f = Frame(geo.union_all(), 150)
+    areas = []
+    for _, a in geo.iterrows():
+        share = data[a.LSOA21CD][7]
+        areas.append({"band": band(round(share), FUEL_LIMITS), "path": f.path(a.geometry, 4), "inside": a.LSOA21CD in LADYWELL_LSOAS,
+                      "name": names[a.LSOA21CD], "rows": f"About {share:.0f}% of households are fuel poor"})
+    print("  bands:", np.bincount([a["band"] for a in areas]), "Ladywell:", sorted(round(data[c][7], 1) for c in LADYWELL_LSOAS))
+    print("  highest:", sorted({a["name"] for a in areas if a["band"] == 4}), "lowest:", sorted({a["name"] for a in areas if a["band"] == 0}))
+    save("fuel", {
+        "source": "Department for Energy Security and Net Zero, Sub-regional fuel poverty data 2026 (2024 data), Table 4, Open Government Licence v3" + BOUNDARY_CREDIT,
+        "wardPath": f.path(geo[geo.LSOA21CD.isin(LADYWELL_LSOAS)].union_all(), 4), "riverPath": river(f),
+        "areas": sorted(areas, key=lambda a: a["inside"])})
+
+
+DIGITAL_LIMITS = [2, 2.5, 3, 3.5]  # on scores rounded to one decimal place, as the legend shows
+
+
+def digital(ward):
+    # v1.6 (November 2022) publishes its inputs but not its scores, so v1.5 is the latest with scores by area.
+    # The index's qualification, disability and social grade inputs are from the 2011 Census: don't show them.
+    def table(name):
+        with open(cached(name, DERI + requests.utils.quote(name)), encoding="utf-8-sig", newline="") as fh:
+            return {r["LSOA code"]: r for r in csv.DictReader(fh)}
+    scores, facts = table(DERI_SCORES), table(DERI_DATA)
+    codes = [c for c, r in facts.items() if r["Local authority code"] == "E09000023"]
+    geo21 = fetch_geojson(LSOA21, where="LSOA21NM LIKE 'Lewisham%'")
+    names = lsoa_names()
+    # ONS no longer serves 2011 LSOA shapes, so they are joined up from 2011 Output Areas.
+    look = requests.get(OA11_LOOKUP, timeout=60, params={
+        "where": "LAD11CD='E09000023'", "outFields": "OA11CD,LSOA11CD", "returnGeometry": "false", "f": "json"}).json()["features"]
+    parent = {x["attributes"]["OA11CD"]: x["attributes"]["LSOA11CD"] for x in look}
+    oas = in_box(OA11, geo21.union_all())
+    oas["lsoa"] = oas.oa11cd.map(parent)
+    geo = oas[oas.lsoa.isin(codes)].drop_duplicates("oa11cd").dissolve("lsoa")
+    if len(geo) != len(codes):
+        raise RuntimeError(f"{len(geo)} boundaries for {len(codes)} scored areas")
+    f = Frame(geo21.union_all(), 150)
+    areas = []
+    for code, a in geo.iterrows():
+        score = round(float(scores[code]["DERI score (GB, England IMD)"]), 1)
+        point = a.geometry.representative_point()
+        areas.append({"band": band(score, DIGITAL_LIMITS), "path": f.path(a.geometry, 4), "inside": code in LADYWELL_LSOAS,
+                      "name": names[geo21[geo21.contains(point)].iloc[0].LSOA21CD],
+                      "rows": f"Risk score: {score:.1f} out of 10"})
+    print("  bands:", np.bincount([a["band"] for a in areas]), "Ladywell:",
+          sorted(round(float(scores[c]["DERI score (GB, England IMD)"]), 2) for c in LADYWELL_LSOAS))
+    print("  highest:", sorted({a["name"] for a in areas if a["band"] == 4}), "lowest:", sorted({a["name"] for a in areas if a["band"] == 0}))
+    save("digital", {
+        "source": "Greater Manchester Combined Authority, Digital Exclusion Risk Index v1.5, Open Government Licence v3" + BOUNDARY_CREDIT,
+        "wardPath": f.path(geo[geo.index.isin(LADYWELL_LSOAS)].union_all(), 4), "riverPath": river(f),
+        "areas": sorted(areas, key=lambda a: a["inside"])})
+
+
+def main():
+    CACHE.mkdir(parents=True, exist_ok=True)
+    wards = fetch_geojson(WARDS_URL, where="LAD25CD='E09000023'")
+    ward = wards[wards.WD25CD == WARD].union_all()
+    makers = {"trees": trees, "air": air, "doorstep": doorstep, "fuel": fuel, "digital": digital}
+    for name in sys.argv[1:] or makers:
+        makers[name](ward)
+
+
+if __name__ == "__main__":
+    main()

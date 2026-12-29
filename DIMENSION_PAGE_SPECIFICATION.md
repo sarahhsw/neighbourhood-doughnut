@@ -1604,6 +1604,18 @@ is our deduction. The fix was to say what the claim rests on ("the strategy's ma
 reason in the map caption. General rule: a bare "appears" leaves the reader guessing; name the basis and
 the reason, and never remove a hedge that is still true.
 
+**Map every measure that varies locally, from data we may republish.** After seeing the heat and nature
+maps, the user asked to "map all that could be mapped". The first answer had been too quick: it called
+air pollution too coarse to map because the background model uses 1 km squares, when the London
+Atmospheric Emissions Inventory publishes the same pollutant in 20-metre squares. So check the finest
+resolution published by anyone before ruling a map out. Licence decides the rest. City Hall's 2024 tree
+canopy and green cover shapes are free to download but marked "All Rights Reserved", so the tree map uses
+Forest Research and Forestry Commission data under the Open Government Licence, the caption says it draws
+on different surveys from the headline, and green cover has no map. Fuel poverty and digital exclusion
+vary little inside Ladywell, so those maps colour all of Lewisham and outline the ward. All five are built
+by `data/pipeline/build_area_maps.py` and drawn by `renderAreaMap()` from the `AREA_MAPS` list in `app.js`;
+they sit under the trend chart and never replace it.
+
 **A summary makes sense of the page (Energy harvesting, December 2026).** The first version gave each
 indicator a sentence or two in page order. The user said it "reads very duplicative of the page just more
 condensed, rather than a higher level sense making statement". The rewrite opens with one claim

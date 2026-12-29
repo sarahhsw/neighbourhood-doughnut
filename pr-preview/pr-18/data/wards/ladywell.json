@@ -543,61 +543,85 @@
       "lens": "local_social",
       "dimension": "water",
       "target": {
-        "text": "Reduce Thames Water's average per capita water use to 110 litres/person/day by 2050, matching the Environment Act 2021 national statutory target (122 litres/person/day by March 2038 from the 2019/20 baseline).",
-        "source_body": "Defra / Environment Act 2021 target framework; Thames Water's government-approved WRMP24 (October 2024)",
+        "text": "Water companies in England committed in 2019 to end water poverty by 2030.",
+        "source_body": "Water UK Public Interest Commitment, as reported by the Consumer Council for Water",
         "has_official_target": true
       },
-      "indicator": "Per capita water consumption (litres/day)",
+      "indicator": "% of households in water poverty",
       "threshold": {
-        "value": 122.0,
-        "unit": "litres/person/day",
-        "description": "Environment Act 2021 target: 122 l/p/d by March 2038 (from a 2019/20 baseline); 110 l/p/d by 2050, which Thames Water's approved WRMP24 commits to matching."
+        "value": null,
+        "unit": null,
+        "description": "The 2030 commitment is an industry pledge to reach zero, which cannot be turned into a percentage gap, so no numeric threshold is set."
       },
       "snapshot": {
-        "value": 139.01,
-        "unit": "litres/person/day",
-        "year": "2025/26",
+        "value": 10.5,
+        "unit": "%",
+        "year": "2024/25",
         "date": null
       },
       "status": "shortfall",
       "geography_of_data": "water_company",
       "source": {
-        "name": "Environment Agency / Defra - Water resources 2025 to 2026: analysis of the water industry's annual water resources performance",
-        "url": "https://www.gov.uk/government/publications/water-resources-2025-2026-analysis-of-the-water-industrys-annual-water-resources-performance/water-resources-2025-to-2026-analysis-of-the-water-industrys-annual-water-resources-performance",
-        "accessed": "2026-10-31",
-        "notes": "Replaces the previous England-wide snapshot with Thames Water's own company-level per capita consumption (PCC), more granular and more relevant to Ladywell (entirely within Thames Water's supply area) than the national average - the earlier session's note that company-level data 'could not be downloaded... blocked by this environment's network egress policy' did not hold on retry; both data.gov.uk and the EA's gov.uk report pages were directly fetchable. 2025/26 figure (139.01 l/p/d) taken directly from the EA's published report tables - the England-wide average for the same year is 136.87 l/p/d, slightly lower, confirming Thames Water's own PCC genuinely runs a little above the national figure (correcting an earlier version of this indicator that implied otherwise by substituting the national figure for Lewisham's actual supplier). Earlier years (2019/20-2024/25) are Thames Water's own 'Average household - pcc' figures from the same WRMP Annual Review Data workbook used for the leakage indicator below (data.gov.uk dataset 87b59684-3da3-45cf-8881-e4727cfd1415, file 'Annual Review Historic Data- For publication 17112025.xlsx', one tab per year). The 2024/25 figure from that workbook (137.69) matches the EA's separately-published 2024/25 report (137.70) almost exactly, cross-confirming both sources. The 2025/26 figure isn't yet in that workbook (published before that year's data existed), so it's taken from the EA's standalone 2025/26 report instead."
+        "name": "Consumer Council for Water / University of York - Analysis of water poverty in England and Wales (2024/25)",
+        "url": "https://www.ccw.org.uk/publication/analysis-of-water-poverty/",
+        "accessed": "2026-12-29",
+        "notes": "Report published 27 July 2026, table 1: Thames Water 10.5% (95% confidence interval 8.2% to 13.0%), England and Wales 6.8% (6.2% to 7.5%). Share of households spending more than 5% of equivalised income after housing costs on water and sewerage, from the Family Resources Survey 2024/25 (12,691 households in England and Wales). Median yearly amount above the 5% level: Thames Water \u00a3489.40, England and Wales \u00a3336.90. First edition of an annual series, so no trend. Bill rise: 31% for Thames Water's typical bill in April 2025, GLA Economics, London's Economy Today, July 2026 (data.london.gov.uk). 2030 commitment: CCW press release, 4 November 2026."
+      },
+      "confidence": "medium",
+      "community_notes": []
+    },
+    {
+      "ward": "Ladywell",
+      "ward_code": "E05013725",
+      "lens": "local_social",
+      "dimension": "water",
+      "target": {
+        "text": "No official target for the share of customers on a social tariff.",
+        "source_body": "none_found",
+        "has_official_target": false
+      },
+      "indicator": "% of customers with a discounted water bill",
+      "threshold": {
+        "value": null,
+        "unit": null,
+        "description": null
+      },
+      "snapshot": {
+        "value": 9.1,
+        "unit": "%",
+        "year": "2025/26",
+        "date": null
+      },
+      "status": "descriptive_only",
+      "geography_of_data": "water_company",
+      "source": {
+        "name": "Consumer Council for Water - Water Mark data appendices 2025-26 (social tariffs)",
+        "url": "https://www.ccw.org.uk/app/uploads/2026/11/Water-Mark-Data-Appendices-2025-26.xlsx",
+        "accessed": "2026-12-29",
+        "notes": "Appendix 2b, social tariffs per 10,000 connections, divided by 100: Thames 454.2, 516.7, 599.3, 680.4, 907.0; industry 2025/26 730.0. Appendix 2a: 562,967 Thames connections in 2025/26 (Thames Water's annual results say 563,085 households on WaterHelp). Appendix 2d: average reduction \u00a3270.41. Counts customers helped during the year; Thames Water's Annual Performance Report table 2N, on Ofwat's definition, shows fewer (485,955). WaterHelp threshold (bill above 5% of net income) and automatic enrolment in 17 boroughs including Lewisham: Thames Water, 30 September 2025. The scheme targets households in arrears."
       },
       "confidence": "high",
       "community_notes": [],
       "trend": [
         {
-          "period": "2019/20",
-          "value": 145.0,
-          "note": "Environment Act 2021 baseline year (national baseline is 140 l/p/d; Thames Water's own 2019/20 figure was higher, at 145)"
-        },
-        {
-          "period": "2020/21",
-          "value": 152.0
-        },
-        {
           "period": "2021/22",
-          "value": 145.0
+          "value": 4.5
         },
         {
           "period": "2022/23",
-          "value": 140.0
+          "value": 5.2
         },
         {
           "period": "2023/24",
-          "value": 138.0
+          "value": 6.0
         },
         {
           "period": "2024/25",
-          "value": 137.7
+          "value": 6.8
         },
         {
           "period": "2025/26",
-          "value": 139.01
+          "value": 9.1
         }
       ]
     },
@@ -607,29 +631,29 @@
       "lens": "local_social",
       "dimension": "water",
       "target": {
-        "text": "No official GLA or UK Government target established for this indicator - this is a regulatory classification, not a target.",
+        "text": "The law requires every sample to meet the standards in the Water Supply (Water Quality) Regulations 2016.",
         "source_body": "none_found",
         "has_official_target": false
       },
-      "indicator": "Areas of water stress",
+      "indicator": "% of drinking water tests meeting legal standards",
       "threshold": {
         "value": null,
         "unit": null,
         "description": null
       },
       "snapshot": {
-        "value": "Seriously water stressed",
-        "unit": null,
-        "year": 2021,
-        "date": "1 July 2021"
+        "value": 99.97,
+        "unit": "%",
+        "year": "2025",
+        "date": null
       },
       "status": "descriptive_only",
       "geography_of_data": "water_company",
       "source": {
-        "name": "Environment Agency / Defra - Water stressed areas: 2021 classification",
-        "url": "https://www.gov.uk/government/publications/water-stressed-areas-2021-classification",
-        "accessed": "2026-07-15",
-        "notes": "Thames Water - which supplies Lewisham - was classified as an area of 'serious' water stress in both the original 2013 determination and the 2021 update; the classification has not changed between rounds, so no numeric trend applies here (this is a one-off regulatory determination, not an annual measurement). In 2021 several other companies (e.g. Severn Trent, Wessex Water, South Staffordshire) moved from 'not serious' to 'serious' for the first time, widening the list, but Thames Water's own status was unchanged. The determination is used to decide which water companies can introduce compulsory water metering for all customers."
+        "name": "Drinking Water Inspectorate - Drinking Water 2025, Chief Inspector's report for England (annexes A and B)",
+        "url": "https://www.dwi.gov.uk/what-we-do/annual-report/drinking-water-2025/drinking-water-2025-summary-of-the-chief-inspectors-report-for-drinking-water-in-england/annex-b-compliance-with-standards/",
+        "accessed": "2026-12-29",
+        "notes": "Worked out from the report: Thames Water (TMS) carried out 436,206 tests (annex A) and is listed against 138 failures (annex B): 15 at treatment works, 3 at service reservoirs, 70 bacteria at taps (63 coliform, 7 E. coli), 20 nickel, 13 lead, 6 iron, 6 taste, 4 nitrite, 1 odour. 1 - 138/436,206 = 99.968%. Nine national failures (3 nitrate, 3 PAH, 3 pesticide) are not attributed to a company; counting all of them would still give 99.97%. England overall is 99.97%. Same method for 2024: 123 of 431,611, also 99.97%. Company tables for earlier years could not be downloaded, so no trend is drawn. Thames Water's Compliance Risk Index, which weights failures by the people they could affect, was 4.32 in 2025, missing its target. Of 400 bacterial failures at taps in England, 286 were linked to the building's own plumbing. Thames Water's zone-level results are behind a bot check."
       },
       "confidence": "high",
       "community_notes": []
@@ -651,9 +675,9 @@
         "description": "The 2050 commitment is a volume reduction (halve total leakage in Ml/d from a 2017/18 baseline), not a percentage-of-supply figure, so no single numeric threshold translates directly onto this chart."
       },
       "snapshot": {
-        "value": 22.5,
+        "value": 22.4,
         "unit": "% of total supply",
-        "year": "2024/25",
+        "year": "2025/26",
         "date": null
       },
       "status": "shortfall",
@@ -661,8 +685,8 @@
       "source": {
         "name": "Environment Agency - Water Resources Management Plan (WRMP) Annual Review Data",
         "url": "https://www.data.gov.uk/dataset/87b59684-3da3-45cf-8881-e4727cfd1415/wrmp-annual-review-data",
-        "accessed": "2026-10-31",
-        "notes": "Calculated from the Annual Review Data workbook (file 'Annual Review Historic Data- For publication 17112025.xlsx', one tab per reporting year, downloaded directly from the Environment Agency's file host linked from this data.gov.uk dataset page): Thames Water's 'Total leakage (Ml/d)' divided by its 'Distribution input (Ml/d)' (the water put into its network), x100, for each year 2005/06-2024/25 - the standard industry 'leakage as % of distribution input' measure, not a column the source publishes directly as a percentage. The 2024/25 tab publishes two variants, 'OT' (actual outturn) and 'OTDYAA' (dry-year-annual-average-adjusted forecast); 'OT' is used here to stay methodologically consistent with every earlier year, which are all reported as actual outturns rather than weather-normalised estimates."
+        "accessed": "2026-12-29",
+        "notes": "Calculated from the Annual Review Data workbook (file 'Annual Review Historic Data- For publication 03122026.xlsx', one tab per reporting year, downloaded directly from the Environment Agency's file host linked from this data.gov.uk dataset page): Thames Water's 'Total leakage (Ml/d)' divided by its 'Distribution input (Ml/d)' (the water put into its network), x100, for each year 2005/06-2025/26 - the standard industry 'leakage as % of distribution input' measure, not a column the source publishes directly as a percentage. The 2024/25 tab publishes two variants, 'OT' (actual outturn) and 'OTDYAA' (dry-year-annual-average-adjusted forecast); 'OT' is used here to stay methodologically consistent with every earlier year, which are all reported as actual outturns rather than weather-normalised estimates. 2025/26: 576.36 / 2,568.48 = 22.44%, matching the 22.4% (highest of any company) and about 137 litres per property a day in the Environment Agency's Water resources 2025 to 2026 report. Volume since the 2017/18 baseline: 698.3 to 573.7 Ml/d, down 17.8%, from table 3D of Thames Water's Annual Performance Report (the Environment Agency workbook has 685.38 for 2017/18). Cause: Thames Water Annual Performance Report 2025/26 (40% of assets over 100 years old)."
       },
       "confidence": "high",
       "community_notes": [],
@@ -747,6 +771,10 @@
         {
           "period": "2024/25",
           "value": 22.5
+        },
+        {
+          "period": "2025/26",
+          "value": 22.4
         }
       ]
     },
@@ -756,32 +784,54 @@
       "lens": "local_social",
       "dimension": "water",
       "target": {
-        "text": "No official target covers the share of properties at flood risk in a ward or borough.",
+        "text": "Ofwat's 2025/26 target for Thames Water was 1.54 incidents per 10,000 sewer connections; it recorded 1.43.",
         "source_body": "none_found",
         "has_official_target": false
       },
-      "indicator": "% of properties in areas at long-term flood risk",
+      "indicator": "Sewage floods inside buildings, Thames Water area",
       "threshold": {
         "value": null,
         "unit": null,
         "description": null
       },
       "snapshot": {
-        "value": 32,
-        "unit": "%",
-        "year": "2026",
+        "value": 894,
+        "unit": null,
+        "year": "2025/26",
         "date": null
       },
       "status": "descriptive_only",
-      "geography_of_data": "ward",
+      "geography_of_data": "water_company",
       "source": {
-        "name": "Environment Agency - Risk of Flooding from Rivers and Sea (December 2026) and Risk of Flooding from Surface Water (November 2026)",
-        "url": "https://www.gov.uk/check-long-term-flood-risk",
+        "name": "Consumer Council for Water - Water Mark data appendices 2025-26 (internal flooding)",
+        "url": "https://www.ccw.org.uk/app/uploads/2026/11/Water-Mark-Data-Appendices-2025-26.xlsx",
         "accessed": "2026-12-29",
-        "notes": "Same data as the government's 'Check your long term flood risk' service. The Environment Agency publishes property counts by borough, not ward, so the ward share is worked out here (run `build_area_maps.py flood`) from the 8,501 Ladywell addresses in the ONS UPRN Directory, September 2026 (2022 ward E05013725). Rivers and sea: the Environment Agency's list of properties at risk (dataset 4c8981b3-11c1-40ca-b7a2-7c3f45a97397), matched by address number; 21,186 of its 21,460 Lewisham properties matched. Surface water: no property list is published, so each address point is looked up on the published map (dataset b5aaa28d-6eb9-460e-8d6f-43caa71fbe0e, 2 m cells). At risk (low or above) 32.0% (high 11.3%, medium 6.3%); rivers 12.9% (high 6.3%), surface water 28.8% (high 6.3%). Lewisham by the same method: 28.0%, high 5.9%, medium 6.6%; rivers 5.9% (high 1.4%), surface water 25.8% (high 5.3%). Check: the Environment Agency's own Lewisham counts are 25.7% for surface water (high 5.2%) and 6.8% for rivers (high 1.6%). 'Very low' river risk (under 1 in 1,000 a year) is not counted; it covers 7.5% of Lewisham's properties but almost none of Ladywell's. Addresses include some that are not separate buildings, so shares are approximate. High = 3.3% or more a year (1 in 30), medium = 1-3.3%, low = 0.1-1%. Risk is to the area, not to an individual building. No trend: the Environment Agency says changes since its earlier maps come mostly from better data and methods. Health effect: Public Health England, English National Study of Flooding and Health (March 2020), 20.1% of people flooded at home had probable depression after a year, 5.8% of those unaffected."
+        "notes": "Appendix 5a. Causes, target and definition: Thames Water Annual Performance Report 2025/26, table 3C and page 21: 894 incidents, 1.43 per 10,000 sewer connections against an Ofwat target of 1.54; 800 caused by blockages, 45 by overloaded sewers, 26 by equipment failure, 14 by collapses, 9 other. A property flooded twice counts twice. Includes severe weather. Covers all of Thames Water's sewerage area, not only London. Thames Water records incidents by postcode area (Lewisham Local Plan, para 11.63) but no current open figures for Lewisham were found."
       },
-      "confidence": "medium",
-      "community_notes": []
+      "confidence": "high",
+      "community_notes": [],
+      "trend": [
+        {
+          "period": "2021/22",
+          "value": 2103
+        },
+        {
+          "period": "2022/23",
+          "value": 1170
+        },
+        {
+          "period": "2023/24",
+          "value": 1161
+        },
+        {
+          "period": "2024/25",
+          "value": 1137
+        },
+        {
+          "period": "2025/26",
+          "value": 894
+        }
+      ]
     },
     {
       "ward": "Ladywell",
@@ -3772,61 +3822,72 @@
       "lens": "local_ecological",
       "dimension": "water_provisioning",
       "target": {
-        "text": "Reduce Thames Water's average per capita water use to 110 litres/person/day by 2050, matching the Environment Act 2021 national statutory target (122 litres/person/day by March 2038 from the 2019/20 baseline).",
-        "source_body": "Defra / Environment Act 2021 target framework; Thames Water's government-approved WRMP24 (October 2024)",
+        "text": "National target: cut use to 122 litres per person a day by March 2038 (Environmental Improvement Plan 2025), and 110 litres by 2050.",
+        "source_body": "Defra, Environmental Improvement Plan 2025; Thames Water's government-approved Water Resources Management Plan 2024",
         "has_official_target": true
       },
-      "indicator": "Per capita water consumption (litres/day)",
+      "indicator": "Water used per household (litres a day)",
       "threshold": {
-        "value": 122.0,
-        "unit": "litres/person/day",
-        "description": "Environment Act 2021 target: 122 l/p/d by March 2038 (from a 2019/20 baseline); 110 l/p/d by 2050, which Thames Water's approved WRMP24 commits to matching."
+        "value": null,
+        "unit": null,
+        "description": "The national target is per person, not per household, so no household threshold is set."
       },
       "snapshot": {
-        "value": 139.01,
-        "unit": "litres/person/day",
+        "value": 379,
+        "unit": "litres",
         "year": "2025/26",
         "date": null
       },
       "status": "overshoot",
       "geography_of_data": "water_company",
       "source": {
-        "name": "Environment Agency / Defra - Water resources 2025 to 2026: analysis of the water industry's annual water resources performance",
-        "url": "https://www.gov.uk/government/publications/water-resources-2025-2026-analysis-of-the-water-industrys-annual-water-resources-performance/water-resources-2025-to-2026-analysis-of-the-water-industrys-annual-water-resources-performance",
-        "accessed": "2026-10-31",
-        "notes": "Replaces the previous England-wide snapshot with Thames Water's own company-level per capita consumption (PCC), more granular and more relevant to Ladywell (entirely within Thames Water's supply area) than the national average - the earlier session's note that company-level data 'could not be downloaded... blocked by this environment's network egress policy' did not hold on retry; both data.gov.uk and the EA's gov.uk report pages were directly fetchable. 2025/26 figure (139.01 l/p/d) taken directly from the EA's published report tables - the England-wide average for the same year is 136.87 l/p/d, slightly lower, confirming Thames Water's own PCC genuinely runs a little above the national figure (correcting an earlier version of this indicator that implied otherwise by substituting the national figure for Lewisham's actual supplier). Earlier years (2019/20-2024/25) are Thames Water's own 'Average household - pcc' figures from the same WRMP Annual Review Data workbook used for the leakage indicator below (data.gov.uk dataset 87b59684-3da3-45cf-8881-e4727cfd1415, file 'Annual Review Historic Data- For publication 17112025.xlsx', one tab per year). The 2024/25 figure from that workbook (137.69) matches the EA's separately-published 2024/25 report (137.70) almost exactly, cross-confirming both sources. The 2025/26 figure isn't yet in that workbook (published before that year's data existed), so it's taken from the EA's standalone 2025/26 report instead."
+        "name": "Environment Agency - Water Resources Management Plan (WRMP) Annual Review Data, published December 2026",
+        "url": "https://www.data.gov.uk/dataset/87b59684-3da3-45cf-8881-e4727cfd1415/wrmp-annual-review-data",
+        "accessed": "2026-12-29",
+        "notes": "Worked out from the workbook for Thames Water: measured plus unmeasured household consumption, divided by measured plus unmeasured occupied household properties. 2025/26 (actual outturn): 863.16 + 611.18 Ml/d over 2,476,268 + 1,413,557 homes = 379.0 litres. People per household 2.73. Per person 139.0 litres (127.2 with a meter, 160.0 without), as published. The 2024/25 and 2025/26 figures use the actual ('OT') tabs, like earlier years. Earlier years in litres: 397.3, 395.9, 391.7, 392.1, 417.5, 393.0, 377.5, 374.6, 373.8. Leaks from customers' own supply pipes are counted separately."
       },
       "confidence": "high",
       "community_notes": [],
       "trend": [
         {
+          "period": "2016/17",
+          "value": 397
+        },
+        {
+          "period": "2017/18",
+          "value": 396
+        },
+        {
+          "period": "2018/19",
+          "value": 392
+        },
+        {
           "period": "2019/20",
-          "value": 145.0,
-          "note": "Environment Act 2021 baseline year (national baseline is 140 l/p/d; Thames Water's own 2019/20 figure was higher, at 145)"
+          "value": 392
         },
         {
           "period": "2020/21",
-          "value": 152.0
+          "value": 418
         },
         {
           "period": "2021/22",
-          "value": 145.0
+          "value": 393
         },
         {
           "period": "2022/23",
-          "value": 140.0
+          "value": 378
         },
         {
           "period": "2023/24",
-          "value": 138.0
+          "value": 375
         },
         {
           "period": "2024/25",
-          "value": 137.7
+          "value": 374
         },
         {
           "period": "2025/26",
-          "value": 139.01
+          "value": 379
         }
       ]
     },
@@ -3861,6 +3922,39 @@
         "notes": "Classifications, reasons and objectives CSVs, 2025 classification (published by the EA on 6 August 2026; read 29 December 2026). The water body's geometry was intersected with the ONS 2022 ward boundary: it runs through Ladywell (Ladywell Fields); the upstream Keston-to-Catford water body (GB106039023260) does not. Ecological status: 2009 Poor, 2010 Poor, 2011 Bad, 2012 Bad, 2013 Poor (cycle 2; cycle 1 rated 2013 Moderate), 2014 Moderate, 2015 Moderate, 2016 Moderate, 2019 Moderate, 2022 Moderate, 2025 Moderate (cycles 3 and 4). Classification methods change between planning cycles, so no line is drawn. In 2025: fish Bad (rolled forward from 2016), invertebrates Moderate (from 2022), macrophytes Poor (from 2019), phosphate Poor, ammonia Good, dissolved oxygen High. Chemical status failed in 2025 (PFOS and PBDE), as in 2019; 2022 is listed as 'does not require assessment'. Designated heavily modified. Reasons for not achieving good status (draft 2026 plan data): barriers (fish, confirmed), land drainage structures (fish, probable), flood protection and urbanisation (confirmed), sewage discharges, incidents and leaking sewers (probable), and misconnected household drains (confirmed for invertebrates, probable for phosphate). Objectives: ecological Good by 2027 in the current 2022 plan (low confidence) and in the draft 2026 plan published 21 December 2026, which gives overall Good by 2063."
       },
       "confidence": "high",
+      "community_notes": []
+    },
+    {
+      "ward": "Ladywell",
+      "ward_code": "E05013725",
+      "lens": "local_ecological",
+      "dimension": "water_provisioning",
+      "target": {
+        "text": "No official target covers the share of properties at flood risk in a ward or borough.",
+        "source_body": "none_found",
+        "has_official_target": false
+      },
+      "indicator": "% of properties in areas at long-term flood risk",
+      "threshold": {
+        "value": null,
+        "unit": null,
+        "description": null
+      },
+      "snapshot": {
+        "value": 32,
+        "unit": "%",
+        "year": "2026",
+        "date": null
+      },
+      "status": "descriptive_only",
+      "geography_of_data": "ward",
+      "source": {
+        "name": "Environment Agency - Risk of Flooding from Rivers and Sea (December 2026) and Risk of Flooding from Surface Water (November 2026)",
+        "url": "https://www.gov.uk/check-long-term-flood-risk",
+        "accessed": "2026-12-29",
+        "notes": "Same data as the government's 'Check your long term flood risk' service. The Environment Agency publishes property counts by borough, not ward, so the ward share is worked out here (run `build_area_maps.py flood`) from the 8,501 Ladywell addresses in the ONS UPRN Directory, September 2026 (2022 ward E05013725). Rivers and sea: the Environment Agency's list of properties at risk (dataset 4c8981b3-11c1-40ca-b7a2-7c3f45a97397), matched by address number; 21,186 of its 21,460 Lewisham properties matched. Surface water: no property list is published, so each address point is looked up on the published map (dataset b5aaa28d-6eb9-460e-8d6f-43caa71fbe0e, 2 m cells). At risk (low or above) 32.0% (high 11.3%, medium 6.3%); rivers 12.9% (high 6.3%), surface water 28.8% (high 6.3%). Lewisham by the same method: 28.0%, high 5.9%, medium 6.6%; rivers 5.9% (high 1.4%), surface water 25.8% (high 5.3%). Check: the Environment Agency's own Lewisham counts are 25.7% for surface water (high 5.2%) and 6.8% for rivers (high 1.6%). 'Very low' river risk (under 1 in 1,000 a year) is not counted; it covers 7.5% of Lewisham's properties but almost none of Ladywell's. Addresses include some that are not separate buildings, so shares are approximate. High = 3.3% or more a year (1 in 30), medium = 1-3.3%, low = 0.1-1%. Risk is to the area, not to an individual building. No trend: the Environment Agency says changes since its earlier maps come mostly from better data and methods. Health effect: Public Health England, English National Study of Flooding and Health (March 2020), 20.1% of people flooded at home had probable depression after a year, 5.8% of those unaffected."
+      },
+      "confidence": "medium",
       "community_notes": []
     },
     {
@@ -5117,5 +5211,5 @@
       "community_notes": []
     }
   ],
-  "generated_at": "2026-12-29T12:22:11+00:00"
+  "generated_at": "2026-12-29T12:40:35+00:00"
 }

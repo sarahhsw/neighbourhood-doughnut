@@ -401,7 +401,7 @@ function renderTrendChart(allIndicators, dimension) {
         const y = yScale(value);
         svg += `
             <text x="${margin.left - 10}" y="${y + 4}"
-                  text-anchor="end" font-size="10px" fill="#666">${maxValue >= 10000 ? Math.round(value / 1000).toLocaleString('en-GB') + 'k' : value.toFixed(1)}</text>
+                  text-anchor="end" font-size="10px" fill="#666">${maxValue >= 10000 ? Math.round(value / 1000).toLocaleString('en-GB') + 'k' : maxValue >= 1000 ? Math.round(value).toLocaleString('en-GB') : value.toFixed(1)}</text>
             <line x1="${margin.left - 5}" y1="${y}" x2="${margin.left}" y2="${y}" stroke="#999" stroke-width="1"/>
         `;
     }
@@ -683,15 +683,15 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
         // Water-specific explanations
         // Water (local social): what water means for people - cost, pipes and sewers
         if (baseName === '% of customers with a discounted water bill') {
-            return `About 9% of Thames Water's customers, or 563,000 homes, had a discounted bill in 2025/26, twice the share four years earlier. The need is wide: in 2024/25 one in ten households in its area, which covers Lewisham, spent more than 5% of their income after housing costs on water, against 6.8% across England and Wales. This is the usual definition of water poverty, and single parents, single adults of working age and people from ethnic minority communities are more likely to face it. The company's typical bill then rose by 31% in April 2025. The discount cuts bills by about £270 on average. Most people have to apply, but a scheme covering Lewisham and 16 other boroughs now signs up some households behind on their bills automatically.`;
+            return `About 9% of Thames Water's customers, or 563,000 homes, had a discounted bill in 2025/26, twice the share four years earlier. Numbers rose sharply that year. Thames Water says using data to find people who qualify has helped, including automatic sign-up in 17 boroughs, Lewisham among them. The typical bill also rose by 31% in April 2025, which probably put more households over the scheme's limit of 5% of net income. In 2024/25 one in ten households in its area spent more than 5% of their income after housing costs on water, against 6.8% across England and Wales. This is the usual definition of water poverty. Single parents, single adults of working age and people from ethnic minority communities are more likely to face it.`;
         }
 
         if (baseName === 'Water leakage (% of total supply)') {
-            return `More than a fifth of the water Thames Water puts into its pipes leaks out before it reaches a tap, the highest share of any water company in England. That is about 137 litres a day for every property. Old pipes make it worse: 40% of the company's assets are over 100 years old, and ageing pipes are more likely to burst when dry soil shifts or temperatures change quickly. Every litre lost has to be replaced from rivers or the ground. Water companies have promised to halve leakage by 2050 from its 2017/18 level. Thames Water's has fallen by about 18% so far. It plans to replace 550 km of water mains between 2025 and 2030.`;
+            return `More than a fifth of the water Thames Water puts into its pipes leaks out before it reaches a tap, the highest share of any water company in England. That is about 137 litres a day for every property. Old pipes make it worse: 40% of the company's assets are over 100 years old, and old pipes burst more easily when dry soil shifts or temperatures change quickly. Leakage fell sharply from 2019/20, as the company added repair teams and used sensors to find leaks, but rose again in 2022/23 after a drought and a hard freeze. Water companies have promised to halve leakage by 2050 from its 2017/18 level. Thames Water's has fallen by about 18% so far. It plans to replace 550 km of water mains by 2030.`;
         }
 
         if (baseName === 'Sewage floods inside buildings, Thames Water area') {
-            return `Sewage came up inside homes and other buildings 894 times across Thames Water's area in 2025/26, about a fifth fewer than the year before and slightly better than the regulator's target for the company. Flooding outside the building, in places such as gardens, is far more common: 11,083 cases, down by about a tenth. Around nine in ten floods of both kinds came from a blocked sewer, which is why the company asks people not to put wipes or fat down toilets and sinks. Sewers can also overflow in heavy rain when they carry rainwater as well as waste, as some of Lewisham's do. People who have been flooded describe anxiety, sleepless nights and losing their home insurance, especially when it happens more than once.`;
+            return `Sewage came up inside homes and other buildings 894 times across Thames Water's area in 2025/26, about a fifth fewer than the year before and slightly better than the regulator's target for the company. Flooding outside the building, in places such as gardens, is far more common: 11,083 cases, down by about a tenth. Around nine in ten floods of both kinds came from a blocked sewer, which is why the company asks people not to put wipes or fat down toilets and sinks. Heavy rain can also overload sewers: two extreme storms in July 2021 caused 779 floods inside buildings, the main reason 2021/22 was so high. People who have been flooded describe anxiety, sleepless nights and losing their home insurance.`;
         }
 
         // Water provisioning (local ecological): the river, its catchment and how much is taken
@@ -704,7 +704,7 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
         }
 
         if (baseName === 'Water used per household (litres a day)') {
-            return `The average household in Thames Water's area, which includes Lewisham, used about 379 litres of water a day in 2025/26. With 2.7 people in a typical home, that is about 139 litres each, above the national target of 122 litres by 2038. Household use is only about 3% lower than in 2019/20. People with a water meter use about 127 litres a day, against 160 for those without. This water comes from rivers and aquifers, the natural stores of water underground, so using less leaves more for wildlife and makes shortages less likely as the climate changes and the population grows.`;
+            return `The average household in Thames Water's area, which includes Lewisham, used about 379 litres of water a day in 2025/26. With 2.7 people in a typical home, that is about 139 litres each, above the national target of 122 litres by 2038. Use jumped in 2020/21, when the pandemic kept people at home, and is now only about 3% lower than in 2019/20. People with a water meter use about 127 litres a day, against 160 for those without. This water comes from rivers and aquifers, the natural stores of water underground, so using less leaves more for wildlife and makes shortages less likely as the climate changes and the population grows.`;
         }
 
         // Mobility-specific explanations

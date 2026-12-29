@@ -95,6 +95,7 @@ when you're doing something this file doesn't cover.
 - Keep data-quality figures ("activity not known", sample caveats) in `source.notes`, not the copy, unless they change the finding. [2.2]
 - "Why this is happening" only for a real local causal story with evidence; otherwise fold the fact into this text. [2.8]
 - A headline must say exactly what its number measures; when a chart carries several measures, make them sub-indicators and headline one by name. [2.5]
+- Explain every sharp jump, drop or spike in a chart with a sourced reason, after ruling out a change of method or sample; `python3 scripts/find_jumps.py <dimension>` lists them. If no reason can be found, tell the user and put it in `source.notes`; never guess. [2.5]
 - Lead indicator text with the comparison that gives the number meaning (thresholds, then comparator areas); give a trend as one change, never a list of the chart's values. [2.5]
 - An indicator belongs to the one dimension it best explains; don't repeat it on another page. [2.5]
 - Where a social and an ecological page share a subject, the social page covers what people experience and the ecological page the living system and pressure on it; split indicators, context and Get Involved cards the same way. [2.5]

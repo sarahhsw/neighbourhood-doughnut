@@ -29,6 +29,7 @@ All run from the repo root:
 - `python3 scripts/splice_dimension.py <dimension>` - after editing the builder (social builders in `build_local_social_with_real_data.py`, local ecological builders in `data/pipeline/build_local_ecological.py`), write its output into all three ward JSON files and verify they agree and pass the schema.
 - `python3 scripts/check_word_caps.py [dimension]` - word counts against the caps.
 - `python3 scripts/lint_copy.py [dimension]` - checks copy against the SPEC_RULES rules a script can test (new facts in the summary, too many comparison points, chart narration, banned phrases, unexpanded acronyms, unnamed causes). Older pages carry known warnings; every block you write or edit must pass.
+- `python3 scripts/find_jumps.py [dimension]` - lists sharp year-to-year changes in the charts; each needs a sourced reason in the indicator text.
 - `node scripts/render_check.js [dimension ...] [--shots DIR]` - open each dimension page in a headless browser; reports page errors, chart counts, headline values and any "undefined"/"NaN".
 - `python3 scripts/ods2csv.py file.ods outdir` - convert an ODS spreadsheet to one CSV per sheet (pandas can't read ODS here).
 

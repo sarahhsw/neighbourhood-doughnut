@@ -529,7 +529,7 @@
         "name": "Consumer Council for Water - Water Mark data appendices 2025-26 (social tariffs)",
         "url": "https://www.ccw.org.uk/app/uploads/2026/11/Water-Mark-Data-Appendices-2025-26.xlsx",
         "accessed": "2026-12-29",
-        "notes": "Appendix 2b, social tariffs per 10,000 connections, divided by 100: Thames 454.2, 516.7, 599.3, 680.4, 907.0; industry 2025/26 730.0. Appendix 2a: 562,967 Thames connections in 2025/26 (Thames Water's annual results say 563,085 households on WaterHelp). Appendix 2d: average reduction \u00a3270.41. Counts customers helped during the year; Thames Water's Annual Performance Report table 2N, on Ofwat's definition, shows fewer (485,955). WaterHelp threshold (bill above 5% of net income) and automatic enrolment in 17 boroughs including Lewisham: Thames Water, 30 September 2025. The scheme targets households in arrears. Water poverty is folded into this indicator's text because both describe affordability and only this one has a trend. Source: Consumer Council for Water / University of York, Analysis of water poverty 2024/25 (27 July 2026), table 1: Thames Water 10.5% (95% confidence interval 8.2% to 13.0%), England and Wales 6.8%, share of households spending more than 5% of equivalised income after housing costs. First edition by water company, updated yearly; earlier York estimates use other areas and methods, so they are not a trend. Bill rise of 31% in April 2025: GLA Economics, London's Economy Today, July 2026."
+        "notes": "Appendix 2b, social tariffs per 10,000 connections, divided by 100: Thames 454.2, 516.7, 599.3, 680.4, 907.0; industry 2025/26 730.0. Appendix 2a: 562,967 Thames connections in 2025/26 (Thames Water's annual results say 563,085 households on WaterHelp). Appendix 2d: average reduction \u00a3270.41. Counts customers helped during the year; Thames Water's Annual Performance Report table 2N, on Ofwat's definition, shows fewer (485,955). WaterHelp threshold (bill above 5% of net income) and automatic enrolment in 17 boroughs including Lewisham: Thames Water, 30 September 2025. The scheme targets households in arrears. Causes of the 2025/26 rise: Thames Water (March 2026) credits targeting, work with third parties and data, including automatic sign-up, which alone was expected to reach only about 33,000 households against a rise of about 154,000; the 31% bill rise is our reasoning from the 5% of net income test. Its 2025-30 plan also proposed widening eligibility from low income to that test; no source found says when that took effect. Water poverty is folded into this indicator's text because both describe affordability and only this one has a trend. Source: Consumer Council for Water / University of York, Analysis of water poverty 2024/25 (27 July 2026), table 1: Thames Water 10.5% (95% confidence interval 8.2% to 13.0%), England and Wales 6.8%, share of households spending more than 5% of equivalised income after housing costs. First edition by water company, updated yearly; earlier York estimates use other areas and methods, so they are not a trend. Bill rise of 31% in April 2025: GLA Economics, London's Economy Today, July 2026."
       },
       "confidence": "high",
       "community_notes": [],
@@ -581,74 +581,26 @@
       "status": "shortfall",
       "geography_of_data": "water_company",
       "source": {
-        "name": "Environment Agency - Water Resources Management Plan (WRMP) Annual Review Data",
+        "name": "Environment Agency - Water Resources Management Plan (WRMP) Annual Review Data, with 2017/18 to 2019/20 leakage from Thames Water's Annual Performance Report 2025/26",
         "url": "https://www.data.gov.uk/dataset/87b59684-3da3-45cf-8881-e4727cfd1415/wrmp-annual-review-data",
         "accessed": "2026-12-29",
-        "notes": "Calculated from the Annual Review Data workbook (file 'Annual Review Historic Data- For publication 03122026.xlsx', one tab per reporting year, downloaded directly from the Environment Agency's file host linked from this data.gov.uk dataset page): Thames Water's 'Total leakage (Ml/d)' divided by its 'Distribution input (Ml/d)' (the water put into its network), x100, for each year 2005/06-2025/26 - the standard industry 'leakage as % of distribution input' measure, not a column the source publishes directly as a percentage. The 2024/25 tab publishes two variants, 'OT' (actual outturn) and 'OTDYAA' (dry-year-annual-average-adjusted forecast); 'OT' is used here to stay methodologically consistent with every earlier year, which are all reported as actual outturns rather than weather-normalised estimates. 2025/26: 576.36 / 2,568.48 = 22.44%, matching the 22.4% (highest of any company) and about 137 litres per property a day in the Environment Agency's Water resources 2025 to 2026 report. Volume since the 2017/18 baseline: 698.3 to 573.7 Ml/d, down 17.8%, from table 3D of Thames Water's Annual Performance Report (the Environment Agency workbook has 685.38 for 2017/18). Cause: Thames Water Annual Performance Report 2025/26 (40% of assets over 100 years old)."
+        "notes": "Calculated from the Annual Review Data workbook (file 'Annual Review Historic Data- For publication 03122026.xlsx', one tab per reporting year, downloaded directly from the Environment Agency's file host linked from this data.gov.uk dataset page): Thames Water's 'Total leakage (Ml/d)' divided by its 'Distribution input (Ml/d)' (the water put into its network), x100 - the standard industry 'leakage as % of distribution input' measure, not a column the source publishes directly as a percentage. The 2024/25 tab publishes two variants, 'OT' (actual outturn) and 'OTDYAA' (dry-year-annual-average-adjusted forecast); 'OT' is used here to stay methodologically consistent with every earlier year, which are all reported as actual outturns rather than weather-normalised estimates. 2025/26: 576.36 / 2,568.48 = 22.44%, matching the 22.4% (highest of any company) and about 137 litres per property a day in the Environment Agency's Water resources 2025 to 2026 report. Volume since the 2017/18 baseline: 698.3 to 573.7 Ml/d, down 17.8%, from table 3D of Thames Water's Annual Performance Report (the Environment Agency workbook has 685.38 for 2017/18). Method change: figures from before 2020/21 used an older way of measuring leakage (Consumer Council for Water, Water Mark appendix 6), and the workbook still holds them. The chart therefore starts at 2017/18, using the volumes Thames Water republished on the current method (698.3, 692.8 and 627.6 Ml/d, table 3D) divided by the workbook's distribution input (2,680.9, 2,696.6, 2,602.1), and the workbook for 2020/21 onwards. The old figures had shown 22.6% in 2019/20, which overstated that year's fall. Causes: 2019/20 repair teams and sensors, Annual Report 2019/20 pages 34-35 (it also credits a very mild winter); 2022/23 drought and freeze, Annual Performance Report 2022/23. The 2023/24 fall followed a recovery plan with more repair teams described in that report, but no source read credits the plan for it, so the text doesn't give a cause. Cause: Thames Water Annual Performance Report 2025/26 (40% of assets over 100 years old)."
       },
       "confidence": "high",
       "community_notes": [],
       "trend": [
         {
-          "period": "2005/06",
-          "value": 30.9
-        },
-        {
-          "period": "2006/07",
-          "value": 30.1
-        },
-        {
-          "period": "2007/08",
-          "value": 27.9
-        },
-        {
-          "period": "2008/09",
-          "value": 27.3
-        },
-        {
-          "period": "2009/10",
-          "value": 26.2
-        },
-        {
-          "period": "2010/11",
-          "value": 25.8
-        },
-        {
-          "period": "2011/12",
-          "value": 25.1
-        },
-        {
-          "period": "2012/13",
-          "value": 25.7
-        },
-        {
-          "period": "2013/14",
-          "value": 25.2
-        },
-        {
-          "period": "2014/15",
-          "value": 25.6
-        },
-        {
-          "period": "2015/16",
-          "value": 24.9
-        },
-        {
-          "period": "2016/17",
-          "value": 25.3
-        },
-        {
           "period": "2017/18",
-          "value": 25.6,
+          "value": 26.0,
           "note": "2017/18 - baseline year for the industry's 50%-by-2050 leakage reduction commitment"
         },
         {
           "period": "2018/19",
-          "value": 25.3
+          "value": 25.7
         },
         {
           "period": "2019/20",
-          "value": 22.6
+          "value": 24.1
         },
         {
           "period": "2020/21",

@@ -178,7 +178,7 @@
     "indicator": "Water leakage (% of total supply)",
     "source_url": "https://www.data.gov.uk/dataset/87b59684-3da3-45cf-8881-e4727cfd1415/wrmp-annual-review-data",
     "granularity": "Water company (Thames Water)",
-    "notes": "20-year series (2005/06-2025/26) calculated from the WRMP Annual Review Data workbook's annual tabs: Thames Water's 'Total leakage (Ml/d)' divided by its 'Distribution input (Ml/d)', x100 - the standard industry leakage-as-%-of-distribution-input measure, not a column the source publishes directly as a percentage. Uses the 2024/25 and 2025/26 tabs' 'OT' (actual outturn) variant, not 'OTDYAA' (dry-year-adjusted forecast), to match how every earlier year is reported."
+    "notes": "Series from 2017/18, the first year on the current leakage method (2017/18-2019/20 volumes from table 3D of Thames Water's Annual Performance Report), calculated from the WRMP Annual Review Data workbook's annual tabs: Thames Water's 'Total leakage (Ml/d)' divided by its 'Distribution input (Ml/d)', x100 - the standard industry leakage-as-%-of-distribution-input measure, not a column the source publishes directly as a percentage. Uses the 2024/25 and 2025/26 tabs' 'OT' (actual outturn) variant, not 'OTDYAA' (dry-year-adjusted forecast), to match how every earlier year is reported."
   },
   {
     "lens": "local_social",

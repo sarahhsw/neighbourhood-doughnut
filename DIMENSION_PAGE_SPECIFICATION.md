@@ -2269,6 +2269,20 @@ something and it barely changes, say so once in the summary and give the space t
 there is a gap. This is the one exception to the rule that every summary fact must be in an
 indicator text; log its source in `data/VERIFIED_CLAIMS_LOG.md`.
 
+**Explain every sharp change in a trend (Water, December 2026).** The discounted water bill chart
+jumped from 6.8% to 9.1% in one year and the text said only that the share had doubled in four
+years. The user asked why, and asked for sharp changes always to be explained. The text now gives
+the two reasons: a 31% bill rise and the use of councils' data to find people. The same check found
+three more on the water pages: storms in July 2021 (sewage floods), more leak repair teams in
+2019/20 (leakage) and the pandemic (household use). General rule: when a chart jumps, drops or
+spikes, a reader's first question is why, so the indicator text answers it with a sourced reason.
+Check whether it is real first: a change of method, boundary or sample can cause a jump too. Here
+the leakage chart's 2019/20 drop was partly a new way of measuring leaks, so the chart was rebuilt
+from figures the company had republished on the current method. If a
+reason is our own reasoning, word it as such ("help explain"). If no reason can be found, tell the
+user and record it in `source.notes`; never guess. This isn't narrating the chart: name the change
+once and spend the words on the cause. `python3 scripts/find_jumps.py <dimension>` lists them.
+
 **Context cards: priorities and strategies, not how the map or method works (Biodiversity,
 November 2026).** The London Local Nature Recovery Strategy card described the strategy's map
 layers (Areas of Particular Importance for Biodiversity, potential measure locations, what the open

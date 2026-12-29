@@ -1022,7 +1022,7 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                     title: 'Thames Water Resources Management Plan 2024 (WRMP24)',
                     year: '2024',
                     url: 'https://www.thameswater.co.uk/news/2024/oct/thames-water-publishes-its-water-resources-management-plan',
-                    summary: `<p>Thames Water forecasts it will need an extra one billion litres of water a day for its customers by 2050, and that several of its supply zones would run into deficit under severe drought conditions without further action. Its October 2024 plan, approved by government, sets out three strands:</p>
+                    summary: `<p>Thames Water forecasts it will need an extra one billion litres of water a day for its customers by 2050. Without further action, several of its supply zones would run short in a severe drought. Its October 2024 plan, approved by government, sets out three strands:</p>
                     <ul>
                         <li><strong>Cutting leakage</strong> - continuing to drive down losses from the distribution network, building on the reduction already achieved since the mid-2000s.</li>
                         <li><strong>Reducing demand</strong> - bringing average consumption down to 110 litres per person per day by 2050, matching the government's national target.</li>
@@ -1048,13 +1048,15 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                 },
                 {
                     title: 'Global research on rain and rivers: lessons from Melbourne',
-                    summary: `<p>Holding rain back where it falls can make a city river cleaner. A 19-year experiment on streams in the outskirts of Melbourne, Australia, put this to the test. Almost 1,000 rain gardens, tanks and other measures were built on public and private land, to soak rain into the ground or store it for use.</p>
-                    <p>In dry weather, where enough of the runoff had been dealt with, phosphorus and summer temperatures fell to the levels of the healthier streams used for comparison. Phosphorus is also a problem in the Ravensbourne, where it feeds algae.</p>
-                    <p>The project also shows how much it takes. The benefits shrank after heavy rain, and early results for wildlife were mixed: one stream improved and the other changed little. The researchers say full recovery of water quality would mean catching the runoff from nearly every hard surface. Piping stored rain to toilets and hot water makes use of it all year, not just when gardens need watering.</p>`,
+                    summary: `<p>When rain falls on roofs and roads, drains often carry it straight into a nearby river. It picks up pollution on the way. Researchers in Melbourne, Australia, tested a way to stop this: catch the rain before it reaches the drains.</p>
+                    <p>Their project built almost 1,000 rain gardens, tanks and similar features around two streams. Rain gardens are planted dips that let water soak into the ground. Tanks store it for people to use.</p>
+                    <p>Where enough rain was caught, the streams improved in dry weather. Summer temperatures and phosphorus fell to the levels found in healthy streams. Phosphorus feeds algae, and the Ravensbourne has too much of it.</p>
+                    <p>The benefits were smaller after heavy rain. Early results for wildlife are mixed. Insects and other small creatures did better in one stream, but little changed in the other. To make the water as clean as in healthy streams, the researchers say, rain from nearly every roof and road would need to be caught.</p>`,
                     sources: [
                         { name: 'Dispersed urban-stormwater control improved stream water quality in a catchment-scale experiment - Walsh and others, Water Resources Research (2022)', url: 'https://doi.org/10.1029/2022WR032041' },
                         { name: 'Restoring the health of urban streams through stormwater management - Hatt and others, Australian Stream Management Conference (2026)', url: 'https://12asm.p.asnevents.com.au/days/2026-09-07/abstract/138306' },
-                        { name: 'Little Stringybark Creek and the health of urban waterways - Rainwater Harvesting Association (2020)', url: 'https://rha.org.au/little-stringybark-creek-and-the-health-of-urban-waterways-snapshot/' }
+                        { name: 'Little Stringybark Creek and the health of urban waterways - Rainwater Harvesting Association (2020)', url: 'https://rha.org.au/little-stringybark-creek-and-the-health-of-urban-waterways-snapshot/' },
+                        { name: 'Ravensbourne water quality - Environment Agency, Catchment Data Explorer', url: 'https://environment.data.gov.uk/catchment-planning/WaterBody/GB106039023270' }
                     ]
                 }
             ];

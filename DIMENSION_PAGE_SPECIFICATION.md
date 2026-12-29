@@ -2289,6 +2289,12 @@ river status, flood risk, land cover (removed later that month at the user's req
 General rule: on a social page, choose measures of what people experience; on an ecological page,
 measures of the living system and the pressure on it. Give each its own indicators and cards.
 
+**A label with no trend belongs in the text of the measure it explains (Water provisioning, December
+2026).** "Seriously water stressed" had its own card beside water used per household. The user asked to
+combine them: "there are too many indicators on the page". Household use stayed, as it has a trend, and
+its text now says the area is seriously water-stressed and what that allows. General rule: a one-off
+classification explains why a measure matters, so fold it in and link both sources.
+
 **Two measures of one story make one indicator, led by the one with a trend (Water, December
 2026).** The water page had separate cards for households in water poverty (one year of data) and
 customers with a discounted bill (five years). The user said they tell the same story and asked for

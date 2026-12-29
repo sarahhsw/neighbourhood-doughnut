@@ -8,39 +8,6 @@
       "lens": "local_ecological",
       "dimension": "water_provisioning",
       "target": {
-        "text": "No official GLA or UK Government target established for this indicator - this is a regulatory classification, not a target.",
-        "source_body": "none_found",
-        "has_official_target": false
-      },
-      "indicator": "Areas of water stress",
-      "threshold": {
-        "value": null,
-        "unit": null,
-        "description": null
-      },
-      "snapshot": {
-        "value": "Seriously water stressed",
-        "unit": null,
-        "year": 2021,
-        "date": "1 July 2021"
-      },
-      "status": "descriptive_only",
-      "geography_of_data": "water_company",
-      "source": {
-        "name": "Environment Agency / Defra - Water stressed areas: 2021 classification",
-        "url": "https://www.gov.uk/government/publications/water-stressed-areas-2021-classification",
-        "accessed": "2026-07-15",
-        "notes": "Thames Water - which supplies Lewisham - was classified as an area of 'serious' water stress in both the original 2013 determination and the 2021 update; the classification has not changed between rounds, so no numeric trend applies here (this is a one-off regulatory determination, not an annual measurement). In 2021 several other companies (e.g. Severn Trent, Wessex Water, South Staffordshire) moved from 'not serious' to 'serious' for the first time, widening the list, but Thames Water's own status was unchanged. The determination is used to decide which water companies can introduce compulsory water metering for all customers."
-      },
-      "confidence": "high",
-      "community_notes": []
-    },
-    {
-      "ward": "Ladywell",
-      "ward_code": "E05013725",
-      "lens": "local_ecological",
-      "dimension": "water_provisioning",
-      "target": {
         "text": "National target: cut use to 122 litres per person a day by March 2038 (Environmental Improvement Plan 2025), and 110 litres by 2050.",
         "source_body": "Defra, Environmental Improvement Plan 2025; Thames Water's government-approved Water Resources Management Plan 2024",
         "has_official_target": true
@@ -63,7 +30,7 @@
         "name": "Environment Agency - Water Resources Management Plan (WRMP) Annual Review Data, published December 2026",
         "url": "https://www.data.gov.uk/dataset/87b59684-3da3-45cf-8881-e4727cfd1415/wrmp-annual-review-data",
         "accessed": "2026-12-29",
-        "notes": "Worked out from the workbook for Thames Water: measured plus unmeasured household consumption, divided by measured plus unmeasured occupied household properties. 2025/26 (actual outturn): 863.16 + 611.18 Ml/d over 2,476,268 + 1,413,557 homes = 379.0 litres. People per household 2.73. Per person 139.0 litres (127.2 with a meter, 160.0 without), as published. The 2024/25 and 2025/26 figures use the actual ('OT') tabs, like earlier years. Earlier years in litres: 397.3, 395.9, 391.7, 392.1, 417.5, 393.0, 377.5, 374.6, 373.8. Leaks from customers' own supply pipes are counted separately."
+        "notes": "Worked out from the workbook for Thames Water: measured plus unmeasured household consumption, divided by measured plus unmeasured occupied household properties. 2025/26 (actual outturn): 863.16 + 611.18 Ml/d over 2,476,268 + 1,413,557 homes = 379.0 litres. People per household 2.73. Per person 139.0 litres (127.2 with a meter, 160.0 without), as published. The 2024/25 and 2025/26 figures use the actual ('OT') tabs, like earlier years. Earlier years in litres: 397.3, 395.9, 391.7, 392.1, 417.5, 393.0, 377.5, 374.6, 373.8. Leaks from customers' own supply pipes are counted separately. Water stress is folded into this indicator's text (user request, December 2026): Thames Water's area was classed as in serious water stress in 2013 and again on 1 July 2021 (Environment Agency / Defra, Water stressed areas: 2021 classification). The class decides which companies may consider compulsory metering; it has no trend."
       },
       "confidence": "high",
       "community_notes": [],

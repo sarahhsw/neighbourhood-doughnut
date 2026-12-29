@@ -454,18 +454,10 @@
     "lens": "local_ecological",
     "dimension": "water_provisioning",
     "category": "Water provisioning",
-    "indicator": "Areas of water stress",
-    "source_url": "https://www.gov.uk/government/publications/water-stressed-areas-2021-classification",
-    "granularity": "Water company"
-  },
-  {
-    "lens": "local_ecological",
-    "dimension": "water_provisioning",
-    "category": "Water provisioning",
     "indicator": "Water used per household (litres a day)",
     "source_url": "https://www.data.gov.uk/dataset/87b59684-3da3-45cf-8881-e4727cfd1415/wrmp-annual-review-data",
     "granularity": "Water company",
-    "notes": "Household consumption divided by occupied household properties, measured and unmeasured together, Thames Water, from the yearly tabs."
+    "notes": "Household consumption divided by occupied household properties, measured and unmeasured together, Thames Water, from the yearly tabs. Text also cites the 2021 water stressed areas classification: https://www.gov.uk/government/publications/water-stressed-areas-2021-classification"
   },
   {
     "lens": "local_ecological",

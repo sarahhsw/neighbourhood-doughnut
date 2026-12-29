@@ -58,8 +58,8 @@ GLA_METHOD_NOTE = (
 
 def build_water_provisioning():
     """
-    Water provisioning - 5 indicators on the river, its catchment and how much water is taken:
-    water stress, household use, river health, sewage pollution and flood risk. What water means for
+    Water provisioning - 4 indicators on the river, its catchment and how much water is taken:
+    household use (with water stress in its text), river health, sewage pollution and flood risk. What water means for
     people (cost, quality, leaks, sewer flooding) is on the social water page.
     """
     household_use = create_targeted_dimension(
@@ -83,7 +83,9 @@ def build_water_provisioning():
                 "unmeasured occupied household properties. 2025/26 (actual outturn): 863.16 + 611.18 Ml/d over 2,476,268 + 1,413,557 homes = 379.0 litres. "
                 "People per household 2.73. Per person 139.0 litres (127.2 with a meter, 160.0 without), as published. The 2024/25 and 2025/26 figures use the "
                 "actual ('OT') tabs, like earlier years. Earlier years in litres: 397.3, 395.9, 391.7, 392.1, 417.5, 393.0, 377.5, 374.6, 373.8. "
-                "Leaks from customers' own supply pipes are counted separately."
+                "Leaks from customers' own supply pipes are counted separately. "
+                "Water stress is folded into this indicator's text (user request, December 2026): Thames Water's area was classed as in serious water stress in 2013 and "
+                "again on 1 July 2021 (Environment Agency / Defra, Water stressed areas: 2021 classification). The class decides which companies may consider compulsory metering; it has no trend."
             ),
         ),
         geography=GeographyLevel.WATER_COMPANY,
@@ -100,24 +102,6 @@ def build_water_provisioning():
             {"period": "2024/25", "value": 374},
             {"period": "2025/26", "value": 379},
         ],
-    )
-
-    water_stress = create_descriptive_dimension(
-        ward=WARD,
-        ward_code=WARD_CODE,
-        lens=ECO,
-        dimension_name="water_provisioning",
-        indicator="Areas of water stress",
-        snapshot=Snapshot(value="Seriously water stressed", unit=None, year=2021, date="1 July 2021"),
-        source=Source(
-            name="Environment Agency / Defra - Water stressed areas: 2021 classification",
-            url="https://www.gov.uk/government/publications/water-stressed-areas-2021-classification",
-            accessed="2026-07-15",
-            notes="Thames Water - which supplies Lewisham - was classified as an area of 'serious' water stress in both the original 2013 determination and the 2021 update; the classification has not changed between rounds, so no numeric trend applies here (this is a one-off regulatory determination, not an annual measurement). In 2021 several other companies (e.g. Severn Trent, Wessex Water, South Staffordshire) moved from 'not serious' to 'serious' for the first time, widening the list, but Thames Water's own status was unchanged. The determination is used to decide which water companies can introduce compulsory water metering for all customers."
-        ),
-        geography=GeographyLevel.WATER_COMPANY,
-        confidence=Confidence.HIGH,
-        target_text="No official GLA or UK Government target established for this indicator - this is a regulatory classification, not a target."
     )
 
     flood_risk = create_descriptive_dimension(
@@ -228,7 +212,7 @@ def build_water_provisioning():
             {"period": "2025", "value": 379},
         ],
     )
-    return [water_stress, household_use, river, pollution, flood_risk]
+    return [household_use, river, pollution, flood_risk]
 
 
 def _canopy(dimension):

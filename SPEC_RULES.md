@@ -24,6 +24,7 @@ when you're doing something this file doesn't cover.
 - Before removing an indicator, check whether another dimension shares its name. [2.5]
 - Community and social cohesion are a single dimension, "Social cohesion"; there is no separate community dimension. If a requested indicator lives in another dimension, ask whether the dimensions should merge. [2.5]
 - A measure that is already almost fully met (safe tap water, 99.97% of tests passed) gets one line in the summary, not an indicator; log its source, as it is the one exception to "nothing new in the summary". [2.5]
+- A classification with no trend (water stress) is context for the measure it explains, not a card of its own; watch the number of indicators on a page. [2.5]
 - When two indicators tell the same story (a need, and the help that meets it), make one card: chart the one with a trend and put the other in its text, linking both sources. [2.5]
 - One finding, one indicator: fold a threshold share (e.g. residents above a legal limit) into the indicator for the measure it comes from. [2.5]
 - Never fill an indicator from an aggregator website when the official publisher has the data; if it can't be fetched, flag it rather than ship a weaker number. [1.4]

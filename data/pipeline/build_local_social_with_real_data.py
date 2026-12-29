@@ -896,7 +896,7 @@ def build_water_dimensions():
     Water dimension (social) - 3 indicators about what water means for people: whether they can
     afford it, and whether the pipes and sewers work. Drinking water quality is one line in the page
     summary, not an indicator, because almost every test passes (sources in VERIFIED_CLAIMS_LOG.md). River and
-    catchment measures (household use, water stress, river health, flood risk, land cover) are on
+    catchment measures (household use, river health, sewage pollution, flood risk) are on
     the ecological page, build_water_provisioning() in build_local_ecological.py.
     No ward or borough figures are published for any of these, so all use Thames Water's area.
     """

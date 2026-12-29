@@ -17,6 +17,7 @@ The rules most often missed:
 - **Every number or claim must be verified against a primary source you've actually read**, including text you inherited.
 - **One comparison per point**: compare a figure with thresholds *or* with other areas, not both, and never more than two reference points.
 - **The top summary introduces nothing new**: every fact in it must also be in an indicator text.
+- **The top summary makes sense of the page, it doesn't repeat it**: say what the indicators add up to, in new words; reread the whole summary whenever an indicator changes.
 - **Say what a measure means for people's lives**; don't assume the reader knows why nitrogen dioxide or fine particles matter.
 - **Name causes and strategies**; never write that causes are clear or solutions exist without naming them.
 - **Run the `fact-checker` agent** (`.claude/agents/fact-checker.md`) on new or edited copy before considering it done: after showing the drafted wording for review when the user is present, not before. Brief it with just the dimension and which blocks changed; the agent file holds the standard instructions.

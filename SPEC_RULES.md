@@ -78,6 +78,8 @@ when you're doing something this file doesn't cover.
 - The summary's job is to let someone grasp the dimension and its key takeaways quickly, without the details, data points or methods below it: open with one claim that ties the indicators together, use only the facts that support it, then stop. If it runs indicator by indicator, rewrite it. [2.1]
 - In the summary, name a measure's plain conclusion, not its definition ("one in ten households is considered to be in water poverty", not "spends more than 5% of its income after housing costs on water"); the definition goes in the indicator text. [2.1]
 - Don't end the summary on a list of fixes; those belong in the context and Get Involved cards. [2.1]
+- A summary is sensemaking, not a shortened page: say what the indicators add up to (what is protected, what is weak, why it matters), in new words. "Findable below" means the fact is there, never that its sentence is copied; `lint_copy.py` warns above 30% copied. When an indicator changes, rewrite the summary; don't swap one sentence. [2.1]
+- Don't end a text on a tacked-on action ("so volunteers pull it up"); end on why the point matters. [2.2]
 - Make each point in the summary once: don't restate a national fact for the local area when it says the same thing. [2.1]
 
 ## Indicator text ("What this measures") [2.2, 2.5]

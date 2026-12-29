@@ -2316,6 +2316,15 @@ local ecological dimensions had no Get Involved cards (air quality had none). Ge
 indicator belongs to the one dimension it best explains; and every dimension needs at least one
 verified Get Involved card, found before the page is called done.
 
+**A summary makes sense of the page; it doesn't repeat it (Erosion protection, December 2026).** The user: "This reads
+like a duplicate of what's on the page [rather] than high level sensemaking of key takeaways. Explain why you are doing
+this despite spec". 44% of the summary was word for word from the indicator texts. Why it happened: the rule was already here,
+but every scripted check tested for new facts, and copying is the easiest way to pass that; and when two indicators were
+merged, one sentence was swapped in the summary without rereading the whole. The summary now leads with what the page adds
+up to (soil is lost by washing away or by being built over, and parks prevent both), and `lint_copy.py` measures copying. Two sentences were also
+corrected: "Plants keep it in place, and Ladywell's parks do this best" (parks don't "do" what plants do; say what the parks
+protect) and "leaving riverbanks weaker, so volunteers pull it up" ("reads like an abrupt end"; the action is on its own card).
+
 **Say it plainly and pick the right research (Water, December 2026).** Seven corrections from one review:
 - Bold belongs in indicator texts: "no bolding in top summary but keep the bold in indicator descriptions".
 - Water stress was explained as a share of rainfall. The user: "Isn't the main point that demand will outstrip supply?"

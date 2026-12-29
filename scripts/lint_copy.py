@@ -59,6 +59,7 @@ AHEAD_RE = re.compile(r"\b(aim\w*|ambition\w*|goal\w*|expect\w*|plan\w*|target\w
 OUTCOME_RE = re.compile(r"\b(reached|met|missed|missing|fell|rose|still|completed|achieved|delivered|not yet)\b", re.I)
 MAX_CARD_PARAGRAPH = 100
 MAX_SENTENCE = 32  # aim for 25; past this a reader usually has to start again
+MAX_COPIED = 0.3  # share of a summary that may repeat the indicator texts word for word
 
 
 def has_outcome(rest, following):
@@ -163,6 +164,18 @@ def cards_for(dim):
     return texts
 
 
+def copied_share(summary, below, run=5):
+    """Share of the summary's words that sit in runs of `run` or more words also found, word for word, below it."""
+    split = lambda t: re.findall(r"[a-z0-9%']+", words(t).lower())
+    s, b = split(summary), split(below)
+    runs = {tuple(b[i:i + run]) for i in range(len(b) - run + 1)}
+    hit = set()
+    for i in range(len(s) - run + 1):
+        if tuple(s[i:i + run]) in runs:
+            hit.update(range(i, i + run))
+    return len(hit) / max(len(s), 1)
+
+
 def check_block(label, text, is_summary=False, indicator_text="", shown=frozenset()):
     issues = []
     low = words(text).lower()
@@ -208,6 +221,9 @@ def check_block(label, text, is_summary=False, indicator_text="", shown=frozense
         years = set(re.findall(r"\b(?:19|20)\d\d\b", words(text)))
         if len(years) > 3:
             issues.append(("summary-years", f"{len(years)} distinct years: {', '.join(sorted(years))}"))
+        share = copied_share(text, indicator_text)
+        if share > MAX_COPIED:
+            issues.append(("summary-copies", f"{share:.0%} is word for word in the indicator texts: say what they add up to instead"))
         ind_nums = numbers(indicator_text)
         ind_nums |= {f"{float(n.replace(',', '')):.0f}" for n in ind_nums}  # a summary may round
         ind_low = words(indicator_text).lower()

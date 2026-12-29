@@ -1505,7 +1505,7 @@ in the same unit, instead of making it a separate indicator.
 
 **Map and chart details must work on hover and on tap (Temperature regulation, December 2026).** The
 map's native SVG `<title>` tooltips didn't appear for the user. Use the shared `mark-tip` tooltip in
-`app.js`, and test it with a mouse and with a phone-sized touch screen. **Keep the map tooltip to the place's name** (area, then LSOA): a first version listed the
+`app.js`, and test it with a mouse and with a phone-sized touch screen. **Keep the map tooltip to the place's name** (the area name only; the user found the LSOA code, "Lewisham 011A", unnecessary): a first version listed the
 factors raising or lowering the risk, and the user said it added no value and should name the area.
 
 **Say what the target is, or that there isn't one (Temperature regulation, December 2026).** The page

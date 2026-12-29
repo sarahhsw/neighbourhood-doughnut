@@ -2151,7 +2151,7 @@ async function renderHeatVulnerabilityMap() {
             : '';
         const polygons = data.lsoas.map(l => {
             const band = ehviBand(l.ehviRank);
-            return `<path class="mark-tip" tabindex="0" role="img" aria-label="${l.area}, ${l.name}. ${band.label}." data-tip-title="${l.area}" data-tip-rows="${l.name}" d="${l.path}" fill="${band.color}" stroke="#FFFFFF" stroke-width="2"/>`;
+            return `<path class="mark-tip" tabindex="0" role="img" aria-label="${l.area}. ${band.label}." data-tip-title="${l.area}" data-tip-rows="" d="${l.path}" fill="${band.color}" stroke="#FFFFFF" stroke-width="2"/>`;
         }).join('');
 
         const legendStrip = EHVI_BANDS.map(b => `<span style="flex:1; background:${b.color};"></span>`).join('');

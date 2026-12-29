@@ -1539,7 +1539,9 @@ the local figure, use a measure the area can act on, and say why it matters. Two
 the 8 GW target quoted for the plan is only in a 2024 statement, not the final plan, so read the plan;
 and the DESNZ local authority series isn't comparable before 2021, so check "unallocated" rows before
 claiming growth. The user also changed "Making electricity" to "Generating electricity": plain wording
-shouldn't replace the ordinary word for something.
+shouldn't replace the ordinary word for something. "Smaller per household: 90 watts against 113" also
+needed explaining: say how the average is made ("shared equally among all households") and name both
+places.
 
 **On phones, charts fill the column and legends go underneath (December 2026).** Trend charts kept
 their desktop 600px layout on phones, so the plot shrank beside its legend with tiny labels and

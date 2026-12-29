@@ -98,6 +98,7 @@ when you're doing something this file doesn't cover.
 - If a measure leaves something out, name what is missing; if a chart's context line uses a different measure, its label must say so. [2.5]
 - When a comparator swamps the local figure on a chart, use a measure the area can act on and say why it matters; check a series' "unallocated" rows before claiming local growth. [2.5]
 - Use the ordinary word for a thing ("generating electricity", not "making electricity"); plain doesn't mean childish. [2.5]
+- Spell out a "per household" or "per person" average ("shared equally among all households, solar comes to...") and name both places being compared. [2.5]
 - On phones, charts fill the column and legends sit under them; use `chartFrame()` and `chartLegend()`. [2.5]
 
 ## Context cards [3]

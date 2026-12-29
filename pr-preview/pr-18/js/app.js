@@ -600,7 +600,7 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
         'health': "Healthy life expectancy in Lewisham sits below London's average of 62.9 years and has fallen from 65 years just over a decade ago, with a particularly sharp drop during the pandemic. The gap is deprivation-linked: as of 2022-24, men in Lewisham's least deprived areas lived 8.8 years longer than men in the most deprived areas. These health inequalities shape how long residents can expect to live without serious illness or disability.",
         'housing': "The private rented sector now houses 27% of Lewisham residents, up from 24% in 2011. Lewisham's Housing Strategy found rents grew 50% against incomes up just 12% in the years to 2018 - and names ending of a private tenancy as the single biggest cause of local homelessness, behind roughly half of cases as of 2020. Rough sleeping is up nearly a third over four years, to 345 people in 2025/26, while temporary accommodation has eased from a 2024 peak but stayed persistently high. The same stretched, low-income renters are also more likely to live in a non-decent home: 16% of private rented homes are non-decent in 2024, against a 12.9% average for all tenures.",
         'food': "Lewisham's diet-related health is mixed. Dental decay in five-year-olds runs below both the London and England averages, and diagnosed diabetes stays well below England's rate too (though now almost identical to London's). Demand on local foodbanks tells a starker story: Trussell network parcels distributed in Lewisham tripled between 2018 and 2025. Child obesity near-doubles between Reception and Year 6 - a pattern repeated every year since measurement began in 2006/07, and slightly worse than London's Year 6 average.",
-        'water': "Lewisham sits in Thames Water's supply area, classified as seriously water-stressed in both 2013 and 2021. Two of the company's three levers for closing that gap are moving at different speeds: per-person water use has fallen modestly since 2019/20, though unevenly, with a pandemic-era spike and a recent uptick; leakage - after falling from close to a third of supply in the mid-2000s to around a fifth by 2019/20 - has barely moved since. Both remain well short of what's needed: the Environment Act's 2038 demand-reduction target and the water industry's 2018 commitment to halve leakage by 2050 both require considerably faster progress than either metric is currently making.",
+        'water': "Ladywell faces both too little water and too much, and climate change is expected to make both worse. Thames Water's area, which includes Lewisham, is classed as seriously water-stressed: demand is high for the amount available. People still use more water than the 2038 national target allows, and just over a fifth of the supply leaks away before it reaches a tap. When heavy rain does come, about a third of Ladywell's homes and businesses are in areas that could flood, and about one in nine are at high risk, nearly twice the share across Lewisham, mostly because of the river. Fixing leaks and using less would ease the shortage. Rain gardens and green roofs would reduce flooding from heavy rain, by slowing water on its way to the drains.",
         'mobility': "Public transport access in Ladywell is best near the station: planning assessments rate it excellent (PTAL 6) right by Ladywell station and good (PTAL 4) a few streets away. Across Lewisham, 71.6% of residents' trips are made on foot, by bike or by public transport, well below the 82.1% Inner London average and short of the Mayor's target of 80% by 2041.",
         'equality': "Pay in Lewisham is more unequal than across England, though a little below London's level: jobs near the top of residents' pay scale pay nearly two and a half times as much per hour as jobs near the bottom. Work is also unevenly shared across London: 56% of disabled working-age residents are in work, against 80% of non-disabled residents, and women and ethnic minority residents are also less likely to be in work than men and White residents. Wealth is even more unevenly held: London households in the bottom half of Britain's households held just 3.8% of the city's wealth in 2016-18, and fewer than half of Lewisham households own their home.",
         'political_voice': "Turnout in Lewisham's mayoral election rose to 42% in May 2026, when the Green Party won control of the council and the mayoralty for the first time. Between elections, residents are unusually active: 48% contacted a councillor or MP, signed a petition or went to a public meeting or protest in the past year, against 41% across London. Yet only about a third, 32%, feel they can personally influence decisions affecting their area, the same as across London.",
@@ -679,6 +679,10 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
         }
 
         // Water-specific explanations
+        if (baseName === '% of properties in areas at long-term flood risk') {
+            return `About a third (32%) of Ladywell's homes and businesses are in areas at risk of flooding, against about 28% across Lewisham. About 11% are in areas at high risk, nearly twice Lewisham's 6%. High risk means at least a 1 in 30 chance of flooding each year. River flooding accounts for most of that gap. Heavy rain is the more widespread risk, because roofs and roads shed water faster than drains can take it. Rain gardens and green roofs slow it down. A flood can harm people long after the water has gone: in an English study, a fifth of those flooded at home had probable depression a year later. Climate change is expected to put more homes at risk.`;
+        }
+
         if (baseName === 'Per capita water consumption (litres/day)') {
             return `Per capita consumption measures the average litres of water each person uses per day across Thames Water's supply area, which includes Lewisham. Use spiked during the pandemic, then eased back before ticking up again in the latest year, leaving little net progress since the 2019/20 baseline. The Environment Act 2021 target - 122 litres by 2038, 110 by 2050 - responds to a growing supply-demand gap from climate change, population growth, and unsustainable abstraction from rivers and aquifers. Demand reduction is the fastest, cheapest of the three levers used, alongside leakage and new supply, and Thames Water's approved resource plan commits to meeting the same 110-litre target.`;
         }
@@ -979,6 +983,25 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                         <li><strong>Protect wildlife from invasive species and disease</strong> - to safeguard valuable habitats.</li>
                     </ul>
                     <p>Its priorities turn these into action: nest boxes on buildings, wilder parks, green corridors, woodland, rivers, wetland, meadows, and deadwood for beetles. Councils must have regard to the strategy in planning, and developers, who must leave habitat at least 10% better than they found it, earn 15% more credit for delivering its measures. Community groups can use its map to seek funding.</p>`
+            },
+            {
+                title: "Environmental Improvement Plan 2025: England's targets for nature",
+                year: '2025',
+                sources: [
+                    { name: 'Environmental Improvement Plan 2025 - Department for Environment, Food and Rural Affairs', url: 'https://www.gov.uk/government/publications/environmental-improvement-plan-2025/environmental-improvement-plan-eip-2025' },
+                    { name: 'Kunming-Montreal Global Biodiversity Framework: 2030 targets - Convention on Biological Diversity', url: 'https://www.cbd.int/gbf/targets' },
+                    { name: 'Sustainable Development Goal 15: Life on land - United Nations', url: 'https://sdgs.un.org/goals/goal15' },
+                    { name: 'Statement of Biodiversity Priorities, public consultation draft (quotes the London Environment Strategy targets) - Greater London Authority (September 2025)', url: 'https://res.cloudinary.com/commonplace-digital-limited/image/upload/v1759161729/projects/6824868a7183ea59166c7b03/media-upload/London%20Statement%20of%20Biodiversity%20Priorities.pdf/rsxbudyvqh23jiuuh9qc.pdf' },
+                    { name: 'Environmental Improvement Plan: annual progress report 2025 to 2026 - Department for Environment, Food and Rural Affairs', url: 'https://www.gov.uk/government/publications/environmental-improvement-plan-annual-progress-report-2025-to-2026/environmental-improvement-plan-annual-progress-report' },
+                    { name: 'Progress in improving the natural environment in England 2024 to 2025 - Office for Environmental Protection (January 2026)', url: 'https://assets.publishing.service.gov.uk/media/69660de1183e25d7051e0dbd/Progress_in_improving_the_natural_environment_in_England_2024_to_2025.pdf' }
+                ],
+                summary: `<p>England's targets for nature sit between a global agreement and London's own aims. All apply to whole countries or cities, not to one borough or ward:</p>
+                    <ul>
+                        <li><strong>World</strong> - under a 2022 global agreement, 30% of land and sea should be conserved by 2030, and 30% of damaged ecosystems should be under restoration. The United Nations' Sustainable Development Goal 15 also calls for a halt to the loss of biodiversity.</li>
+                        <li><strong>England</strong> - under the Environment Act 2021, the government must stop the decline in species numbers by 2030, and see more than 500,000 hectares of wildlife-rich habitat restored or created by 2042. By 2026, action had been taken on about 78,000.</li>
+                        <li><strong>London</strong> - by 2050, the Mayor aims to add 200 hectares of woodland and 250 of flower-rich grassland, and to restore 40 kilometres of rivers and streams.</li>
+                    </ul>
+                    <p>Reviewing the year to March 2025, before this plan, the independent Office for Environmental Protection found the government largely off track, including on nature.</p>`
             }];
         }
 
@@ -1123,19 +1146,21 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
             energy_harvesting: {
                 title: 'Perspectives from energy and waste research',
                 sources: [
+                    { name: 'Final energy consumption in households (nrg_d_hhq) and population (demo_pjan) - Eurostat', url: 'https://ec.europa.eu/eurostat/databrowser/view/nrg_d_hhq/default/table?lang=en' },
+                    { name: 'Netherlands energy efficiency profile - Odyssee-Mure', url: 'https://www.odyssee-mure.eu/publications/efficiency-trends-policies-profiles/netherlands.html' },
+                    { name: 'The Netherlands 2024: energy policy review - International Energy Agency', url: 'https://www.iea.org/reports/the-netherlands-2024' },
                     { name: 'Taking stock of the local impacts of community owned renewable energy - Berka and Creamer, Renewable and Sustainable Energy Reviews (2017)', url: 'https://doi.org/10.1016/j.rser.2017.10.050' },
                     { name: 'Separation and collection of household waste in selected places (Taipei, Seoul and Berlin) - Research Office, Hong Kong Legislative Council (2017)', url: 'https://www.legco.gov.hk/research-publications/english/1617in08-separation-and-collection-of-household-waste-in-selected-places-20170320-e.pdf' },
-                    { name: 'Food waste management in Korea: focusing on Seoul - UNDP Seoul Policy Centre (2019)', url: 'https://files.acquia.undp.org/public/migration/seoul_policy_center/USPC-Policy-Brief-6-Food-Waste.pdf' },
                     { name: 'Making recycling work for people in flats 2.0 - ReLondon (2022)', url: 'https://relondon.gov.uk/resources/report-making-recycling-work-for-people-in-flats-2-0' },
                     { name: 'Environmental Protection Act 1990, section 45', url: 'https://www.legislation.gov.uk/ukpga/1990/43/section/45' }
                 ],
-                summary: `<p>Residents may gain most from <strong>community energy</strong> when the money it earns is invested locally, a 2017 review of UK projects suggested. To cut <strong>waste</strong>, places with many flats have charged people for what they throw away, or made recycling easier:</p>
+                summary: `<p>These three places cut energy use or waste by making the better choice cheaper or easier for residents:</p>
                     <ul>
-                        <li><strong>Taipei</strong> - residents pay for each bag of rubbish, while recycling and food waste are collected free. The citywide recycling rate, not counting food waste, rose from 2% in 1997 to 57% in 2015.</li>
-                        <li><strong>Seoul</strong> - some apartment blocks have shared bins that weigh each household's food waste and charge for it. A trial cut food waste by 31%.</li>
-                        <li><strong>Lambeth</strong> - four estates got food waste bins, more recycling space and clearer bin areas. Recycling rose from 11% to 27%, though people who didn't recycle before were hard to reach.</li>
+                        <li><strong>The Netherlands</strong> - home energy use per person fell 24% from 2015 to 2024, against 5% across the European Union. Better insulation and heating made the biggest savings, helped by warmer weather and high prices. Some councils pay for home improvements upfront, and owners repay over 30 years through a local tax.</li>
+                        <li><strong>Taipei</strong> - residents pay for each bag of rubbish, while recycling and food waste are collected free. The recycling rate, not counting food waste, rose from 2% in 1997 to 57% in 2015.</li>
+                        <li><strong>Lambeth</strong> - four estates got food waste bins, more recycling space and clearer bin areas. Recycling rose from 11% to 27%. The Environmental Protection Act 1990 generally stops councils charging to collect rubbish, so this is the closest model.</li>
                     </ul>
-                    <p>The Environmental Protection Act 1990 generally stops English councils charging households to collect rubbish, so Lambeth is the closest model here.</p>`
+                    <p>For <strong>community energy</strong>, a 2017 review of UK projects suggested residents may gain most when the money it earns is invested locally.</p>`
             },
             air_quality_regulation: {
                 title: 'Perspectives from global air quality research',
@@ -2409,7 +2434,7 @@ async function renderNatureRecoveryMap() {
                 <path d="${data.wardPath}" fill="none" stroke="#3A3A3A" stroke-width="1.6" pointer-events="none"/>
             </svg>
             <div style="font-size:12.5px; max-width:480px; margin-top:10px;">${legend}</div>
-            <p style="font-size:12.5px; opacity:0.7; margin-top:8px; max-width:480px;">Ladywell is outlined, with the Ravensbourne in blue. Hover over or tap an area to see what the strategy suggests there and how it would help. Suggestions may suit only part of an area. Green areas are our estimate, because the open data leaves out local wildlife sites: they are suggested land the strategy doesn't mark as "could become important". The council's Local Plan lists the cemeteries, the river at Ladywell Fields, St Mary's Churchyard and Hilly Fields as wildlife sites.</p>
+            <p style="font-size:12.5px; opacity:0.7; margin-top:8px; max-width:480px;">Ladywell is outlined, with the Ravensbourne in blue. Hover over or tap an area to see what the strategy suggests there and how it would help. Suggestions may suit only part of an area. Green areas are our estimate, because the open data leaves out local wildlife sites.</p>
         `;
         attachMarkTooltips(container);
     } catch (e) {
@@ -2444,6 +2469,12 @@ const AREA_MAPS = {
         title: 'Fuel poverty across Lewisham, 2024',
         bands: [['#F3E1DC', 'Under 8%'], ['#DDB3B5', '8 to 9%'], ['#BC7E8F', '10 to 11%'], ['#8A4A6B', '12 to 13%'], ['#4F1F47', '14% or more']],
         caption: "The share of households in fuel poverty in each Lewisham neighbourhood, with Ladywell outlined. The highest shares are mostly in the south of the borough, around Downham, Bellingham and Catford. Hover over or tap a neighbourhood to see its figure. These are modelled estimates, so small differences between neighbours may not be real."
+    },
+    '% of properties in areas at long-term flood risk': {
+        file: 'flood',
+        title: 'Where flooding is most likely',
+        bands: [['#B9D7EA', 'Low: under 1 in 100 a year'], ['#5E97C4', 'Medium: 1 in 100 to 1 in 30'], ['#1C3F73', 'High: 1 in 30 or more']],
+        caption: "Risk from rivers and heavy rain together, with Ladywell outlined and the Ravensbourne in blue. Hover over or tap a group of streets to see roughly how many of its properties are in these areas. The map shows areas at risk, not whether a particular building would flood. To look up an address, use the government's <a href=\"https://www.gov.uk/check-long-term-flood-risk\" target=\"_blank\" rel=\"noopener\">long-term flood risk checker</a>."
     },
     'Digital exclusion risk score (0-10 scale)': {
         file: 'digital',

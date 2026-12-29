@@ -613,7 +613,7 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
         'peace_justice': "Ladywell records more crime per resident than Lewisham as a whole: 119 crimes for every 1,000 residents in the year to October 2026, against 100 across the borough. About half the rise since 2022 is violence in which nobody was injured. Trust in the police is also weaker in Lewisham than across the capital: in the year to March 2026, 60% of the borough's residents said they trust the Metropolitan Police, against 71% of Londoners.",
         // Local ecological dimensions (November 2026)
         'water_provisioning': "Ladywell draws on a strained water supply: Thames Water's area is classed as seriously water-stressed, and each person uses about 139 litres a day, above the national target of 122 litres by 2038. The ward's own river, the Ravensbourne, is rated moderate, short of good, with sewage discharges, household drains wrongly connected to it and flood defences that block fish among the reasons. Just over half of Ladywell's land is roofs, roads and other surfaces without plants, and runoff from urban areas adds to the river's pollution.",
-        'carbon_sequestration': "Ladywell has more tree cover than London on average: a quarter of the ward lies under tree canopy, against about a fifth across both Lewisham and London. Counting grass, gardens and shrubs too, almost half the ward (46.6%) is green, a little less than London's 51.7%. Trees and plants take carbon dioxide from the air and store it as they grow, and many of the borough's trees grow in private gardens, where the council has limited control.",
+        'carbon_sequestration': "Trees and plants help slow climate change. They take in carbon dioxide, the main greenhouse gas that people add to the air, and trees lock the carbon in their wood as they grow. Less carbon dioxide in the air means less warming, and so fewer extreme heatwaves and downpours. Ladywell has more tree cover to do this than London on average: a quarter of the ward lies under tree canopy, against about a fifth. Counting grass, gardens and shrubs too, almost half the ward is green. Its trees take up only a small share of what residents emit, though, so keeping and planting them helps alongside cutting emissions, but can't replace it.",
         'biodiversity_support': "London's first Local Nature Recovery Strategy marks about a quarter (26.5%) of Ladywell's land as a place where nature could recover, more than across Lewisham (19.5%). Most of it is parks and open spaces, with woodland, meadow, floodplain and river habitat also identified. Recovering them would do more than help wildlife: healthy habitats cool the city, reduce flooding, help clean the air and support people's health. Planning decisions must take the strategy into account, and it is meant to steer money for nature towards these places.",
         'energy_harvesting': "Lewisham could get more out of its own energy and waste. It uses less energy per resident than London, about 10.1 megawatt-hours a year, but mostly because it has few workplaces: its homes use about as much. The borough has less solar power per household than London. Only 27.2% of household waste is recycled, and food scraps from many flats are still burned with other rubbish. Generating more power locally would do more than supply electricity: it can lower school bills, ease pressure on the national grid and, where communities own it, keep income in the area. For recycling, much depends on flats, where many residents live and recycling is harder. The council's main answer is extending food waste collections to them.",
         'air_quality_regulation': "Across London, the Greater London Authority largely attributes nitrogen dioxide's fall from 2019 to 2022 to the Ultra Low Emission Zone's expansion to inner London and cleaner vehicles. Ladywell's modelled background nitrogen dioxide, away from the busiest roads, was 13.3 micrograms per cubic metre of air in 2025, well under the legal limit of 40 but still about a third above the World Health Organization's guideline of 10.",
@@ -853,11 +853,11 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
 
         // Local ecological: carbon sequestration and air quality (shared canopy indicator)
         if (baseName === '% tree canopy coverage') {
-            return `A quarter of Ladywell (25%) lies under tree canopy, the leafy crowns of trees about 4 metres tall or more, seen from above. That is above the 19.6% for both Lewisham and London, and a separate citizen-science survey for Forest Research in 2020 found a similar 26%. Trees take carbon dioxide from the air and store the carbon in their wood as they grow, so the bigger the canopy, the more carbon the ward holds.`;
+            return `A quarter of Ladywell (25%) lies under tree canopy, the leafy crowns of trees about 4 metres tall or more, seen from above. That is above the 19.6% for both Lewisham and London. A bigger canopy holds more carbon, because trees take carbon dioxide from the air as they grow and lock the carbon in their wood. Carbon dioxide is the main greenhouse gas that people add to the air. Every tonne emitted adds to global warming, which makes extreme heat and heavy rain more frequent and intense. When a tree dies, its carbon is eventually released, so keeping mature trees matters as well as planting new ones. Ladywell's trees take up only a small share of what its residents emit.`;
         }
 
         if (baseName === '% green cover') {
-            return `Almost half of Ladywell (46.6%) is covered by plants: trees, shrubs, grass, private gardens and parks. That is more than Lewisham's 39.1% but less than London's 51.7%. Plants take up carbon dioxide as they grow, and Lewisham's Local Plan notes that many of the borough's trees grow in private gardens, especially at the ends of rear gardens, where the council has limited control.`;
+            return `Almost half of Ladywell (46.6%) is covered by plants: trees, shrubs, grass, private gardens and parks. That is more than Lewisham's 39.1% but less than London's 51.7%. Plants take up carbon dioxide as they grow, but not all green cover is easy to protect. Lewisham's Local Plan notes that many of the borough's trees grow in private gardens, especially at the ends of rear gardens, where the council has limited control.`;
         }
 
         // Local ecological: biodiversity support
@@ -948,14 +948,14 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                 title: 'Lewisham Local Plan 2020-2040: urban greening and trees (Policy GR5)',
                 year: 'Adopted July 2025',
                 sources: [
-                    { name: 'Lewisham Local Plan - Green infrastructure chapter (Regulation 19 pre-submission version, 2023)', url: 'https://consultation.lewisham.gov.uk/planning/reg19consultation/user_uploads/green-infrastructure-chapter.pdf' },
+                    { name: 'Lewisham Local Plan, adopted July 2025 (plain-text version, copy hosted by a planning news publisher)', url: 'https://cached.offlinehbpl.hbpl.co.uk/NewsAttachments/RLP/LocalPlanfinalWordcopyforadoption_150725_final.pdf' },
                     { name: 'Adopted Lewisham Local Plan 2020-2040 - planning.data.gov.uk record', url: 'https://www.planning.data.gov.uk/entity/3801532' }
                 ],
-                summary: `<p>Lewisham's Local Plan, adopted in July 2025, sets the planning rules for new development until 2040. The 2023 pre-submission version, which may have changed on adoption, treats trees as part of an urban forest, many of them in private gardens where the council has limited control. It asks developers to:</p>
+                summary: `<p>Lewisham's Local Plan, adopted in July 2025, sets the planning rules for new development until 2040. It treats the borough's trees as one urban forest, which helps limit climate change and cope with it, by providing shade and soaking up rain. It asks developers to:</p>
                     <ul>
-                        <li><strong>Keep and replace trees</strong> - existing trees must stay where possible, and any that can't be kept must be replaced. The council will refuse the removal of protected trees.</li>
+                        <li><strong>Keep and replace trees</strong> - existing trees should stay wherever possible, and any that can't be kept must be replaced. Developers must look to keep trees that have legal protection.</li>
                         <li><strong>Plant more</strong> - new trees should go especially in streets and town centres.</li>
-                        <li><strong>Meet a greening score</strong> - major developments must reach the London Plan's Urban Greening Factor, which scores the amount and quality of greening on a site, unless shown not to be feasible: 0.4 for mainly residential schemes and 0.3 for commercial ones.</li>
+                        <li><strong>Meet a greening score</strong> - major developments must reach the London Plan's Urban Greening Factor, which scores the amount of greening on a site, unless shown not to be feasible: 0.4 for mainly residential schemes and 0.3 for most commercial ones.</li>
                         <li><strong>Consider roofs and walls</strong> - major schemes must show they have looked at green roofs and walls.</li>
                     </ul>`
             }];
@@ -1093,13 +1093,13 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                 title: 'Lewisham Local Plan 2020-2040: open space (Policy GR2)',
                 year: 'Adopted July 2025',
                 sources: [
-                    { name: 'Lewisham Local Plan - Green infrastructure chapter (Regulation 19 pre-submission version, 2023)', url: 'https://consultation.lewisham.gov.uk/planning/reg19consultation/user_uploads/green-infrastructure-chapter.pdf' },
+                    { name: 'Lewisham Local Plan, adopted July 2025 (plain-text version, copy hosted by a planning news publisher)', url: 'https://cached.offlinehbpl.hbpl.co.uk/NewsAttachments/RLP/LocalPlanfinalWordcopyforadoption_150725_final.pdf' },
                     { name: 'Adopted Lewisham Local Plan 2020-2040 - planning.data.gov.uk record', url: 'https://www.planning.data.gov.uk/entity/3801532' }
                 ],
-                summary: `<p>Lewisham's Local Plan, adopted in July 2025, protects the borough's open spaces from development. The 2023 pre-submission version, which may have changed on adoption, sets different rules for:</p>
+                summary: `<p>Lewisham's Local Plan, adopted in July 2025, protects the borough's open spaces from development. It sets different rules for:</p>
                     <ul>
-                        <li><strong>Spaces with the strongest protection</strong> - Metropolitan Open Land and Local Green Space get the same protection as Green Belt. Strategic open space can be lost only in exceptional cases, such as replacement nearby of at least the same amount and better quality.</li>
-                        <li><strong>Neighbourhood spaces</strong> - these can be reshaped only with no net loss, unless there is a wider public benefit and the loss is kept to a minimum.</li>
+                        <li><strong>Major open spaces</strong> - Metropolitan Open Land and Local Green Space get the same protection as Green Belt. Strategic open space can be lost only in exceptional cases, with a clear public benefit and a replacement nearby that is at least as large and of better quality.</li>
+                        <li><strong>Neighbourhood spaces</strong> - these can be reshaped only with no net loss, unless a wider public benefit clearly outweighs the loss and the loss is kept to a minimum.</li>
                         <li><strong>New developments</strong> - major schemes must include new public open space where feasible, favouring green space, especially where access is poor, or pay towards it elsewhere.</li>
                     </ul>`
             }];
@@ -1129,9 +1129,11 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
             carbon_sequestration: {
                 title: 'Perspectives from global urban forest research',
                 sources: [
-                    { name: 'Carbon storage and sequestration by trees in urban and community areas of the United States - Nowak et al., Environmental Pollution (2013)', url: 'https://doi.org/10.1016/j.envpol.2013.03.019' }
+                    { name: 'Carbon storage and sequestration by trees in urban and community areas of the United States - Nowak et al., Environmental Pollution (2013)', url: 'https://doi.org/10.1016/j.envpol.2013.03.019' },
+                    { name: 'Climate Change 2021: The Physical Science Basis, summary for policymakers - Intergovernmental Panel on Climate Change', url: 'https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SPM.pdf' }
                 ],
-                summary: `<p>Trees take carbon dioxide from the air and store the carbon in their wood as they grow, so a neighbourhood's canopy is a small, living carbon store. A study of urban trees across the United States, built on field data from 28 cities, found they hold an average of 7.69 kilograms of carbon for every square metre of canopy, and add 0.28 kilograms a year. As a rough guide only, those averages suggest Ladywell's 51 hectares of canopy take up about 520 tonnes of carbon dioxide a year, roughly the yearly emissions of 250 Lewisham residents.</p>`
+                summary: `<p>Trees take carbon dioxide from the air and store the carbon in their wood as they grow, so a neighbourhood's canopy is a small, living carbon store. A study of urban trees across the United States, built on field data from 28 cities, found they hold an average of 7.69 kilograms of carbon for every square metre of canopy, and add about 0.2 kilograms a year, after counting the carbon released by trees that die.</p>
+                    <p>As a rough guide only, those averages suggest Ladywell's 51 hectares of canopy take up about 380 tonnes of carbon dioxide a year, roughly the yearly emissions of 180 Lewisham residents.</p>`
             },
             biodiversity_support: {
                 title: 'Perspectives from global biodiversity research',

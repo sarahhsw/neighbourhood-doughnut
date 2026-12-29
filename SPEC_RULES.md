@@ -8,6 +8,7 @@ when you're doing something this file doesn't cover.
 ## Data
 
 - Fetch every figure fresh from the primary source; never write a number from memory or a search snippet. [1.1, 7]
+- When a source's edition year differs from the year its data was collected, put both in the source name ("2024 edition, based mainly on 2022 aerial images"). [1.2]
 - Trace secondary sites (Trust for London, news, aggregators) back to the government release they draw on, and cite that. [1.4]
 - Use the latest vintage; check for a newer release, budget cycle or edition before reusing an old one. [1.2, 11]
 - Comparators must cover the same period as the figure they're compared with. [1.1]
@@ -46,6 +47,8 @@ when you're doing something this file doesn't cover.
 - State a framework's risk groups as tendencies ("more vulnerable to"), not certainties ("the most likely").
 - Don't present one lever as "the solution"; policy belongs in the context cards.
 - No decile or "tenth" ranking language in the summary, and no method aside explaining it; state what it means in plain words. [2.1]
+- Don't use "and" to join two ideas that don't bear on each other; cut the one that doesn't serve the summary's argument. [2.1]
+- For a dimension about a natural process (storing carbon, filtering air), say why it matters to people before giving the figures. [2.1]
 - Don't open with a thesis built on terms not yet explained ("not job-seekers"); let the facts make the point. [2.1]
 - Flow from place to borough to cause; a cause must be sourced at the geography the sentence claims. [2.1]
 - Keep indicators on the same theme adjacent in the summary; include a cause only if it changes how the reader understands the finding. [2.1]
@@ -123,6 +126,7 @@ when you're doing something this file doesn't cover.
 - At most 3 documents including the global research card; 2 is often enough.
 - A policy the page's text relies on for a target or cause needs its own card; at the limit of 3, replace the card least tied to the text. [2.5]
 - One document per distinct policy area; read the actual document and confirm it's the latest version.
+- Once a plan is adopted, read and cite the adopted version, never its draft or pre-submission text. If the council's site is blocked, look for a copy elsewhere and check it is labelled as adopted; don't fall back on "may have changed on adoption". [3.1]
 - If a card's document is more than about five years old, look for the programme or strategy that superseded it. [3.1]
 - Structure a council-plan card as problem, response, takeaway; end with the one thing the reader should remember. [3.2]
 - Never label a sentence "The takeaway:"; let the narrative carry the point, and cut a closing sentence that only repeats the card. [3.2]

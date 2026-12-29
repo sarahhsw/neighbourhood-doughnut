@@ -104,6 +104,8 @@ that aren't genuinely close** (e.g. a 2015 figure and a 2024 figure) just to sav
 still never collapse a merged reference back into open-ended "since X" with no end at all - a
 bounded (even if approximate) end point stays mandatory either way.
 
+**Name the edition and the data year (carbon sequestration, December 2026).** The green cover source read "Green Cover 2024" beside a headline dated 2022, and the user asked why the two disagreed. Both were right: the Greater London Authority published the edition in 2024 from aerial images taken mainly in 2022. General rule: when the two years differ, put both in the source name, so the reader doesn't have to work it out.
+
 ### 1.3 Historical Data & Trend Analysis
 
 **CRITICAL: For EACH indicator, always extract and plot historical data**
@@ -698,6 +700,8 @@ bottom" and "56% of disabled working-age residents are in work, against 80% of n
 residents". General rule: the summary should hand the reader the comparison already made (a ratio,
 or two percentages side by side); leave raw cut-offs and percentage-point gaps to the indicator
 text, where they can be explained.
+
+**Join only ideas that bear on each other, and say what the process is for (carbon sequestration, December 2026).** The summary ended "Trees and plants take carbon dioxide from the air and store it as they grow, and many of the borough's trees grow in private gardens, where the council has limited control." The user: "this sentence is odd. the 'and' is linking two unrelated concept." The garden point moved to the green cover text, where it explains why some green cover is hard to protect. The user also asked for the benefit or purpose of storing carbon, which the page had never said. The summary now opens with it: less carbon dioxide in the air means less warming, and so fewer extreme heatwaves and downpours. General rules: if two halves of a sentence have no link but "and", cut or move one; and say why a natural process matters to people before giving its figures.
 
 ### 2.2 Description Writing Style
 
@@ -1956,6 +1960,8 @@ context. It now has the Local Plan's climate policies (emissions and heat) and L
 General rule: before calling a dimension done, check it has at least one local or London policy card
 covering its indicators. If the main document can't be opened, look for another official document
 that can be, and record in `VERIFIED_CLAIMS_LOG.md` anything resting on secondary sources.
+
+**Use the adopted plan, not its draft (carbon sequestration and wellbeing, December 2026).** Two cards described the Local Plan from its 2023 pre-submission version, with "which may have changed on adoption", although the plan was adopted in July 2025. The council's site was blocked, and the draft was easier to reach. The user: "why are you using pre submission version when there's already adopted version?" A copy of the adopted text was available from a planning news publisher, and it did differ: the card said the council "will refuse the removal of protected trees", while the adopted Policy GR5 says developers "must look to retain" them. General rule: once a plan is adopted, only the adopted text counts. If the official site is blocked, look for a copy, check that it is labelled as adopted, and say in the source name who hosts it.
 
 ### 3.2 Content Requirements
 

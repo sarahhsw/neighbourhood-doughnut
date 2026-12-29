@@ -41,11 +41,11 @@ ACCESSED = "2026-11-19"
 # ---------------------------------------------------------------------------
 
 GLA_CANOPY_2024 = dict(
-    name="Greater London Authority - Tree Canopy Cover 2024 (ward and borough statistics)",
+    name="Greater London Authority - Tree Canopy Cover, 2024 edition, based mainly on 2022 aerial images (ward and borough statistics)",
     url="https://data.london.gov.uk/dataset/tree-canopy-cover-2024-2w4m3",
 )
 GLA_GREEN_2024 = dict(
-    name="Greater London Authority - Green Cover 2024 (ward and borough statistics)",
+    name="Greater London Authority - Green Cover, 2024 edition, based mainly on 2022 aerial images (ward and borough statistics)",
     url="https://data.london.gov.uk/dataset/green-cover-2024-e56n0",
 )
 GLA_METHOD_NOTE = (
@@ -54,7 +54,7 @@ GLA_METHOD_NOTE = (
     "error for an average-sized ward is about 0.6 percentage points for canopy and 1.2 for green cover. "
     "The GLA says the 2024 estimates should not be compared with the 2018 Curio Canopy map (2016 imagery): the "
     "new model uses height data, and the apparent London-wide fall from 21.06% to 19.56% is 'not an indication "
-    "of true change' (section 4.3). No time series is therefore drawn."
+    "of true change' (section 4.3). No time series is therefore drawn. Checked 29 December 2026: the 2024 edition is still the latest on the London Datastore."
 )
 
 
@@ -146,7 +146,8 @@ def _canopy(dimension):
             notes=(
                 "Ladywell (2022 ward E05013725): 50.97 ha of canopy in 204.26 ha = 24.95%. Lewisham 19.60% (SE 0.36), London "
                 "19.56% (SE 0.30). Cross-check: Forest Research's UK Ward Canopy Cover (citizen-science i-Tree Canopy sampling on Google aerial imagery, published via data.gov.uk dataset 43ca8e70, updated February 2026) gives Ladywell (pre-2022 ward E05000446, 160.6 ha) 26% +/- 2.53 SE from 300 points, surveyed 2020. Not used as the headline: older survey, older boundary, larger error, one survey per ward (2018-2022), so no time series. Canopy means tree crowns about 4m tall or more; young and newly planted trees are mostly not "
-                "detected. " + GLA_METHOD_NOTE
+                "detected. Uptake against emissions: 51 ha x 0.205 kg of carbon per square metre a year (Nowak et al. 2013, net of dead trees) x 3.67 = about 380 tonnes of carbon dioxide, "
+                "against about 33,000 tonnes from 15,576 residents (Census 2021) at Lewisham's 2.1 tonnes each, so about 1%. " + GLA_METHOD_NOTE
             ),
             **GLA_CANOPY_2024,
         ),

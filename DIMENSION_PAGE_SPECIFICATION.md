@@ -2316,6 +2316,20 @@ local ecological dimensions had no Get Involved cards (air quality had none). Ge
 indicator belongs to the one dimension it best explains; and every dimension needs at least one
 verified Get Involved card, found before the page is called done.
 
+**Say it plainly and pick the right research (Water, December 2026).** Seven corrections from one review:
+- Bold belongs in indicator texts: "no bolding in top summary but keep the bold in indicator descriptions".
+- Water stress was explained as a share of rainfall. The user: "Isn't the main point that demand will outstrip supply?"
+  It now leads with that and Thames Water's forecast shortfall.
+- "In a severe drought, people could have to collect water from standpipes": "No need to bring in hypothetical?" The 2026
+  drought and hosepipe ban made the point without it.
+- "Sewage ... probably harm them": "don't use uncertain terms like probably". Attribute the finding to its source instead,
+  which stays honest about who judged it.
+- "Upstream, one monitored overflow": "Upstream of what". It now names South Norwood.
+- "It doesn't normally license restaurants and takeaways" left the reader asking who licenses whom. Name the body in each city.
+- The Melbourne card was about rain running off streets. The user: "It feels like in London the main pollution is from sewage
+  not runoff?" The Environment Agency's reasons for the Ravensbourne in Ladywell list sewage and wrong connections, and not
+  road drainage, so the card is now about sewage and water use (Boston and Denmark).
+
 **Get Involved cards can repeat across dimensions (Water provisioning, December 2026).** Sharing river cards out one per
 page left the river page without some of them. The user: "there were lots of get involved card around river previously.
 you can duplicate get [involved] cards across dimensions". General rule: indicators belong to one dimension, but an action

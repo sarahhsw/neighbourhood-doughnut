@@ -3790,7 +3790,7 @@
         "name": "Environment Agency - Water Resources Management Plan (WRMP) Annual Review Data, published December 2026",
         "url": "https://www.data.gov.uk/dataset/87b59684-3da3-45cf-8881-e4727cfd1415/wrmp-annual-review-data",
         "accessed": "2026-12-29",
-        "notes": "Worked out from the workbook for Thames Water: measured plus unmeasured household consumption, divided by measured plus unmeasured occupied household properties. 2025/26 (actual outturn): 863.16 + 611.18 Ml/d over 2,476,268 + 1,413,557 homes = 379.0 litres. People per household 2.73. Per person 139.0 litres (127.2 with a meter, 160.0 without), as published. The 2024/25 and 2025/26 figures use the actual ('OT') tabs, like earlier years. Earlier years in litres: 397.3, 395.9, 391.7, 392.1, 417.5, 393.0, 377.5, 374.6, 373.8. Leaks from customers' own supply pipes are counted separately. Water stress is folded into this indicator's text (user request, December 2026): Thames Water's area was classed as in serious water stress in 2013 and again on 1 July 2021 (Environment Agency / Defra, Water stressed areas: 2021 classification). The class decides which companies may consider compulsory metering; it has no trend."
+        "notes": "Worked out from the workbook for Thames Water: measured plus unmeasured household consumption, divided by measured plus unmeasured occupied household properties. 2025/26 (actual outturn): 863.16 + 611.18 Ml/d over 2,476,268 + 1,413,557 homes = 379.0 litres. People per household 2.73. Per person 139.0 litres (127.2 with a meter, 160.0 without), as published. The 2024/25 and 2025/26 figures use the actual ('OT') tabs, like earlier years. Earlier years in litres: 397.3, 395.9, 391.7, 392.1, 417.5, 393.0, 377.5, 374.6, 373.8. Leaks from customers' own supply pipes are counted separately. Water stress is folded into this indicator's text (user request, December 2026): Thames Water's area was classed as in serious water stress in 2013 and again on 1 July 2021 (Environment Agency / Defra, Water stressed areas: 2021 classification). The class decides which companies may consider compulsory metering; it has no trend. Causes and effects of shortage: rainfall and standpipes from the overview of Thames Water's Water Resources Management Plan 2024; population, climate and wildlife from the Environment Agency's National Framework for Water Resources 2025; hosepipe ban (23 July 2026) and drought (29 July 2026) from Thames Water news, July and November 2026."
       },
       "confidence": "high",
       "community_notes": [],
@@ -5199,5 +5199,5 @@
       "community_notes": []
     }
   ],
-  "generated_at": "2026-12-29T14:19:15+00:00"
+  "generated_at": "2026-12-29T14:46:27+00:00"
 }

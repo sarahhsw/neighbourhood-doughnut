@@ -85,7 +85,9 @@ def build_water_provisioning():
                 "actual ('OT') tabs, like earlier years. Earlier years in litres: 397.3, 395.9, 391.7, 392.1, 417.5, 393.0, 377.5, 374.6, 373.8. "
                 "Leaks from customers' own supply pipes are counted separately. "
                 "Water stress is folded into this indicator's text (user request, December 2026): Thames Water's area was classed as in serious water stress in 2013 and "
-                "again on 1 July 2021 (Environment Agency / Defra, Water stressed areas: 2021 classification). The class decides which companies may consider compulsory metering; it has no trend."
+                "again on 1 July 2021 (Environment Agency / Defra, Water stressed areas: 2021 classification). The class decides which companies may consider compulsory metering; it has no trend. "
+                "Causes and effects of shortage: rainfall and standpipes from the overview of Thames Water's Water Resources Management Plan 2024; population, climate and wildlife from the "
+                "Environment Agency's National Framework for Water Resources 2025; hosepipe ban (23 July 2026) and drought (29 July 2026) from Thames Water news, July and November 2026."
             ),
         ),
         geography=GeographyLevel.WATER_COMPANY,

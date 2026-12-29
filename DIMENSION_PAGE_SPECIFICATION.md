@@ -1627,6 +1627,18 @@ the two estimates' margins of error overlap and the gap had been larger in 2016-
 General rule: a reader should be able to find every summary fact lower on the page, and a change between two
 survey estimates is only a trend if the margins of error allow it.
 
+**Ratings, shortages, asides and links (Water provisioning, December 2026).** Four corrections from one review:
+- The river's "Moderate" was a big headline above a chart about sewage. The user: "combine [it] into the description,
+  but you can bold it so it stands out". The text also said the Agency "aims for good ecological health with low
+  confidence", which was "hard to interpret for reader with no prior context". It now names the grade in bold, says it
+  is the middle of five, and keeps the useful part: what is wrong with fish and phosphate.
+- The water use text explained who may fit meters ("how important is this insight?"). The user wanted "the implication
+  of water shortage" and "the factors contributing to this": it now gives the rain, population and climate, then the
+  2026 drought and hosepipe ban.
+- "Phosphorus feeds algae, and the Ravensbourne has too much of it" sat in the middle of Melbourne's results and
+  "feels like a random insert". A local link belongs at the start or end of a story from elsewhere, or on its own indicator.
+- Links in captions showed the browser's blue, which "stands out too much". One global `a` rule now covers every link.
+
 **Every sentence must make sense on first read (Water provisioning, December 2026).** The Melbourne
 research card opened "Holding rain back where it falls can make a city river cleaner." The user: "this
 doesn't make any sense". It gave the result without the mechanism, so a reader couldn't see what rain has

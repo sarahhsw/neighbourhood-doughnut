@@ -27,6 +27,9 @@ when you're doing something this file doesn't cover.
 - One "%" per headline: the value has it, so the label beside it doesn't repeat it ("32%" + "of properties at risk"). `labelBesideValue` in `app.js` does this and `render_check.js` fails if it slips. [2.5]
 - Source lines name publisher and dataset only (`SHORT_SOURCE_NAMES`); map licence statements go on `site/credits.html`, linked from the source line, never under the map. Update that page when a map's data changes. [2.5]
 - An indicator that explains another (sewage incidents and river health) shares its section: `foldedInto` in `app.js`. [2.5]
+- Put a rating or classification in words ("moderate", "seriously water-stressed") in the text in bold, not as a big headline beside another figure; say what the scale is, and never quote a body's jargon ("low confidence"). [2.5]
+- Explain a shortage or risk by its causes and what it would mean for people here (droughts, hosepipe bans), not by rules about meters or a general "leaves more for wildlife". [2.5]
+- Links take the surrounding text's colour with a soft underline (global `a` rule in `styles.css`); never leave the browser's blue. [2.5]
 - A classification with no trend (water stress) is context for the measure it explains, not a card of its own; watch the number of indicators on a page. [2.5]
 - When two indicators tell the same story (a need, and the help that meets it), make one card: chart the one with a trend and put the other in its text, linking both sources. [2.5]
 - One finding, one indicator: fold a threshold share (e.g. residents above a legal limit) into the indicator for the measure it comes from. [2.5]
@@ -139,7 +142,7 @@ when you're doing something this file doesn't cover.
 - Give a before and an after, not the points in between ("after a low of 2% in 2012"), unless the detour changes the lesson; keep it in the claims log. [3.1]
 - When a card says a place elsewhere does more than London, say what stops London doing the same (powers, money, law), sourced; a bare contrast leaves the reader asking why. [3.1]
 - The research card goes where research adds insight the page doesn't already have (what worked elsewhere, how, and why it matters here). It need not touch every indicator: one or two themes in depth beat a thin line on each. Leave out an example that only repeats another card. [3.1]
-- A research card makes one argument: open with the idea that links the studies, then let each paragraph develop it. Drop a finding that doesn't serve it, however interesting; never list study after study ("On X, a study found... On Y, a study found..."). [3.1]
+- A research card makes one argument: open with the idea that links the studies, then let each paragraph develop it. Don't break off mid-story for a local aside ("the Ravensbourne has too much of it" in the middle of Melbourne's results). Drop a finding that doesn't serve it, however interesting; never list study after study ("On X, a study found... On Y, a study found..."). [3.1]
 - Make the linking idea concrete: say who gains and what makes the difference ("when the money it earns is invested locally"), not that one thing "shapes" another. If the sentence would fit any topic, rewrite it. [3.1]
 - Check for a successor whenever a plan's end date has passed or is close, and title the card with the period the latest update gives. [3.1]
 - At most 3 documents including the global research card; 2 is often enough.

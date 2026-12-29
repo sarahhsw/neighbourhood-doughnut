@@ -963,16 +963,30 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                 year: '2023-2026',
                 sources: [
                     { name: 'Lewisham Reduction and Recycling Plan - London Datastore (plan and annual updates)', url: 'https://data.london.gov.uk/dataset/lewisham-reduction-and-recycling-plan-ex4rm' },
-                    { name: 'Simpler Recycling: household recycling in England - Department for Environment, Food and Rural Affairs', url: 'https://www.gov.uk/guidance/simpler-recycling-household-recycling-in-england' }
+                    { name: 'Simpler Recycling: household recycling in England - Department for Environment, Food and Rural Affairs', url: 'https://www.gov.uk/guidance/simpler-recycling-household-recycling-in-england' },
+                    { name: 'Local authority collected waste management: annual results 2024/25 - Department for Environment, Food and Rural Affairs', url: 'https://www.gov.uk/government/statistics/local-authority-collected-waste-management-annual-results' },
+                    { name: "Food waste in Lewisham - BinBosh, quoting the council's website", url: 'https://binbosh.co.uk/recycle/lewisham' }
                 ],
-                summary: `<p>Lewisham's Reduction and Recycling Plan, drawn up for the Mayor of London, says recycling is harder for residents in flats, and that Lewisham has a high proportion of flats. It aimed to raise household recycling from 27% to 40% by 2024/25 and cut leftover rubbish per household by about a fifth. Its main action was extending separate food waste collections, already offered on kerbside rounds, to estates, other flats, then flats above shops, so less is burned. In 2023/24, 30% of flats on communal collections had a food waste collection. The council expected to reach all of them by April 2026, but flats above shops were delayed by limited resources and budgets. In 2024/25 the recycling rate reached 27.2% and leftover rubbish 502 kg per household, so both targets were missed. Since March 2026, the law has required weekly food waste collections from most homes in England.</p>`
+                summary: `<p>Recycling is harder for residents in flats, and Lewisham has a high proportion of them. This plan, drawn up for the Mayor of London, had three main aims:</p>
+                    <ul>
+                        <li><strong>Recycle more</strong> - the council aimed to raise household recycling from 27% to 40% by 2024/25. It reached 27.2%.</li>
+                        <li><strong>Throw away less</strong> - it aimed to cut leftover rubbish per household by about a fifth by the same year. It fell by about a tenth.</li>
+                        <li><strong>Collect food waste from flats</strong> - in 2023/24, 30% of flats with shared bins had a collection, and the council expected to reach all of them by April 2026. That was missed: in late 2026 the service was still being introduced in phases. Flats above shops were held up by limited resources and budgets.</li>
+                    </ul>
+                    <p>Finishing the rollout is now a legal matter as well as a local goal. Since March 2026, councils in England have had to collect food waste weekly from most homes.</p>`
             }, {
                 title: 'Local Power Plan: community-owned clean energy',
                 year: 'February 2026',
                 sources: [
                     { name: 'Local Power Plan - UK government and Great British Energy (February 2026)', url: 'https://www.gov.uk/government/publications/local-power-plan/local-power-plan-accessible-webpage' }
                 ],
-                summary: `<p>The Local Power Plan wants every community in the UK to have the chance to own a local energy project by 2030. Great British Energy, the publicly owned energy company, is putting in up to £1 billion through grants, loans and expert help, aiming to support over 1,000 council and community projects. The plan argues that ownership matters: solar panels on a library, school or leisure centre cut its bills, and community groups can spend their profits on local priorities such as fuel poverty. It also says that generating, storing and using energy locally can ease pressure when demand is high. Projects have been held back by a lack of funding and expertise, and by difficulty connecting to the grid, so the plan promises help with all three.</p>`
+                summary: `<p>The Local Power Plan wants every community in the UK to have the chance to own a local energy project by 2030. Great British Energy, the publicly owned energy company, aims to support over 1,000 council and community projects. The plan tackles what has held them back:</p>
+                    <ul>
+                        <li><strong>Funding</strong> - Great British Energy is putting in up to £1 billion, including grants and loans that will increasingly go to underserved areas and groups new to energy.</li>
+                        <li><strong>Expertise</strong> - a team of experts will help communities plan and build projects, with ready-made templates and guidance.</li>
+                        <li><strong>Grid connections</strong> - the government is working with Ofgem, the energy regulator, to make connecting to the grid easier.</li>
+                    </ul>
+                    <p>The plan argues that ownership matters. Solar panels on a library, school or leisure centre cut its bills, and community groups can spend their profits on local priorities such as fuel poverty.</p>`
             }];
         }
 
@@ -1049,11 +1063,13 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
             energy_harvesting: {
                 title: 'Perspectives from energy and waste research',
                 sources: [
-                    { name: 'High resolution global spatiotemporal assessment of rooftop solar photovoltaics potential - Joshi et al., Nature Communications (2021)', url: 'https://www.nature.com/articles/s41467-021-25720-2' },
                     { name: 'Environmental and economic implications of recovering resources from food waste in a circular economy - Slorach et al., Science of the Total Environment (2019)', url: 'https://doi.org/10.1016/j.scitotenv.2019.07.322' },
                     { name: 'Taking stock of the local impacts of community owned renewable energy - Berka and Creamer, Renewable and Sustainable Energy Reviews (2017)', url: 'https://doi.org/10.1016/j.rser.2017.10.050' }
                 ],
-                summary: `<p>A 2021 global study found the UK among the costliest countries for generating electricity from rooftops, at about $251 per megawatt-hour against $66 in India. On food waste, a 2019 UK study found that anaerobic digestion, where microbes in sealed tanks turn scraps into gas, produces 50% more electricity per tonne than burning them. It also had the lowest impact on 13 of 19 environmental measures, though it releases more particle pollution than current treatment; composting in enclosed vessels did worst overall. Preventing avoidable food waste would cut emissions far more than any of these treatments. On ownership, a 2017 review of community energy in the UK found strong evidence that it can raise local support for renewables, but little consistent evidence of other direct benefits. The biggest local gains seemed to come later, when projects invested their income in the community.</p>`
+                summary: `<p>Sunlight, wind and food scraps all hold energy a neighbourhood can use. How much good that does depends on what happens next.</p>
+                    <p>Community energy seems to do most when the income stays local. A 2017 review of UK projects found strong evidence that local ownership can raise support for renewables, but little consistent evidence of other direct benefits. The biggest gains seemed to come later, when projects invested what they earned in the community.</p>
+                    <p>Food does most good when it isn't wasted at all, which could avoid an estimated 14 million tonnes of carbon emissions a year in the UK, a 2019 study found. For the scraps that remain, sealed tanks that turn them into gas make 50% more electricity per tonne than burning them, though they release more particle pollution than the treatments used at the time.</p>
+                    <p>So the choices that count include where local energy income goes, how much food is thrown away, and whether the rest is collected separately.</p>`
             },
             air_quality_regulation: {
                 title: 'Perspectives from global air quality research',

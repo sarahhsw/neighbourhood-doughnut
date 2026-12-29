@@ -1612,6 +1612,14 @@ the fall didn't look steady. The user: "this feels unnecessary extra noise? does
 narrative". It was cut. General rule: a before and an after carry the point; keep the detour in the
 claims log unless leaving it out would make the claim wrong.
 
+**Explain a contrast with elsewhere (Water, December 2026).** The card ended "Its food outlet inspections
+are targeted at some businesses, while Dublin's programme covered them all." The user asked "why does
+thames water only target some?" The page had shown a gap and left out the reason:
+Thames Water doesn't normally license restaurants and takeaways, whereas Dublin's licence fees paid for its inspections. A second reason, from
+Water UK's guidance (that companies have no right to enter a kitchen), was drafted and then dropped,
+because section 171 of the Water Industry Act 1991 gives them one. Check legal claims against the Act. General rule: when a card contrasts London with a place
+that does more, find and give the sourced reason for the difference.
+
 **A map says what is specific to each area (Biodiversity, December 2026).** The nature recovery map's
 tooltips first gave only place names. The user asked for what is suggested in each area and for what
 benefit, as the strategy's own map does. The tooltip now gives both, translated from codes ("Tree and

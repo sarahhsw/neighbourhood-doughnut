@@ -131,6 +131,7 @@ when you're doing something this file doesn't cover.
 
 - Every dimension needs at least one local or London policy card as well as the research card. [3.1]
 - Give a before and an after, not the points in between ("after a low of 2% in 2012"), unless the detour changes the lesson; keep it in the claims log. [3.1]
+- When a card says a place elsewhere does more than London, say what stops London doing the same (powers, money, law), sourced; a bare contrast leaves the reader asking why. [3.1]
 - The research card goes where research adds insight the page doesn't already have (what worked elsewhere, how, and why it matters here). It need not touch every indicator: one or two themes in depth beat a thin line on each. Leave out an example that only repeats another card. [3.1]
 - A research card makes one argument: open with the idea that links the studies, then let each paragraph develop it. Drop a finding that doesn't serve it, however interesting; never list study after study ("On X, a study found... On Y, a study found..."). [3.1]
 - Make the linking idea concrete: say who gains and what makes the difference ("when the money it earns is invested locally"), not that one thing "shapes" another. If the sentence would fit any topic, rewrite it. [3.1]

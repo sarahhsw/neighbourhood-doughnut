@@ -37,6 +37,7 @@ class GeographyLevel(str, Enum):
     WATER_BODY = "water_body"  # an Environment Agency river water body (e.g. Ravensbourne, Catford to Deptford)
     LONDON_INHERITED = "london_inherited"
     ENGLAND = "england"
+    GREAT_BRITAIN = "great_britain"  # England, Scotland and Wales (e.g. the electricity system)
     UK = "uk"
     NATIONAL_INHERITED = "national_inherited"  # deprecated, see docstring
 

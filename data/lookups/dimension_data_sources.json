@@ -529,6 +529,14 @@
     "lens": "local_ecological",
     "dimension": "energy_harvesting",
     "category": "Energy harvesting",
+    "indicator": "% of Great Britain's electricity from clean sources",
+    "source_url": "https://www.gov.uk/government/statistics/clean-power-2030-metrics",
+    "granularity": "National"
+  },
+  {
+    "lens": "local_ecological",
+    "dimension": "energy_harvesting",
+    "category": "Energy harvesting",
     "indicator": "Household recycling and composting rate",
     "source_url": "https://www.gov.uk/government/statistics/local-authority-collected-waste-management-annual-results",
     "granularity": "LA"

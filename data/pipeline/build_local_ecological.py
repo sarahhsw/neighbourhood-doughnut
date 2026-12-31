@@ -380,6 +380,53 @@ def build_energy_harvesting():
         ],
     }
 
+    # No numeric threshold: the 95% target would qualify, but the ring averages indicators that have
+    # one, so adding this would shorten the bar set by recycling (32% short). The user's targets
+    # sheet scores each dimension on its worst indicator, which is still recycling (this is 23% short).
+    clean_power = create_descriptive_dimension(
+        ward=WARD, ward_code=WARD_CODE, lens=ECO,
+        dimension_name="energy_harvesting",
+        indicator="% of Great Britain's electricity from clean sources",
+        snapshot=Snapshot(value=73.3, unit="%", year="2025"),
+        source=Source(
+            name="DESNZ - Clean Power 2030 metrics: data tables (April 2026), Table 1; Energy Trends Table 6.1 (December 2026), generation by nation",
+            url="https://www.gov.uk/government/statistics/clean-power-2030-metrics",
+            accessed="2026-12-31",
+            notes=(
+                "Official measure of the Clean Power 2030 target: clean = nuclear and renewables, as a share of Great Britain's generation. Leaves "
+                "out Northern Ireland, energy from waste, combined heat and power, and power released from storage. 2025: 171,907 of 234,436 GWh = 73.3%. "
+                "Actual generation, not adjusted for weather, whereas the target is for a typical weather year. Fuel split: "
+                "nuclear and fossil/other are from Table 1. Wind, solar and hydro (with a trace of tidal) are the England, Scotland and Wales "
+                "sums in Energy Trends 6.1; bioenergy is what is left of Table 1's renewables, because 6.1's bioenergy includes the waste and "
+                "combined heat and power that Table 1 leaves out. 'Gas and other fuels' = fossil fuels 26.42% + other (coke oven and blast furnace gas) "
+                "0.25% in 2025; coal is included until the last station closed on 30 September 2024. "
+                "Target: Clean Power 2030 Action Plan (December 2024), p.10 and p.25. "
+                "Changes: 2022 exports were unusually high because of French nuclear outages (DUKES 2026, chapter 5; that gas plants ran more as a result is our inference); 2021 fell because 2020 had been unusually windy and wet (Energy Trends, March 2025) and nuclear output dropped; "
+                "2025 nuclear output fell 12% with problems at several reactors, and net imports fell 11% because exports rose while gross imports were flat (Climate Change Committee, 2026 progress report, section on electricity supply). "
+                "Offshore wind: same report, 'nearly on track for its 2030 ambitions of 43-50 GW of offshore wind, but delayed delivery is likely without further action'. "
+                "Gas sets the wholesale price around 60% of the time: government response to that report (December 2026)."
+            ),
+        ),
+        geography=GeographyLevel.GREAT_BRITAIN,
+        confidence=Confidence.HIGH,
+        target_text="Clean Power 2030 Action Plan: clean sources to produce at least 95% of Great Britain's generation in 2030, in a typical weather year.",
+    )
+    clean_power.breakdown = {
+        "title": "How Great Britain's electricity is generated (% of the total)",
+        "unit": "%",
+        "note": "Everything except gas and other fuels counts as clean. Bioenergy means burning wood, other plant material and gas from landfill or sewage.",
+        "periods": ["2020", "2021", "2022", "2023", "2024", "2025"],
+        "total": {"label": "All clean sources", "values": [68.1, 62.3, 62.7, 68.3, 73.7, 73.3]},
+        "parts": [
+            {"label": "Wind", "color": "#7A9BE0", "values": [29.13, 25.04, 28.89, 33.50, 35.26, 35.64]},
+            {"label": "Nuclear", "color": "#E09A2E", "values": [20.24, 18.75, 17.82, 17.18, 17.69, 15.29]},
+            {"label": "Bioenergy", "color": "#3F8F5B", "values": [11.04, 11.51, 8.95, 9.07, 11.82, 11.66]},
+            {"label": "Hydro", "color": "#2F66B5", "values": [2.76, 2.19, 1.90, 2.36, 2.49, 2.29]},
+            {"label": "Solar", "color": "#E8542D", "values": [4.94, 4.81, 5.14, 6.17, 6.42, 8.44]},
+            {"label": "Gas and other fuels (not clean)", "color": "#8A8A8A", "values": [31.89, 37.68, 37.28, 31.72, 26.33, 26.67]},
+        ],
+    }
+
     years = ["2015/16", "2016/17", "2017/18", "2018/19", "2019/20", "2020/21", "2021/22", "2022/23", "2023/24", "2024/25"]
     recycling = create_targeted_dimension(
         ward=WARD, ward_code=WARD_CODE, lens=ECO,
@@ -400,8 +447,8 @@ def build_energy_harvesting():
             notes=(
                 "Percentage of household waste sent for reuse, recycling or composting (ex NI192). Lewisham (E09000023) Table 3: "
                 "2010/11 18.1%, 2011/12 17.2%, 2012/13 20.0%, 2013/14 17.7%, 2014/15 17.1%, then as charted. London and England "
-                "from Table 3a. England 2024/25: 42.0%. This is the only indicator here with a target for the same measure, so it alone sets "
-                "how far the energy harvesting bar extends."
+                "from Table 3a. England 2024/25: 42.0%. It alone sets "
+                "how far the energy harvesting bar extends (see the comment on clean power above)."
             ),
         ),
         geography=GeographyLevel.BOROUGH_INHERITED,
@@ -415,7 +462,7 @@ def build_energy_harvesting():
                 [43.0, 43.7, 43.2, 43.5, 43.8, 42.3, 42.5, 41.7, 42.3, 42.0])]
         ),
     )
-    return [energy, local_power, recycling]
+    return [energy, local_power, clean_power, recycling]
 
 
 def build_air_quality_regulation():

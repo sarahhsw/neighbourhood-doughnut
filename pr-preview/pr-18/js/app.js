@@ -240,6 +240,7 @@ function labelBesideValue(label, unit) {
 // Source lines name the publisher and dataset only. Table numbers, release dates and secondary
 // releases stay in the data files' full source names and notes.
 const SHORT_SOURCE_NAMES = {
+    "DESNZ - Clean Power 2030 metrics: data tables (April 2026), Table 1; Energy Trends Table 6.1 (December 2026), generation by nation": "DESNZ - Clean Power 2030 metrics",
     "DLUHC / MHCLG Statutory Homelessness - Detailed Local Authority Level Tables (Table TA1)": "MHCLG - Statutory homelessness tables",
     "ONS Annual Survey of Hours and Earnings (ASHE) Table 8 - place of residence by local authority": "ONS - Annual Survey of Hours and Earnings",
     "OCSI - Extreme Heat Vulnerability Index (August 2026), LSOA scores and ranks": "OCSI - Extreme Heat Vulnerability Index, August 2026",
@@ -512,16 +513,19 @@ function renderTrendChart(allIndicators, dimension) {
 // target whose tooltip lists every part.
 const BREAKDOWN_COLORS = ['#E8542D', '#5F50B8', '#E09A2E', '#3F8F5B', '#7A9BE0'];
 function renderBreakdownChart(indicator) {
-    const { title, unit, note, periods, parts } = indicator.breakdown;
+    const { title, unit, note, periods, parts, total } = indicator.breakdown;
+    const colorOf = k => parts[k].color || BREAKDOWN_COLORS[k];
+    const suffix = unit === '%' ? '%' : ` ${unit}`;
     const { compact, width } = chartFrame();
     const height = 280;
-    const margin = { top: 12, right: compact ? 0 : 10, bottom: 35, left: compact ? 24 : 50 };
+    const margin = { top: 12, right: compact ? 0 : 10, bottom: 35, left: compact ? (unit === '%' ? 32 : 24) : 50 };
     const plotW = width - margin.left - margin.right;
     const plotH = height - margin.top - margin.bottom;
     const totals = periods.map((_, i) => parts.reduce((sum, p) => sum + p.values[i], 0));
     const highest = Math.max(...totals);
-    const tickStep = highest > 12 ? 10 : 1;
-    const yMax = Math.ceil(highest / tickStep) * tickStep;
+    // Shares of a whole always fill a 0-100 axis (rounded parts can add up to 100.01)
+    const tickStep = unit === '%' ? 20 : highest > 12 ? 10 : 1;
+    const yMax = unit === '%' ? 100 : Math.ceil(highest / tickStep) * tickStep;
     const y = v => margin.top + plotH - (v / yMax) * plotH;
     const slot = plotW / periods.length;
     const barW = Math.min(32, slot * 0.7);
@@ -540,9 +544,10 @@ function renderBreakdownChart(indicator) {
             const h = y(base) - top;
             base += p.values[i];
             // 1.5px gap between segments so neighbours read apart without relying on colour
-            return `<rect x="${x}" y="${top}" width="${barW}" height="${Math.max(h - 1.5, 1)}" fill="${BREAKDOWN_COLORS[k]}"/>`;
+            return `<rect x="${x}" y="${top}" width="${barW}" height="${Math.max(h - 1.5, 1)}" fill="${colorOf(k)}"/>`;
         }).join('');
-        const rows = parts.map(p => `${p.label}: ${p.values[i].toFixed(tickStep > 1 ? 1 : 2)} ${unit}`).reverse().join('|');
+        const rows = parts.map(p => `${p.label}: ${p.values[i].toFixed(tickStep > 1 ? 1 : 2)}${suffix}`).reverse()
+            .concat(total ? [`${total.label}: ${total.values[i].toFixed(1)}${suffix}`] : []).join('|');
         svg += `<g class="mark-tip" tabindex="0" role="img" aria-label="${period}. ${rows.replace(/\|/g, ', ')}" data-tip-title="${period}" data-tip-rows="${rows}">
                 <rect x="${margin.left + slot * i}" y="${margin.top}" width="${slot}" height="${plotH}" fill="transparent"/>${bars}
             </g>`;
@@ -554,7 +559,7 @@ function renderBreakdownChart(indicator) {
         <div class="detail-section">
             <h3>${title}</h3>
             <svg class="breakdown-chart" viewBox="0 0 ${width} ${height}" style="width: 100%; max-width: 600px; height: auto; display: block;">${svg}</svg>
-            ${chartLegend(parts.map((p, k) => ({ label: p.label, color: BREAKDOWN_COLORS[k] })))}
+            ${chartLegend(parts.map((p, k) => ({ label: p.label, color: colorOf(k) })))}
             ${note ? `<p class="chart-note">${note}</p>` : ''}
         </div>
     `;
@@ -624,6 +629,7 @@ const GEOGRAPHY_LABELS = {
     'water_body': 'River water body (Ravensbourne)',
     'london_inherited': 'London-wide',
     'england': 'England-wide',
+    'great_britain': 'Great Britain',
     'uk': 'UK-wide',
     'national_inherited': 'England/UK-wide'
 };
@@ -687,7 +693,7 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
         'water_provisioning': "Ladywell's river and its water supply are both under strain. About a third of homes and businesses are in areas at risk of flooding, partly because rain runs off roofs and roads faster than drains can take it. The Ravensbourne is in moderate health, short of the good standard it is meant to reach. Sewage is part of the pressure on rivers: Thames Water causes far more pollution incidents than the Environment Agency's target allows. Its customers also use more water than the national target for 2038, in an area the government classes as seriously water-stressed.",
         'carbon_sequestration': "Trees and plants help slow climate change. They take in carbon dioxide, the main greenhouse gas that people add to the air, and trees lock the carbon in their wood as they grow. Less carbon dioxide in the air means less warming, and so fewer extreme heatwaves and downpours. Ladywell has more tree cover to do this than London on average: a quarter of the ward lies under tree canopy, against about a fifth. Counting grass, gardens and shrubs too, almost half the ward is green. Its trees take up only a small share of what residents emit, though, so keeping and planting them helps alongside cutting emissions, but can't replace it.",
         'biodiversity_support': "Ladywell's main opportunity for nature is to improve the green spaces it already has. London's nature recovery plan picks out about a quarter of the ward, a larger share than across Lewisham. Most of it is parks and open spaces, and the plan's maps imply that nearly all of it already matters for wildlife. Residents would gain too, because healthy habitats cool the city, reduce flooding and support health. Councils must consider the plan when deciding on new building, and it is meant to steer money for nature to these places.",
-        'energy_harvesting': "Lewisham could get more out of its own energy and waste. It uses less energy per resident than London, about 10.1 megawatt-hours a year, but mostly because it has few workplaces: its homes use about as much. The borough has less solar power per household than London. Only 27.2% of household waste is recycled, and food scraps from many flats are still burned with other rubbish. Generating more power locally would do more than supply electricity: it can lower school bills, ease pressure on the national grid and, where communities own it, keep income in the area. For recycling, much depends on flats, where many residents live and recycling is harder. The council's main answer is extending food waste collections to them.",
+        'energy_harvesting': "The electricity reaching Ladywell from the national grid is getting cleaner. Nearly three-quarters of Great Britain's power now comes from clean sources, though reaching the 95% target by 2030 will take many more wind farms. Closer to home, Lewisham could do more. It has less solar power per household than London. Adding more can lower school bills, ease pressure on the national grid and, where communities own it, keep income in the area. Energy use per resident is low, but mostly because the borough has few workplaces: its homes use about as much as London's. Waste is another gap: only 27.2% is recycled, and food scraps from many flats are burned with other rubbish. The council's main answer is extending food waste collections to them.",
         'air_quality_regulation': "Ladywell's air is within the law, but still more polluted than the World Health Organization recommends for health. Even away from the busiest roads, nitrogen dioxide is about a third above its guideline, and fine particles are further over. This pollution can trigger asthma attacks and, over time, damage the heart and lungs. Children, older people and those already ill are most at risk. Policy can bring it down: nitrogen dioxide has fallen since 2019, which the Greater London Authority credits to the Ultra Low Emission Zone and cleaner vehicles.",
         'temperature_regulation': "Lewisham's greenhouse gas emissions have more than halved since 2005, to about 2.1 tonnes per resident, below London's 3.0. The council's target is a carbon-neutral borough by 2030. Homes are the largest source, at 45%, and the biggest fall in the past decade came from landfill. Greenhouse gases drive climate change, and hotter summers can be deadly: heat was linked to an estimated 5,258 deaths in England in summer 2026. Three of Ladywell's seven neighbourhoods are among the most vulnerable in England to extreme heat. The biggest difference from the rest of the ward is their housing, scored on overcrowding, energy efficiency and private outdoor space. Parks and water close by lower the risk in most of the ward.",
         'erosion_protection': "Ladywell's parks protect their soil well, but in the streets around them much of the ground has been built or paved over. Soil can be lost in two ways. On slopes and beside the river, rain and running water can carry it off unless plants hold it in place. Ladywell does slightly better at this than Lewisham as a whole, because Ladywell Fields keeps so much of its riverside green. Soil can also be sealed under buildings and paving. Either way, less rain is soaked up and less carbon is stored, and soil that washes away makes the river dirtier. Building new homes on land that was built on before avoids covering more soil, and the council lists several such sites in Ladywell.",
@@ -944,7 +950,11 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
         }
 
         if (baseName === 'Local renewable generation capacity (megawatts)') {
-            return `At full output, Lewisham's renewable sites could generate 46 megawatts (MW) in 2025. About three-quarters is one plant that burns rubbish; only around half of such waste counts as renewable. Solar panels are the other 11 MW, up 62% since 2021. Shared equally among households, solar comes to 90 watts each, against London's 113. Renewables made 52.1% of UK electricity in 2025, but the national grid is congested. Managing that cost £2 billion in 2025/26, including paying wind farms to switch off and gas plants to replace them. Generating power locally can ease congestion, lose less as heat and delay grid upgrades. Solar on schools cuts their bills, and community ownership keeps income local. The Local Power Plan aims to support over 1,000 council and community projects by 2030.`;
+            return `At full output, Lewisham's renewable sites could generate 46 megawatts (MW) in 2025. About three-quarters is one plant that burns rubbish; only around half of such waste counts as renewable. Solar panels are the other 11 MW, up 62% since 2021. Shared equally among households, solar comes to 90 watts each, against London's 113. Power from the national grid is getting cleaner, but the grid is congested. Managing that cost £2 billion in 2025/26, including paying wind farms to switch off and gas plants to replace them. Generating power locally can ease congestion, lose less as heat and delay grid upgrades. Solar on schools cuts their bills, and community ownership keeps income local. The Local Power Plan aims to support over 1,000 council and community projects by 2030.`;
+        }
+
+        if (baseName === '% of Great Britain\'s electricity from clean sources') {
+            return `Clean sources made 73.3% of Great Britain's electricity in 2025. The national target is at least 95% by 2030, in a year of typical weather. Clean means nuclear and renewables; burning rubbish, as Lewisham's plant does, isn't counted. The rest is almost all gas, which adds to climate change and ties bills to world gas prices: it sets the wholesale electricity price about 60% of the time. The share rose from 62.7% in 2022 as wind and solar grew and exports fell from a peak caused by French nuclear shutdowns. It slipped in 2025: several British reactors had problems and exports rose again, so gas filled the gap. Reaching 95% depends most on offshore wind. The government's climate advisers call it nearly on track, but expect delays without further action.`;
         }
 
         if (baseName === 'Household recycling and composting rate') {
@@ -1159,18 +1169,19 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                     </ul>
                     <p>The law now asks for this too. Since 31 March 2026, the Environment Act 2021 has required councils in England to collect food waste separately from every household, flats included, at least once a week. Lewisham is not among the councils given longer.</p>`
             }, {
-                title: 'Local Power Plan: community-owned clean energy',
-                year: 'February 2026',
+                title: 'National plans for clean and local electricity',
+                year: '2024-2026',
                 sources: [
+                    { name: 'Clean Power 2030 Action Plan - Department for Energy Security and Net Zero (December 2024)', url: 'https://www.gov.uk/government/publications/clean-power-2030-action-plan' },
+                    { name: 'Progress in reducing emissions: 2026 report to Parliament - Climate Change Committee', url: 'https://www.theccc.org.uk/publication/progress-in-reducing-emissions-2026-report-to-parliament/' },
                     { name: 'Local Power Plan - UK government and Great British Energy (February 2026)', url: 'https://www.gov.uk/government/publications/local-power-plan/local-power-plan-accessible-webpage' }
                 ],
-                summary: `<p>The Local Power Plan wants every community in the UK to have the chance to own a local energy project by 2030. Great British Energy, the publicly owned energy company, aims to support over 1,000 council and community projects. The plan tackles what has held them back:</p>
+                summary: `<p>One plan cleans up the national supply; the other helps communities generate their own:</p>
                     <ul>
-                        <li><strong>Funding</strong> - Great British Energy is putting in up to £1 billion, including grants and loans that will increasingly go to underserved areas and groups new to energy.</li>
-                        <li><strong>Expertise</strong> - a team of experts will help communities plan and build projects, with ready-made templates and guidance.</li>
-                        <li><strong>Grid connections</strong> - the government is working with Ofgem, the energy regulator, to make connecting to the grid easier.</li>
+                        <li><strong>Clean Power 2030 Action Plan</strong> - clean sources should make at least 95% of Great Britain's electricity by 2030. That needs up to three times the offshore wind of 2025 and about twice as much new high-voltage grid as was built in the past decade. Most gas plants stay, but only as backup.</li>
+                        <li><strong>Local Power Plan</strong> - Great British Energy, the publicly owned energy company, is putting in up to £1 billion and aims to support over 1,000 council and community projects by 2030. It also offers expert help. The government is working with the energy regulator, Ofgem, to make grid connections easier.</li>
                     </ul>
-                    <p>The plan argues that ownership matters. Solar panels on a library, school or leisure centre cut its bills, and community groups can spend their profits on local priorities such as fuel poverty.</p>`
+                    <p>The Local Power Plan argues that ownership matters: solar panels cut a school's or library's bills, and community groups can spend profits on local priorities such as fuel poverty.</p>`
             }];
         }
 
@@ -2399,6 +2410,8 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
         // A second source for text that folds a related measure into this indicator
         const extraSource = baseName === '% of customers with a discounted water bill'
             ? ' · <a href="https://www.ccw.org.uk/publication/analysis-of-water-poverty/" target="_blank">Consumer Council for Water / University of York - Analysis of water poverty (2024/25)</a>'
+            : baseName === '% of Great Britain\'s electricity from clean sources'
+            ? ' · <a href="https://www.gov.uk/government/statistics/energy-trends-section-6-renewables" target="_blank">DESNZ - Energy Trends: UK renewables</a> · <a href="https://www.theccc.org.uk/publication/progress-in-reducing-emissions-2026-report-to-parliament/" target="_blank">Climate Change Committee - Progress in reducing emissions, 2026</a>'
             : baseName === 'Water used per household (litres a day)'
             ? ` · <a href="https://www.gov.uk/government/publications/water-stressed-areas-2021-classification" target="_blank">Environment Agency / Defra - Water stressed areas: 2021 classification</a> · <a href="https://www.thameswater.co.uk/news/2026/nov/100-days-of-drought" target="_blank">Thames Water - 100 days of drought (2026)</a>`
             : indicators.filter(ind => foldedInto[ind.indicator] === baseName)

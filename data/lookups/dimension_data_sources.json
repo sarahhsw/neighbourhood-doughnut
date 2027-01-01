@@ -346,10 +346,19 @@
     "lens": "local_social",
     "dimension": "peace_and_justice",
     "category": "Empowered",
+    "indicator": "% of residents who feel safe walking alone after dark",
+    "source_url": "https://app.powerbi.com/view?r=eyJrIjoiZDhjOTExZWItZjg5MC00NTZmLWExZGEtZTQ2NTZjYzVmZWEzIiwidCI6IjFmYmQ2NWJmLTVkZWYtNGVlYS1hNjkyLWEwODljMjU1MzQ2YiIsImMiOjh9",
+    "granularity": "Borough (MOPAC Public Attitude Survey, about 600 interviews per borough a year)",
+    "notes": "MOPAC Police and Crime Plan Dashboard, table PAS_by_borough, measure 'Safety after Dark' (rolling 12 months, quarterly from March 2022). Lewisham and London, years to September 2022-2026. Cross-checked with MOPAC's borough engagement data packs (London Datastore)."
+  },
+  {
+    "lens": "local_social",
+    "dimension": "peace_and_justice",
+    "category": "Empowered",
     "indicator": "% of residents who trust the Metropolitan Police",
     "source_url": "https://data.london.gov.uk/dataset/mopac-surveys-236kk",
     "granularity": "Borough (MOPAC Public Attitude Survey, about 600 interviews per borough a year)",
-    "notes": "MOPAC Public Attitude Survey, borough performance table in the Q4 Public Voice results packs (rolling 12 months to March), 2021/22-2025/26: % agreeing the Met is an organisation they can trust, Lewisham and London. Feeling safe after dark is reported for London only in the packs; a borough breakdown on MOPAC's london.gov.uk dashboards could not be checked from this environment."
+    "notes": "MOPAC Public Attitude Survey, borough performance table in the Q4 Public Voice results packs (rolling 12 months to March), 2021/22-2025/26: % agreeing the Met is an organisation they can trust, Lewisham and London."
   },
   {
     "lens": "local_social",

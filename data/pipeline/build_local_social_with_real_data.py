@@ -1474,10 +1474,12 @@ def build_energy():
 
 def build_peace_justice():
     """
-    Peace & Justice dimension - 2 indicators (November 2026 rebuild):
+    Peace & Justice dimension - 3 indicators (November 2026 rebuild; safety added January 2027):
     1. Crime rate per 1,000 residents - Ladywell ward, from MPS Recorded Crime: Geographic
        Breakdown (London Datastore), with Lewisham and London built from the same ward file.
-    2. % of residents who trust the Metropolitan Police - Lewisham borough, from MOPAC's Public
+    2. % of residents who feel safe walking alone after dark - Lewisham borough, from the same
+       survey, via MOPAC's public Police and Crime Plan dashboard.
+    3. % of residents who trust the Metropolitan Police - Lewisham borough, from MOPAC's Public
        Attitude Survey (Public Voice quarterly packs, London Datastore dataset 'MOPAC Surveys').
     The previous build used crime-rate aggregator websites (the London Datastore was
     unreachable in July 2026) and an overall-IMD proxy; the IMD indicator was removed at the
@@ -1544,6 +1546,51 @@ def build_peace_justice():
         ]
     )
 
+    safe_after_dark = create_descriptive_dimension(
+        ward=LADYWELL_WARD_NAME,
+        ward_code=LADYWELL_WARD_CODE,
+        lens=Lens.LOCAL_SOCIAL,
+        dimension_name="peace_justice",
+        indicator="% of residents who feel safe walking alone after dark",
+        snapshot=Snapshot(value=73, unit="%", year="12 months to Sep 2026", date="October 2025 - September 2026"),
+        source=Source(
+            name="MOPAC Public Attitude Survey - Police and Crime Plan Dashboard (results by borough)",
+            url="https://app.powerbi.com/view?r=eyJrIjoiZDhjOTExZWItZjg5MC00NTZmLWExZGEtZTQ2NTZjYzVmZWEzIiwidCI6IjFmYmQ2NWJmLTVkZWYtNGVlYS1hNjkyLWEwODljMjU1MzQ2YiIsImMiOjh9",
+            accessed="2027-01-01",
+            notes=(
+                "Share answering 'very safe' or 'fairly safe' to 'How safe do you feel walking alone in this area after "
+                "dark?', rolling 12 months. From the public dashboard's table 'PAS_by_borough', measure 'Safety after "
+                "Dark' (quarterly, March 2022 to September 2026, all 32 Met boroughs). Checked against MOPAC's borough "
+                "engagement data packs (London Datastore, MOPAC Surveys): the years to March 2025 and March 2026 match "
+                "for all 32 boroughs (Lewisham 72%, 69%). Years to March for Lewisham / London: 2022 63% / 63%; 2023 71% "
+                "/ 71%; 2024 71% / 72%; 2025 72% / 68%; 2026 69% / 69%. Women only, year to September 2026: Lewisham 69%, "
+                "London 60%. Best boroughs in the year to September 2026: Richmond upon Thames, Merton and Kingston upon "
+                "Thames, all 83%. About 600 interviews per borough a year, so "
+                "moves of a few points may be sampling noise, and there is no ward figure. Survey mode: telephone in FY "
+                "20-21 and FY 21-22, phased back to face-to-face in FY 22-23, entirely face-to-face since FY 23-24; MOPAC "
+                "says this 'may affect the comparability of trends' (Q4 25-26 pack), so the years to September 2022 and "
+                "2023, which include telephone or mixed quarters, are drawn as separate '(partly by phone)' series. What "
+                "people do when they feel unsafe: Q3 23-24 Public Voice pack (Q1-Q3 23-24 data, Londoners who feel unsafe "
+                "by day or after dark): 6% had not changed their behaviour in any of the ways listed."
+            )
+        ),
+        geography=GeographyLevel.BOROUGH_INHERITED,
+        confidence=Confidence.MEDIUM,
+        target_text="No official GLA or UK Government target established for this indicator.",
+        trend=[
+            {"period": "Sep 2022", "value": 65, "series": "Lewisham (partly by phone)"},
+            {"period": "Sep 2023", "value": 72, "series": "Lewisham (partly by phone)"},
+            {"period": "Sep 2024", "value": 72, "series": "Lewisham"},
+            {"period": "Sep 2025", "value": 70, "series": "Lewisham"},
+            {"period": "Sep 2026", "value": 73, "series": "Lewisham"},
+            {"period": "Sep 2022", "value": 67, "series": "London (partly by phone)"},
+            {"period": "Sep 2023", "value": 72, "series": "London (partly by phone)"},
+            {"period": "Sep 2024", "value": 70, "series": "London"},
+            {"period": "Sep 2025", "value": 68, "series": "London"},
+            {"period": "Sep 2026", "value": 70, "series": "London"},
+        ]
+    )
+
     trust_police = create_descriptive_dimension(
         ward=LADYWELL_WARD_NAME,
         ward_code=LADYWELL_WARD_CODE,
@@ -1566,10 +1613,7 @@ def build_peace_justice():
                 "against 2024/25. The London figure for 2023/24 is the pack's 'weighted MPS result' (that pack's "
                 "borough table has no MPS row). The PAS interviews around 600 residents per borough a year (about "
                 "19,000 Londoners), so it is not published below borough level and year-to-year moves of a few points "
-                "may be sampling noise. Feeling safe walking alone in the local area after dark: the packs and the Q1 "
-                "2026-27 headlines report it for London only (70% in the 12 months to June 2026, 68% a year earlier; "
-                "women 60%). A borough breakdown may be on MOPAC's dashboards on london.gov.uk, which this environment "
-                "cannot reach, so it is unverified rather than unavailable. Packs used: Q4 21-22, Q4 22-23, Q4 23-24, "
+                "may be sampling noise. Packs used: Q4 21-22, Q4 22-23, Q4 23-24, "
                 "Q4 24-25, Q4 25-26, and Q1 26-27 headlines, all from the MOPAC Surveys dataset page. Survey mode: the PAS moved to telephone interviewing in FY 20-21 and FY 21-22, phased back to face-to-face in FY 22-23, and has been entirely face-to-face since FY 23-24; MOPAC says this 'may affect the comparability of trends' (Q4 25-26 pack), so 2021/22 and 2022/23 are drawn as separate '(phone/mixed)' series."
             )
         ),
@@ -1590,7 +1634,7 @@ def build_peace_justice():
         ]
     )
 
-    return [crime_rate, trust_police]
+    return [crime_rate, safe_after_dark, trust_police]
 
 def build_political_voice():
     """

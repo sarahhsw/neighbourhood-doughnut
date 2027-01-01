@@ -50,6 +50,7 @@ NAMES = {
         "% of 16-17 year olds not in education, employment or training (NEET)",
     "% homes with EPC Band C or above": "% properties with EPC Band C or above",
     "Poverty rate after housing costs": "Overall poverty rate (after housing costs)",
+    "% who feel safe walking alone after dark": "% of residents who feel safe walking alone after dark",
     "% who trust the Metropolitan Police": "% of residents who trust the Metropolitan Police",
     "Turnout in local election": "% turnout in local election",
     "% adults in civic participation": "% adults that have engaged in civic participation",

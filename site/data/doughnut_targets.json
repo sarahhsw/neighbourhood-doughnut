@@ -1,5 +1,5 @@
 {
-  "sheet_revision": 133,
+  "sheet_revision": 141,
   "targets": [
     {
       "dimension": "health",
@@ -277,9 +277,19 @@
     {
       "dimension": "peace_justice",
       "indicator": "Crime rate per 1,000 residents",
-      "target": 96.9,
+      "target": 57.1,
       "unit": "per 1,000",
       "direction": "lower",
+      "basis": "Comparator",
+      "scored": true,
+      "approved": true
+    },
+    {
+      "dimension": "peace_justice",
+      "indicator": "% of residents who feel safe walking alone after dark",
+      "target": 83.0,
+      "unit": "%",
+      "direction": "higher",
       "basis": "Comparator",
       "scored": true,
       "approved": false

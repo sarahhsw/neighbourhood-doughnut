@@ -666,7 +666,10 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
 
     // An indicator that helps explain another is shown inside that one's section: both headline
     // values, one chart, one text and both sources.
-    const foldedInto = { 'Sewage pollution incidents, Thames Water area': 'River water body status (Ravensbourne, Catford to Deptford)' };
+    const foldedInto = {
+        'Sewage pollution incidents, Thames Water area': 'River water body status (Ravensbourne, Catford to Deptford)',
+        'Local renewable generation capacity (megawatts)': '% of Great Britain\'s electricity from clean sources'
+    };
     Object.entries(foldedInto).forEach(([from, to]) => {
         if (!indicatorGroups[from] || !indicatorGroups[to]) return;
         indicatorGroups[to].push(...indicatorGroups[from]);
@@ -693,7 +696,7 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
         'water_provisioning': "Ladywell's river and its water supply are both under strain. About a third of homes and businesses are in areas at risk of flooding, partly because rain runs off roofs and roads faster than drains can take it. The Ravensbourne is in moderate health, short of the good standard it is meant to reach. Sewage is part of the pressure on rivers: Thames Water causes far more pollution incidents than the Environment Agency's target allows. Its customers also use more water than the national target for 2038, in an area the government classes as seriously water-stressed.",
         'carbon_sequestration': "Trees and plants help slow climate change. They take in carbon dioxide, the main greenhouse gas that people add to the air, and trees lock the carbon in their wood as they grow. Less carbon dioxide in the air means less warming, and so fewer extreme heatwaves and downpours. Ladywell has more tree cover to do this than London on average: a quarter of the ward lies under tree canopy, against about a fifth. Counting grass, gardens and shrubs too, almost half the ward is green. Its trees take up only a small share of what residents emit, though, so keeping and planting them helps alongside cutting emissions, but can't replace it.",
         'biodiversity_support': "Ladywell's main opportunity for nature is to improve the green spaces it already has. London's nature recovery plan picks out about a quarter of the ward, a larger share than across Lewisham. Most of it is parks and open spaces, and the plan's maps imply that nearly all of it already matters for wildlife. Residents would gain too, because healthy habitats cool the city, reduce flooding and support health. Councils must consider the plan when deciding on new building, and it is meant to steer money for nature to these places.",
-        'energy_harvesting': "The electricity reaching Ladywell from the national grid is getting cleaner. Nearly three-quarters of Great Britain's power now comes from clean sources, though reaching the 95% target by 2030 will take many more wind farms. Closer to home, Lewisham could do more. It has less solar power per household than London. Adding more can lower school bills, ease pressure on the national grid and, where communities own it, keep income in the area. Energy use per resident is low, but mostly because the borough has few workplaces: its homes use about as much as London's. Waste is another gap: only 27.2% is recycled, and food scraps from many flats are burned with other rubbish. The council's main answer is extending food waste collections to them.",
+        'energy_harvesting': "The electricity reaching Ladywell from the national grid is getting cleaner. Nearly three-quarters of Great Britain's power now comes from clean sources, though reaching the 95% target by 2030 will take many more wind farms. Closer to home, Lewisham could do more. It has less solar power per household than London. Adding more can lower school bills and ease pressure on the national grid. Energy use per resident is low, but mostly because the borough has few workplaces: its homes use about as much as London's. Waste is another gap: only 27.2% is recycled, and food scraps from many flats are burned with other rubbish.",
         'air_quality_regulation': "Ladywell's air is within the law, but still more polluted than the World Health Organization recommends for health. Even away from the busiest roads, nitrogen dioxide is about a third above its guideline, and fine particles are further over. This pollution can trigger asthma attacks and, over time, damage the heart and lungs. Children, older people and those already ill are most at risk. Policy can bring it down: nitrogen dioxide has fallen since 2019, which the Greater London Authority credits to the Ultra Low Emission Zone and cleaner vehicles.",
         'temperature_regulation': "Lewisham's greenhouse gas emissions have more than halved since 2005, to about 2.1 tonnes per resident, below London's 3.0. The council's target is a carbon-neutral borough by 2030. Homes are the largest source, at 45%, and the biggest fall in the past decade came from landfill. Greenhouse gases drive climate change, and hotter summers can be deadly: heat was linked to an estimated 5,258 deaths in England in summer 2026. Three of Ladywell's seven neighbourhoods are among the most vulnerable in England to extreme heat. The biggest difference from the rest of the ward is their housing, scored on overcrowding, energy efficiency and private outdoor space. Parks and water close by lower the risk in most of the ward.",
         'erosion_protection': "Ladywell's parks protect their soil well, but in the streets around them much of the ground has been built or paved over. Soil can be lost in two ways. On slopes and beside the river, rain and running water can carry it off unless plants hold it in place. Ladywell does slightly better at this than Lewisham as a whole, because Ladywell Fields keeps so much of its riverside green. Soil can also be sealed under buildings and paving. Either way, less rain is soaked up and less carbon is stored, and soil that washes away makes the river dirtier. Building new homes on land that was built on before avoids covering more soil, and the council lists several such sites in Ladywell.",
@@ -949,12 +952,8 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
             return `Lewisham used about 10.1 megawatt-hours of energy per resident in 2024, against 14.0 across London and 19.2 across England. Homes use about as much as London's; most of the gap is energy used by workplaces. Lewisham has few workplaces for its size: 0.44 jobs for every working-age resident, against London's 1.05. England's figure is higher mainly because transport and workplaces use more. The government puts London's low emissions per person down to its transport system, dense population and few large industrial sites. Lewisham's use per resident has fallen 18% since 2015, slightly more than London's and England's, both 16%. The sharpest falls came in 2020, when pandemic restrictions cut road travel, and in 2022, when homes used less gas, probably because of higher prices.`;
         }
 
-        if (baseName === 'Local renewable generation capacity (megawatts)') {
-            return `At full output, Lewisham's renewable sites could generate 46 megawatts (MW) in 2025. About three-quarters is one plant that burns rubbish; only around half of such waste counts as renewable. Solar panels are the other 11 MW, up 62% since 2021. Shared equally among households, solar comes to 90 watts each, against London's 113. Power from the national grid is getting cleaner, but the grid is congested. Managing that cost £2 billion in 2025/26, including paying wind farms to switch off and gas plants to replace them. Generating power locally can ease congestion, lose less as heat and delay grid upgrades. Solar on schools cuts their bills, and community ownership keeps income local. The Local Power Plan aims to support over 1,000 council and community projects by 2030.`;
-        }
-
         if (baseName === '% of Great Britain\'s electricity from clean sources') {
-            return `Clean sources made 73.3% of Great Britain's electricity in 2025. The national target is at least 95% by 2030, in a year of typical weather. Clean means nuclear and renewables; burning rubbish, as Lewisham's plant does, isn't counted. The rest is almost all gas, which adds to climate change and ties bills to world gas prices: it sets the wholesale electricity price about 60% of the time. The share rose from 62.7% in 2022 as wind and solar grew and exports fell from a peak caused by French nuclear shutdowns. It slipped in 2025: several British reactors had problems and exports rose again, so gas filled the gap. Reaching 95% depends most on offshore wind. The government's climate advisers call it nearly on track, but expect delays without further action.`;
+            return `<p>Clean sources (nuclear and renewables) made 73.3% of Great Britain's electricity in 2025. The national target is at least 95% by 2030, mostly through new offshore wind farms. Most of the rest is gas, which adds to climate change and ties bills to world gas prices. The clean share rose from 2022 as wind and solar grew. It slipped in 2025 when several reactors had problems and exports rose.</p><p style="margin-top: 0.9rem;">At full output, Lewisham's own sites could produce 46 megawatts (MW). About three-quarters is one plant burning rubbish, only around half of it renewable. Solar panels are the other 11 MW, up 62% since 2021. Shared equally among households, that is 90 watts each, against London's 113. More local solar could cut school bills and ease pressure on the grid.</p>`;
         }
 
         if (baseName === 'Household recycling and composting rate') {
@@ -1167,21 +1166,20 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                         <li><strong>Throw away less</strong> - it aimed to cut leftover rubbish per household by about a fifth by the same year. It fell by about a tenth.</li>
                         <li><strong>Collect food waste from flats</strong> - in 2023/24, 30% of flats with shared bins had a collection, and the council expected to reach all of them by April 2026. That was missed: in late 2026 the service was still being introduced in phases. Flats above shops were held up by limited resources and budgets.</li>
                     </ul>
-                    <p>The law now asks for this too. Since 31 March 2026, the Environment Act 2021 has required councils in England to collect food waste separately from every household, flats included, at least once a week. Lewisham is not among the councils given longer.</p>`
+                    <p>Collecting food waste from flats is now a legal duty as well as an aim. Since 31 March 2026, the Environment Act 2021 has required Lewisham and most other councils in England to collect food waste separately from every household at least once a week.</p>`
             }, {
-                title: 'National plans for clean and local electricity',
+                title: 'Clean Power 2030 Action Plan and Local Power Plan',
                 year: '2024-2026',
                 sources: [
                     { name: 'Clean Power 2030 Action Plan - Department for Energy Security and Net Zero (December 2024)', url: 'https://www.gov.uk/government/publications/clean-power-2030-action-plan' },
                     { name: 'Progress in reducing emissions: 2026 report to Parliament - Climate Change Committee', url: 'https://www.theccc.org.uk/publication/progress-in-reducing-emissions-2026-report-to-parliament/' },
-                    { name: 'Local Power Plan - UK government and Great British Energy (February 2026)', url: 'https://www.gov.uk/government/publications/local-power-plan/local-power-plan-accessible-webpage' }
+                    { name: 'Balancing costs 2025/26 - National Energy System Operator (November 2026)', url: 'https://www.neso.energy/document/390086/download' },
+                    { name: 'Local Power Plan - UK government and Great British Energy (February 2026)', url: 'https://www.gov.uk/government/publications/local-power-plan/local-power-plan-accessible-webpage' },
+                    { name: 'Local Power Plan: evidence annex', url: 'https://www.gov.uk/government/publications/local-power-plan/local-power-plan-evidence-annex-accessible-webpage' }
                 ],
-                summary: `<p>One plan cleans up the national supply; the other helps communities generate their own:</p>
-                    <ul>
-                        <li><strong>Clean Power 2030 Action Plan</strong> - clean sources should make at least 95% of Great Britain's electricity by 2030. That needs up to three times the offshore wind of 2025 and about twice as much new high-voltage grid as was built in the past decade. Most gas plants stay, but only as backup.</li>
-                        <li><strong>Local Power Plan</strong> - Great British Energy, the publicly owned energy company, is putting in up to £1 billion and aims to support over 1,000 council and community projects by 2030. It also offers expert help. The government is working with the energy regulator, Ofgem, to make grid connections easier.</li>
-                    </ul>
-                    <p>The Local Power Plan argues that ownership matters: solar panels cut a school's or library's bills, and community groups can spend profits on local priorities such as fuel poverty.</p>`
+                summary: `<p>Homes in Ladywell draw on the national grid. The <strong>Clean Power 2030 Action Plan</strong> aims for clean sources to generate at least 95% of Great Britain's electricity by 2030. That needs up to three times the offshore wind of 2025. The government's climate advisers call this nearly on track, but expect delays without more action.</p>
+                    <p>That power also has to reach people. On windy days, wind farms can generate more than the lines to towns and cities can take. Managing this cost £2 billion in 2025/26, including paying wind farms to switch off and gas plants to replace them.</p>
+                    <p>Generating power close to where it is used can ease that congestion, lose less as heat and delay grid upgrades. The <strong>Local Power Plan</strong> aims to support over 1,000 council and community projects by 2030, through publicly owned Great British Energy. Local ownership keeps the benefits nearby: solar panels cut a school's bills, and community groups can spend profits on priorities such as fuel poverty.</p>`
             }];
         }
 
@@ -1276,23 +1274,17 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
                     <p>Its answers include nature-friendly farming at a much wider scale, restoring habitats and creating native woodland. For towns and cities, it includes a case study of Tiny Forests: 600 native trees and shrubs planted in 200 square metres. The most deprived areas often have less accessible green space. It aims to be for everyone, so it plants in deprived areas where possible.</p>`
             },
             energy_harvesting: {
-                title: 'Perspectives from energy and waste research',
+                title: 'What gets people in flats recycling?',
                 sources: [
-                    { name: 'Final energy consumption in households (nrg_d_hhq) and population (demo_pjan) - Eurostat', url: 'https://ec.europa.eu/eurostat/databrowser/view/nrg_d_hhq/default/table?lang=en' },
-                    { name: 'Netherlands energy efficiency profile - Odyssee-Mure', url: 'https://www.odyssee-mure.eu/publications/efficiency-trends-policies-profiles/netherlands.html' },
-                    { name: 'The Netherlands 2024: energy policy review - International Energy Agency', url: 'https://www.iea.org/reports/the-netherlands-2024' },
-                    { name: 'Taking stock of the local impacts of community owned renewable energy - Berka and Creamer, Renewable and Sustainable Energy Reviews (2017)', url: 'https://doi.org/10.1016/j.rser.2017.10.050' },
-                    { name: 'Separation and collection of household waste in selected places (Taipei, Seoul and Berlin) - Research Office, Hong Kong Legislative Council (2017)', url: 'https://www.legco.gov.hk/research-publications/english/1617in08-separation-and-collection-of-household-waste-in-selected-places-20170320-e.pdf' },
+                    { name: 'Making recycling work for people in flats - Resource London (2020)', url: 'https://relondon.gov.uk/wp-content/uploads/2024/05/LWARB-Making-recycling-work-for-people-in-flats-full-report_200128-1_2023_UPDATED.pdf' },
                     { name: 'Making recycling work for people in flats 2.0 - ReLondon (2022)', url: 'https://relondon.gov.uk/resources/report-making-recycling-work-for-people-in-flats-2-0' },
+                    { name: 'Separation and collection of household waste in selected places (Taipei, Seoul and Berlin) - Research Office, Hong Kong Legislative Council (2017)', url: 'https://www.legco.gov.hk/research-publications/english/1617in08-separation-and-collection-of-household-waste-in-selected-places-20170320-e.pdf' },
+                    { name: 'Municipal waste treatment in Taipei City - Taipei City Government (2026)', url: 'https://www-ws.gov.taipei/001/Upload/367/relfile/48245/8011549/bd58ba48-fc49-40d8-8333-48e4f02232a6.pdf' },
                     { name: 'Environmental Protection Act 1990, section 45', url: 'https://www.legislation.gov.uk/ukpga/1990/43/section/45' }
                 ],
-                summary: `<p>These three places cut energy use or waste by making the better choice cheaper or easier for residents:</p>
-                    <ul>
-                        <li><strong>The Netherlands</strong> - home energy use per person fell 24% from 2015 to 2024, against 5% across the European Union. Better insulation and heating made the biggest savings, helped by warmer weather and high prices. Some councils pay for home improvements upfront, and owners repay over 30 years through a local tax.</li>
-                        <li><strong>Taipei</strong> - residents pay for each bag of rubbish, while recycling and food waste are collected free. The recycling rate, not counting food waste, rose from 2% in 1997 to 57% in 2015.</li>
-                        <li><strong>Lambeth</strong> - four estates got food waste bins, more recycling space and clearer bin areas. Recycling rose from 11% to 27%. The Environmental Protection Act 1990 generally stops councils charging to collect rubbish, so this is the closest model.</li>
-                    </ul>
-                    <p>For <strong>community energy</strong>, a 2017 review of UK projects suggested residents may gain most when the money it earns is invested locally.</p>`
+                summary: `<p>People in flats recycle much less than people in houses. Research on inner London estates found that good intentions aren't enough. Bins and collections had mostly been designed around the operators, not the residents.</p>
+                    <p>Better bins help a little. On 12 estates, cleaner bin areas, clearer signs and enough recycling space raised recycling by about three percentage points, to 13%. Four Lambeth estates added food waste bins as well, and recycling rose from 11% to 27%. Food waste made up more than half of that rise, which is why Lewisham's food waste collections for flats matter.</p>
+                    <p>This worked less well for people who rarely or never recycled. Taipei gives everyone a reason to: residents pay for each bag of rubbish, while recycling and food waste are collected free. The city recycled 68% of its municipal waste in 2025, including waste from schools and organisations. The Environmental Protection Act 1990 generally stops councils charging to collect household rubbish, so Lewisham has to make recycling easier.</p>`
             },
             air_quality_regulation: {
                 title: 'Perspectives from global air quality research',
@@ -2411,12 +2403,13 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
         const extraSource = baseName === '% of customers with a discounted water bill'
             ? ' · <a href="https://www.ccw.org.uk/publication/analysis-of-water-poverty/" target="_blank">Consumer Council for Water / University of York - Analysis of water poverty (2024/25)</a>'
             : baseName === '% of Great Britain\'s electricity from clean sources'
-            ? ' · <a href="https://www.gov.uk/government/statistics/energy-trends-section-6-renewables" target="_blank">DESNZ - Energy Trends: UK renewables</a> · <a href="https://www.theccc.org.uk/publication/progress-in-reducing-emissions-2026-report-to-parliament/" target="_blank">Climate Change Committee - Progress in reducing emissions, 2026</a>'
+            ? ' · <a href="https://www.gov.uk/government/statistics/energy-trends-section-6-renewables" target="_blank">DESNZ - Energy Trends: UK renewables</a> · <a href="https://www.theccc.org.uk/publication/progress-in-reducing-emissions-2026-report-to-parliament/" target="_blank">Climate Change Committee - Progress in reducing emissions, 2026</a> · <a href="https://www.gov.uk/government/statistics/regional-renewable-statistics" target="_blank">DESNZ - Regional Renewable Statistics</a>'
             : baseName === 'Water used per household (litres a day)'
             ? ` · <a href="https://www.gov.uk/government/publications/water-stressed-areas-2021-classification" target="_blank">Environment Agency / Defra - Water stressed areas: 2021 classification</a> · <a href="https://www.thameswater.co.uk/news/2026/nov/100-days-of-drought" target="_blank">Thames Water - 100 days of drought (2026)</a>`
             : indicators.filter(ind => foldedInto[ind.indicator] === baseName)
                 .map(ind => ` · <a href="${ind.source.url}" target="_blank">${sourceLabel(ind.source.name)}</a>`).join('');
 
+        const chartPerHeadline = indicatorsToShow.length > 1 && indicatorsToShow.every(ind => ind.breakdown);
         indicatorsToShow.forEach((ind, idx) => {
             const formattedValue = typeof ind.snapshot.value === 'number'
                 ? ind.snapshot.value.toLocaleString('en-GB')
@@ -2430,11 +2423,14 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
             const label = labelBesideValue(fullLabel, ind.snapshot.unit);
 
             html += `
-                <div class="value-readout">
+                <div class="value-readout"${chartPerHeadline && idx > 0 ? ' style="margin-top: 2.5rem;"' : ''}>
                     <div class="big-value">${value}</div>
                     <div class="indicator-meta">${label} · ${ind.snapshot.year || 'recent'}</div>
                 </div>
             `;
+            // Two measures in one section, each with its own stacked chart: keep each chart
+            // directly under its own headline value
+            if (chartPerHeadline) html += renderBreakdownChart(ind);
         });
 
         // Render trend chart for this group (no divider before chart). The EHVI indicator has
@@ -2447,7 +2443,7 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
             html += '<div class="detail-section"><div id="nature-recovery-map"></div></div>';
         } else {
             html += renderTrendChart(indicators, firstIndicator);
-            if (firstIndicator.breakdown) html += renderBreakdownChart(firstIndicator);
+            if (firstIndicator.breakdown && !chartPerHeadline) html += renderBreakdownChart(firstIndicator);
             if (AREA_MAPS[baseName]) html += `<div class="detail-section"><div class="area-map" data-indicator="${baseName}"></div></div>`;
         }
 

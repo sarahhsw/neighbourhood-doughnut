@@ -2271,6 +2271,29 @@ review found", and the user called it disjointed. The narrative rules covered su
 opens with what links the studies (how a resource is used decides how much good it does) and drops the solar cost finding,
 which didn't serve that. General rule: choose the argument first, then only the findings that build it.
 
+**Don't answer a question the reader hasn't asked (Energy harvesting, January 2027).** The recycling card
+ended "Lewisham is not among the councils given longer". The card never said that some councils had been
+given longer, so the sentence only made sense to someone who had read the regulations. It was written to
+record a check we had made. The user called it hard to understand without prior knowledge. It now says the
+duty applies to "Lewisham and most other councils". General rule: if a sentence says something is not the
+case, the reader must already know why it might be. Otherwise state the positive fact. Read each sentence
+as someone who has seen only the sentences before it.
+
+**Two policies in one card need one story (Energy harvesting, January 2027).** When the clean power target
+was added at the three-card limit, two plans were put in bullets under "One plan cleans up the national
+supply; the other helps communities generate their own". The user asked what the point of that sentence was and
+called the card forced. Their model ran as a chain: most power comes from the grid, the grid is getting
+cleaner, the lines get congested, so local power helps. General rule: when a card covers more than one
+policy, join them by cause and effect in short paragraphs, each starting from the problem the last one left. Bullets
+are for the parts of one plan. If no such chain exists, drop a policy. Cutting a background point
+is better than cramming it in.
+
+**Research cards: pick the page's biggest open question (Energy harvesting, January 2027).** The card covered Dutch
+home energy, Taipei, Lambeth and community energy. The user repeated that it need not cover every point. It now
+answers one question, what gets people in flats recycling, and its key finding (food waste made up over half of the
+Lambeth rise) explains why the council's plan matters. General rule: write the question the card answers before
+choosing studies, and use it as the title if it helps. A study that doesn't answer it goes.
+
 **Don't label a closing sentence "The takeaway:" (local ecological, November 2026).** The first
 local ecological context cards each ended with a sentence starting "The takeaway:", following the
 problem-response-takeaway rule above. On the air quality card it read "The takeaway: the council's

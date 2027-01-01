@@ -462,7 +462,7 @@ def build_energy_harvesting():
                 [43.0, 43.7, 43.2, 43.5, 43.8, 42.3, 42.5, 41.7, 42.3, 42.0])]
         ),
     )
-    return [energy, local_power, clean_power, recycling]
+    return [energy, clean_power, local_power, recycling]
 
 
 def build_air_quality_regulation():

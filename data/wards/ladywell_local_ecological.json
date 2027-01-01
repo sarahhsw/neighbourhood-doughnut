@@ -508,73 +508,6 @@
       "lens": "local_ecological",
       "dimension": "energy_harvesting",
       "target": {
-        "text": "No local capacity target. Local Power Plan (February 2026): over 1,000 local and community energy projects supported by 2030. The 8 GW in the Great British Energy founding statement (July 2024) is not repeated in the plan.",
-        "source_body": "none_found",
-        "has_official_target": false
-      },
-      "indicator": "Local renewable generation capacity (megawatts)",
-      "threshold": {
-        "value": null,
-        "unit": null,
-        "description": null
-      },
-      "snapshot": {
-        "value": 46.0,
-        "unit": "MW",
-        "year": "2025",
-        "date": null
-      },
-      "status": "descriptive_only",
-      "geography_of_data": "borough_inherited",
-      "source": {
-        "name": "DESNZ - Regional Renewable Statistics: renewable electricity by local authority 2014-2025 (September 2026); Digest of UK Energy Statistics, Table 6.2 (July 2026)",
-        "url": "https://www.gov.uk/government/statistics/regional-renewable-statistics",
-        "accessed": "2026-12-29",
-        "notes": "Installed capacity at the end of each year, all technologies. Lewisham 2025: 45.98 MW = solar 10.98 + municipal solid waste 35 (one site, the SELCHP energy-from-waste plant; no wind, hydro or other renewables). The 35 MW is the whole plant: DUKES 6.2 notes that around half of municipal waste is biodegradable and so counts as renewable. Solar per household uses the household counts in the same table: Lewisham 10.98 MW / 122,400 = 90 W; London, sum of 33 authorities, 386.6 MW / 3,423,700 = 113 W (the table repeats the same household counts for 2022-2025). Solar growth 2021-2025: Lewisham 6.77 to 10.98 (+62%), London 236.1 to 386.6 (+64%). Starts at 2021 because earlier years aren't comparable: 134,195 solar sites in Great Britain had no local authority in 2018, against 1,158 in 2019, and the 2020 capacity figures drop below 2019 (Lewisham 5.49 to 3.94 MW) while the number of sites rises. 2025 is slightly low: 31,900 of 1.93 million UK solar sites not yet assigned to an authority. UK renewable share of generation 2025: 52.1% (DUKES 6.2). Benefits of local generation: Local Power Plan and its evidence annex, sections 4.2.1 and 5.2.1 to 5.2.3 (February 2026), which adds that losses can rise if power is exported across local networks. Grid congestion: National Energy System Operator, Outturn Balancing Costs 2025/26 (November 2026): GBP 2.0bn on thermal constraints in Great Britain, up 15%; about 75% of the cost linked to turning wind down went to other generators, typically gas, for replacement power."
-      },
-      "confidence": "high",
-      "community_notes": [],
-      "breakdown": {
-        "title": "Renewable generation capacity in Lewisham (megawatts)",
-        "unit": "MW",
-        "note": "Capacity is the most a site can generate at full output. The waste figure is for the whole plant, though only around half of such waste counts as renewable.",
-        "periods": [
-          "2021",
-          "2022",
-          "2023",
-          "2024",
-          "2025"
-        ],
-        "parts": [
-          {
-            "label": "Solar panels",
-            "values": [
-              6.77,
-              7.71,
-              8.86,
-              9.89,
-              10.98
-            ]
-          },
-          {
-            "label": "Burning waste",
-            "values": [
-              35,
-              35,
-              35,
-              35,
-              35
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "ward": "Ladywell",
-      "ward_code": "E05013725",
-      "lens": "local_ecological",
-      "dimension": "energy_harvesting",
-      "target": {
         "text": "Clean Power 2030 Action Plan: clean sources to produce at least 95% of Great Britain's generation in 2030, in a typical weather year.",
         "source_body": "none_found",
         "has_official_target": false
@@ -695,6 +628,73 @@
               31.72,
               26.33,
               26.67
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "ward": "Ladywell",
+      "ward_code": "E05013725",
+      "lens": "local_ecological",
+      "dimension": "energy_harvesting",
+      "target": {
+        "text": "No local capacity target. Local Power Plan (February 2026): over 1,000 local and community energy projects supported by 2030. The 8 GW in the Great British Energy founding statement (July 2024) is not repeated in the plan.",
+        "source_body": "none_found",
+        "has_official_target": false
+      },
+      "indicator": "Local renewable generation capacity (megawatts)",
+      "threshold": {
+        "value": null,
+        "unit": null,
+        "description": null
+      },
+      "snapshot": {
+        "value": 46.0,
+        "unit": "MW",
+        "year": "2025",
+        "date": null
+      },
+      "status": "descriptive_only",
+      "geography_of_data": "borough_inherited",
+      "source": {
+        "name": "DESNZ - Regional Renewable Statistics: renewable electricity by local authority 2014-2025 (September 2026); Digest of UK Energy Statistics, Table 6.2 (July 2026)",
+        "url": "https://www.gov.uk/government/statistics/regional-renewable-statistics",
+        "accessed": "2026-12-29",
+        "notes": "Installed capacity at the end of each year, all technologies. Lewisham 2025: 45.98 MW = solar 10.98 + municipal solid waste 35 (one site, the SELCHP energy-from-waste plant; no wind, hydro or other renewables). The 35 MW is the whole plant: DUKES 6.2 notes that around half of municipal waste is biodegradable and so counts as renewable. Solar per household uses the household counts in the same table: Lewisham 10.98 MW / 122,400 = 90 W; London, sum of 33 authorities, 386.6 MW / 3,423,700 = 113 W (the table repeats the same household counts for 2022-2025). Solar growth 2021-2025: Lewisham 6.77 to 10.98 (+62%), London 236.1 to 386.6 (+64%). Starts at 2021 because earlier years aren't comparable: 134,195 solar sites in Great Britain had no local authority in 2018, against 1,158 in 2019, and the 2020 capacity figures drop below 2019 (Lewisham 5.49 to 3.94 MW) while the number of sites rises. 2025 is slightly low: 31,900 of 1.93 million UK solar sites not yet assigned to an authority. UK renewable share of generation 2025: 52.1% (DUKES 6.2). Benefits of local generation: Local Power Plan and its evidence annex, sections 4.2.1 and 5.2.1 to 5.2.3 (February 2026), which adds that losses can rise if power is exported across local networks. Grid congestion: National Energy System Operator, Outturn Balancing Costs 2025/26 (November 2026): GBP 2.0bn on thermal constraints in Great Britain, up 15%; about 75% of the cost linked to turning wind down went to other generators, typically gas, for replacement power."
+      },
+      "confidence": "high",
+      "community_notes": [],
+      "breakdown": {
+        "title": "Renewable generation capacity in Lewisham (megawatts)",
+        "unit": "MW",
+        "note": "Capacity is the most a site can generate at full output. The waste figure is for the whole plant, though only around half of such waste counts as renewable.",
+        "periods": [
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ],
+        "parts": [
+          {
+            "label": "Solar panels",
+            "values": [
+              6.77,
+              7.71,
+              8.86,
+              9.89,
+              10.98
+            ]
+          },
+          {
+            "label": "Burning waste",
+            "values": [
+              35,
+              35,
+              35,
+              35,
+              35
             ]
           }
         ]

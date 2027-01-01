@@ -1673,7 +1673,8 @@ does for people and wildlife, and list a strategy's stated principles before its
 energy indicators had targets, and to leave any without one out of the doughnut bar. Energy use per
 resident and local generation capacity have none. Recycling did (40% by 2024/25), but it had not been
 entered, so the bar showed a placeholder. General rule: enter a threshold when a published target covers
-the same measure and area; otherwise leave it empty, and the bar skips that indicator.
+the same measure and area; otherwise leave it empty. (Since January 2027 the bar is set from the targets
+Sheet, not from `threshold`: see 2.6.)
 
 **Say where a doubt comes from (Biodiversity, December 2026).** The text said land "appears to be
 counted as important for nature already" and the user asked why the uncertainty. Deleting the hedge was
@@ -1742,6 +1743,22 @@ restatement of a number better explained in the narrative.
 - If you're extending `app.js`, do not reintroduce `target-line` rendering or a target
   dashed-line/text pair inside `renderTrendChart` without this being an explicit, deliberate
   product decision (check with whoever's driving the session first).
+
+**How the doughnut's bars are set (January 2027).** The ring used to average every indicator that had a
+`threshold`. The user's Sheet scores each dimension on its worst indicator instead, because an average lets a
+good result hide a bad one: air quality averaged 35% over the World Health Organization guidelines while
+fine particles alone were 72% over. Averaging also meant that adding a better-performing indicator (clean
+electricity, 23% short) would have shortened the bar set by recycling (32% short). Three rules follow:
+
+- Targets are decided in the Sheet (link in `CLAUDE.md`) and mirrored into `site/data/doughnut_targets.json`
+  by `scripts/sync_targets.py`. The Sheet may use a target that isn't official ("everyone", a widely used
+  benchmark); its Basis column says which. `threshold` and `status` in the ward data no longer move the bar.
+- A bar's length is exactly its score times the longest bar. Nothing is padded: met dimensions, and those
+  with no target, are a thin cap. Before this, dimensions with no target were drawn half-length, longer than
+  most that had been measured, and short bars were all stretched to one minimum length.
+- Some indicators are scored on a different measure from the page's headline, because the headline can't be
+  compared with a target: leakage and emissions as a cut since a base year, water per person rather than per
+  household. Those entries carry their own `value`, which must be updated in the Sheet when the data is.
 
 ### 2.7 Geography Level Labelling
 

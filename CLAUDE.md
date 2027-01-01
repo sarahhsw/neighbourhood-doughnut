@@ -32,6 +32,7 @@ All run from the repo root:
 - `python3 scripts/lint_copy.py [dimension]` - checks copy against the SPEC_RULES rules a script can test (new facts in the summary, too many comparison points, chart narration, banned phrases, unexpanded acronyms, unnamed causes). Older pages carry known warnings; every block you write or edit must pass.
 - `python3 scripts/find_jumps.py [dimension]` - lists sharp year-to-year changes in the charts; each needs a sourced reason in the indicator text.
 - `node scripts/render_check.js [dimension ...] [--shots DIR]` - open each dimension page in a headless browser; reports page errors, chart counts, headline values and any "undefined"/"NaN".
+- `python3 scripts/sync_targets.py [cells.json]` - the doughnut's bars. Targets are decided in the user's [Doughnut Targets Sheet](https://claude.ai/artifact/UcZTkEMHGoNmhcVnerx7Y6) (read it with the Claude Docs connector: `readCells` on the "Targets" sheet, saved to a file). With the file, it updates `site/data/doughnut_targets.json`; without, it checks that every indicator has a target entry and prints each bar. Run the check after changing any indicator's data or name.
 - `python3 scripts/ods2csv.py file.ods outdir` - convert an ODS spreadsheet to one CSV per sheet (pandas can't read ODS here).
 
 ## Data sources: what works and what doesn't

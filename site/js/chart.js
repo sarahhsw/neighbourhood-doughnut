@@ -23,7 +23,7 @@ const COLORS = {
     met: '#00897B',               // Within limit
     moderate: '#F9A98B',          // Moderate overshoot/shortfall (either boundary, same hue)
     significant: '#EE5A2A',       // Significant overshoot/shortfall (either boundary, same hue)
-    descriptive: '#B5ADA0',       // No threshold set yet
+    descriptive: '#B5ADA0',       // No target to score against
     outline: '#FFFFFF',           // Centre disc and bar outlines
     paper: '#F2E7D2'              // Page background (matches the site's own --paper)
 };
@@ -33,9 +33,9 @@ const COLORS = {
 // as one named constant so it's a one-line change, not a hunt through two files.
 const SIGNIFICANT_EXTENT = 0.5;
 
-// Met/moderate/significant, plus a separate grey "no threshold set" state that isn't part of
+// Met/moderate/significant, plus a separate grey "no target" state that isn't part of
 // the severity scale at all (status === 'descriptive_only' - there's no measured extent behind
-// it, so it never reads as a severity, however long its placeholder bar happens to be drawn).
+// it, so it never reads as a severity).
 function severityBucket(status, extent) {
     if (status === 'met' || status === 'within') return 'met';
     if (status === 'shortfall' || status === 'overshoot') {
@@ -56,15 +56,45 @@ function severityTextColor(status, extent) {
 window.severityFillColor = severityFillColor;
 window.severityTextColor = severityTextColor;
 
-// Worst-status-wins across a dimension's indicators (shortfall/overshoot > descriptive_only >
-// met). Shared by the central ring (blendDimension below) and app.js's sidebar cards/detail
-// pill, so a dimension never shows one status on the ring and a different one elsewhere.
+// How far one indicator is short of, or past, its target: 0 (met) to 1, or null when it isn't
+// scored. Targets come from the Doughnut Targets Sheet via site/data/doughnut_targets.json,
+// which app.js attaches to each indicator as `score`; scripts/sync_targets.py does the same
+// sums to check them against the Sheet, so change both together.
+function indicatorExtent(ind) {
+    const score = ind.score;
+    if (!score || !score.scored) return null;
+    // `value` is set only where the scored measure isn't the page's headline
+    const value = score.value !== undefined ? score.value : ind.snapshot.value;
+    const target = score.target;
+    if (typeof value !== 'number' || typeof target !== 'number') return null;
+    const clamp = x => Math.min(1, Math.max(0, x));
+
+    if (score.direction === 'higher') return target === 0 ? null : clamp(1 - value / target);
+    if (score.direction !== 'lower') return null;
+    // A target of 0% is scored as the share with the problem. A count can't be.
+    if (target === 0) return /^(%|percentage)/.test(score.unit || '') ? clamp(value / 100) : null;
+    // Social foundation: how far short. Ecological ceiling: how far over the limit.
+    if (ind.lens === 'local_social') return value === 0 ? 0 : clamp(1 - target / value);
+    return clamp(value / target - 1);
+}
+
+// A dimension is scored on its worst indicator, so a good result can't hide a bad one.
+// Shared by the central ring's bar and app.js's sidebar dots and detail pill, so the three
+// always agree. `hasTarget` is false when none of its indicators can be scored: callers must
+// not claim a severity then.
+function computeDimensionExtent(indicators) {
+    const extents = indicators.map(indicatorExtent).filter(e => e !== null);
+    if (extents.length === 0) return { extent: 0, hasTarget: false };
+    return { extent: Math.max(...extents), hasTarget: true };
+}
+window.computeDimensionExtent = computeDimensionExtent;
+
+// Anything that rounds to 0% counts as met (99.8% of households against a target of 100%).
 function blendStatus(indicators) {
-    if (indicators.some(ind => ind.status === 'shortfall' || ind.status === 'overshoot')) {
-        return indicators[0].lens === 'local_social' ? 'shortfall' : 'overshoot';
-    }
-    if (indicators.some(ind => ind.status === 'descriptive_only')) return 'descriptive_only';
-    return 'met';
+    const { extent, hasTarget } = computeDimensionExtent(indicators);
+    if (!hasTarget) return 'descriptive_only';
+    if (Math.round(extent * 100) === 0) return 'met';
+    return indicators[0].lens === 'local_social' ? 'shortfall' : 'overshoot';
 }
 window.blendStatus = blendStatus;
 
@@ -77,35 +107,12 @@ const DIMENSION_DISPLAY_NAMES = {
 };
 window.DIMENSION_DISPLAY_NAMES = DIMENSION_DISPLAY_NAMES;
 
-// How far past its threshold(s) a dimension sits, 0-1 (capped at 100% deviation), averaged
-// across whichever of its indicators carry a real numeric threshold and snapshot. Shared by
-// the central ring's bar length (below) and the per-dimension page's severity label in
-// app.js, so the two always agree. `hasTarget` is false when none of the dimension's
-// indicators carry a real threshold - callers must not word a severity claim in that case,
-// only a bare status; `extent` still defaults to 0.5 then, to keep the ring's existing bar
-// length for purely descriptive dimensions unchanged.
-function computeDimensionExtent(indicators) {
-    const indicatorsWithTargets = indicators.filter(ind =>
-        ind.threshold && ind.threshold.value !== null && ind.threshold.value !== undefined &&
-        ind.snapshot && typeof ind.snapshot.value === 'number'
-    );
-    if (indicatorsWithTargets.length === 0) {
-        return { extent: 0.5, hasTarget: false };
-    }
-    const deviations = indicatorsWithTargets.map(ind => Math.abs((ind.snapshot.value - ind.threshold.value) / ind.threshold.value));
-    const avgExtent = Math.min(deviations.reduce((a, b) => a + b, 0) / deviations.length, 1.0);
-    return { extent: avgExtent, hasTarget: true };
-}
-window.computeDimensionExtent = computeDimensionExtent;
-
 // Plain-word severity bucket for a status + extent. Not an official Doughnut Economics
 // Action Lab category - DEAL's own city portraits draw bar length and prose, not named
 // severity tiers - this project adds words for accessibility, using the same magnitude the
-// bar already encodes. Graded only when hasTarget is true: with no real threshold behind it,
-// "extent" is just the ring's default bar length, not a measured magnitude, so grading it
-// would claim a severity the data doesn't support (worse than the plain label it replaces).
+// bar already encodes. Graded only when hasTarget is true: with no target there is no magnitude.
 function severityLabel(status, extent, hasTarget) {
-    const baseLabel = { met: 'Within bounds', shortfall: 'Shortfall', overshoot: 'Overshoot' }[status] || 'No data';
+    const baseLabel = { met: 'Within bounds', shortfall: 'Shortfall', overshoot: 'Overshoot', descriptive_only: 'No target set' }[status] || 'No data';
     if (!hasTarget || status === 'met' || status === 'unknown' || status === 'descriptive_only') return baseLabel;
     const bucket = extent < 0.15 ? 'Slight' : (extent < SIGNIFICANT_EXTENT ? 'Moderate' : 'Significant');
     return `${bucket} ${baseLabel.toLowerCase()}`;
@@ -128,20 +135,21 @@ class DoughnutChart {
         this.ecologicalCeilingRadius = 154;   // Outer boundary (ecological ceiling)
         this.ringBandWidth = 12;              // Thickness of the boundary bands
 
+        // A bar's length is its extent times the travel, so lengths can be compared: 100% is the
+        // longest bar. Met bars, and dimensions with no target, are a thin cap on the ring.
+
         // Inner (social/shortfall) bars: start at the foundation ring's inner edge and grow
-        // toward the centre hole. innerBarStart - innerBarTravel == centerHoleRadius exactly
-        // (77 - 42 == 35), per spec.
+        // toward the centre hole (77 - 42 == 35), per spec.
         this.innerBarStart = this.socialFoundationRadius - this.ringBandWidth / 2; // 77
         this.innerBarTravel = this.innerBarStart - this.centerHoleRadius;          // 42
-        this.innerMetLength = 10;             // Met bars, and very small extents, floor here
+        this.innerMinLength = 3;
         this.innerFillFraction = 0.78;        // Portion of each slot's angle the bar fills
 
         // Outer (ecological/overshoot) bars: start at the ceiling ring's outer edge and grow
-        // outward. The length-per-extent scale (240) is an independent spec parameter, not
-        // derived from the ring radii.
+        // outward. The travel keeps a 100% bar inside the viewBox (edge at 290 from centre).
         this.outerBarStart = this.ecologicalCeilingRadius + this.ringBandWidth / 2; // 160
-        this.outerLengthScale = 240;
-        this.outerMinLength = 16;             // Met bars, and very small extents, floor here
+        this.outerBarTravel = 126;
+        this.outerMinLength = 5;
         this.outerFillFraction = 0.68;        // Portion of each slot's angle the bar fills
     }
 
@@ -161,17 +169,12 @@ class DoughnutChart {
         // Blend multiple indicators into a single dimension assessment
         const status = blendStatus(indicators);
 
-        // Calculate average shortfall/overshoot extent (shared with app.js's severity label)
-        const { extent: avgExtent } = computeDimensionExtent(indicators);
+        const { extent } = computeDimensionExtent(indicators);
 
         return {
             dimension: indicators[0].dimension,
             status: status,
-            extent: avgExtent,
-            indicatorCount: indicators.length,
-            // Keep first indicator's metadata for display
-            snapshot: indicators[0].snapshot,
-            threshold: indicators[0].threshold
+            extent: extent
         };
     }
 
@@ -326,15 +329,9 @@ class DoughnutChart {
 
     drawSocialBar(svg, dimension, angle, halfWidthRad, labelQueue) {
         // Inner bars start at the foundation ring and grow inward. Every dimension gets a
-        // visible bar - including "met" - at a fixed, shorter length, so the ring reads as a
-        // full flower of bars rather than a gap where good news lives.
+        // visible bar, including "met", so the ring has no gaps.
         const outerEdge = this.innerBarStart;
-        let barEndRadius = dimension.status === 'met'
-            ? outerEdge - this.innerMetLength
-            : outerEdge - this.innerBarTravel * dimension.extent;
-        // A real but tiny extent would otherwise draw a sliver too short for the on-bar label
-        // to sit along; floor every bar at the same length as a "met" one.
-        barEndRadius = Math.min(barEndRadius, outerEdge - this.innerMetLength);
+        const barEndRadius = outerEdge - Math.max(this.innerBarTravel * dimension.extent, this.innerMinLength);
         const barColor = severityFillColor(dimension.status, dimension.extent);
 
         const bar = this.createBar(this.centerX, this.centerY, barEndRadius, outerEdge, angle, halfWidthRad, barColor);
@@ -348,12 +345,7 @@ class DoughnutChart {
     drawEcologicalBar(svg, dimension, angle, halfWidthRad, labelQueue) {
         // Outer bars start at the ceiling ring and grow outward.
         const innerEdge = this.outerBarStart;
-        let barEndRadius = (dimension.status === 'met' || dimension.status === 'within')
-            ? innerEdge + this.outerMinLength
-            : innerEdge + this.outerLengthScale * dimension.extent;
-        // A real but tiny extent would otherwise draw a sliver too short for the on-bar label
-        // to sit along; floor every bar at the same length as a "met" one.
-        barEndRadius = Math.max(barEndRadius, innerEdge + this.outerMinLength);
+        const barEndRadius = innerEdge + Math.max(this.outerBarTravel * dimension.extent, this.outerMinLength);
         const barColor = severityFillColor(dimension.status, dimension.extent);
 
         const bar = this.createBar(this.centerX, this.centerY, innerEdge, barEndRadius, angle, halfWidthRad, barColor);
@@ -365,7 +357,8 @@ class DoughnutChart {
     }
 
     createBar(cx, cy, innerR, outerR, angle, halfWidthRad, color) {
-        // Calculate bar corners
+        // Corners, joined by arcs so the whole edge sits at the bar's true length. A straight
+        // edge dips towards the ring in the middle, which hid short bars on the outer ring.
         const startAngle = angle - halfWidthRad;
         const endAngle = angle + halfWidthRad;
 
@@ -381,8 +374,9 @@ class DoughnutChart {
         const path = `
             M ${x1} ${y1}
             L ${x2} ${y2}
-            L ${x3} ${y3}
+            A ${outerR} ${outerR} 0 0 1 ${x3} ${y3}
             L ${x4} ${y4}
+            A ${innerR} ${innerR} 0 0 0 ${x1} ${y1}
             Z
         `;
 
@@ -456,7 +450,7 @@ class DoughnutChart {
             ['Met / within limit', COLORS.met],
             ['Moderate', COLORS.moderate],
             ['Significant', COLORS.significant],
-            ['No threshold yet', COLORS.descriptive]
+            ['No target set', COLORS.descriptive]
         ].forEach(([label, color]) => {
             const item = document.createElement('span');
             item.style.cssText = 'display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:600;';

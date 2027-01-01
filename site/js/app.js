@@ -94,9 +94,18 @@ function initializeTooltips(chartKey) {
 async function loadWardData() {
     try {
         // Add cache-busting parameter
-        const response = await fetch('data/wards/ladywell.json?v=' + Date.now());
-        if (!response.ok) throw new Error('Failed to load ward data');
-        return await response.json();
+        const [data, { targets }] = await Promise.all(
+            ['data/wards/ladywell.json', 'data/doughnut_targets.json'].map(async file => {
+                const response = await fetch(file + '?v=' + Date.now());
+                if (!response.ok) throw new Error('Failed to load ' + file);
+                return response.json();
+            })
+        );
+        // Each indicator's target for the doughnut (see indicatorExtent in chart.js)
+        [...data.local_social, ...data.local_ecological].forEach(ind => {
+            ind.score = targets.find(t => t.dimension === ind.dimension && t.indicator === ind.indicator);
+        });
+        return data;
     } catch (error) {
         console.error('Error loading data:', error);
         document.getElementById('dimensions-detail').innerHTML = `
@@ -646,8 +655,8 @@ function renderDimensionDetail(dimension, allIndicators, ring) {
     const status = blendStatus(allIndicators);
 
     const ringLabel = ring === 'social' ? 'SOCIAL FOUNDATION' : 'ECOLOGICAL CEILING';
-    // Graded label (e.g. "Moderate overshoot") where the dimension has a real numeric
-    // threshold behind it, same magnitude the central ring's bar length already encodes
+    // Graded label (e.g. "Moderate overshoot") where the dimension has a target
+    // behind it, same magnitude the central ring's bar length already encodes
     // (computeDimensionExtent/severityLabel, chart.js); otherwise the plain status word.
     const { extent, hasTarget } = computeDimensionExtent(allIndicators);
     const statusLabel = severityLabel(status, extent, hasTarget);

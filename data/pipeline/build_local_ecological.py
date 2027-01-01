@@ -380,9 +380,8 @@ def build_energy_harvesting():
         ],
     }
 
-    # No numeric threshold: the 95% target would qualify, but the ring averages indicators that have
-    # one, so adding this would shorten the bar set by recycling (32% short). The user's targets
-    # sheet scores each dimension on its worst indicator, which is still recycling (this is 23% short).
+    # Scored in site/data/doughnut_targets.json against the 95% target (23% short). Recycling
+    # (32% short) is worse, so it still sets the dimension's bar.
     clean_power = create_descriptive_dimension(
         ward=WARD, ward_code=WARD_CODE, lens=ECO,
         dimension_name="energy_harvesting",
@@ -519,8 +518,8 @@ def build_air_quality_regulation():
                 "of 10. London: about 161,000 people above the NO2 legal limit in 2019, just over 1,000 in 2022. LAEI's 20m model gave "
                 "a Ladywell area mean of 21.9 µg/m³ NO2 in 2022 (27.6 in 2019), including roadside cells, so it is not joined to either "
                 "background series. WHO 2021 guidelines: NO2 10, PM2.5 5, PM10 15 (Ladywell PM10 was below 15 in 2023, 2024 and 2025). "
-                "Each pollutant's threshold.value and status (used for the ecological-ceiling ring's overshoot bar and the page's "
-                "severity label) is set from this WHO guideline, not the legal limit: NO2 13.3 vs 10 and PM2.5 8.6 vs 5 are Overshoot; "
+                "Each pollutant's threshold.value and status (reference only; the doughnut's bar is set from "
+                "site/data/doughnut_targets.json) is set from this WHO guideline, not the legal limit: NO2 13.3 vs 10 and PM2.5 8.6 vs 5 are Overshoot; "
                 "PM10 14.9 vs 15 is Met. "
                 "Health effects text: OHID/UKHSA, 'Air pollution: applying All Our Health' (gov.uk, February 2022): short-term exposure can cause coughing, wheezing, shortness of breath and exacerbation of asthma; long-term exposure can cause cardiovascular and respiratory disease and lung cancer; children, the elderly and people with existing cardiovascular or respiratory disease are more susceptible. ULEZ attribution: GLA LAEI 2022 Summary Note (May 2026), London-wide NO2 fall 2019-2022."
             ),
@@ -578,8 +577,8 @@ def build_air_quality_regulation():
     # grey "descriptive_only" tick it drew before. WHO is used because the framework's ecological
     # ceiling is meant to be the safe/health-based boundary, not a compliance limit Ladywell is
     # nowhere near; status is set per pollutant by direct comparison, so PM10 (14.9 vs 15) comes
-    # out Met while NO2 and PM2.5 come out Overshoot - the chart's blended wedge and the page's
-    # severity label both average across all three, same as every other multi-indicator dimension.
+    # out Met while NO2 and PM2.5 come out Overshoot. Since January 2027 the bar itself is set by
+    # the worst of the three, from site/data/doughnut_targets.json.
     who_guideline = Target(
         text="UK legal annual limits: NO2 40 µg/m³, PM10 40 µg/m³, PM2.5 20 µg/m³ (10 µg/m³ by 2040). WHO 2021 guidelines, used here as the ecological ceiling: NO2 10, PM2.5 5, PM10 15 µg/m³.",
         source_body="World Health Organization - WHO global air quality guidelines (2021)",
@@ -642,7 +641,8 @@ def build_temperature_regulation():
     )
 
     # Real targets exist (net zero), and the borough is still emitting, so the status is
-    # overshoot. threshold.value stays empty: a deviation from zero can't be graded.
+    # overshoot. threshold.value stays empty: a deviation from zero can't be graded, so the
+    # doughnut scores the cut since 2005 instead (site/data/doughnut_targets.json).
     ghg.status = Status.OVERSHOOT
     ghg.target.source_body = "Lewisham Council; Mayor of London; UK Climate Change Act 2008"
     ghg.target.has_official_target = True

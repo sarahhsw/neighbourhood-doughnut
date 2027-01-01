@@ -1,0 +1,652 @@
+{
+  "sheet_revision": 133,
+  "targets": [
+    {
+      "dimension": "health",
+      "indicator": "Healthy life expectancy at birth (Male)",
+      "target": 67.0,
+      "unit": "years",
+      "direction": "higher",
+      "basis": "Benchmark",
+      "scored": true,
+      "approved": false
+    },
+    {
+      "dimension": "health",
+      "indicator": "Healthy life expectancy at birth (Female)",
+      "target": 67.0,
+      "unit": "years",
+      "direction": "higher",
+      "basis": "Benchmark",
+      "scored": true,
+      "approved": false
+    },
+    {
+      "dimension": "housing",
+      "indicator": "Median rent as % of median pay",
+      "target": 30.0,
+      "unit": "%",
+      "direction": "lower",
+      "basis": "Benchmark",
+      "scored": true,
+      "approved": true
+    },
+    {
+      "dimension": "housing",
+      "indicator": "Households in temporary accommodation",
+      "target": 0.0,
+      "unit": "% of households (18.4 per 1,000)",
+      "direction": "lower",
+      "basis": "Universal",
+      "scored": true,
+      "approved": true,
+      "value": 1.84
+    },
+    {
+      "dimension": "housing",
+      "indicator": "Rough sleepers",
+      "target": 0.0,
+      "unit": "people",
+      "direction": "lower",
+      "basis": "Official",
+      "scored": true,
+      "approved": true
+    },
+    {
+      "dimension": "housing",
+      "indicator": "% non-decent homes (Owner-occupied)",
+      "target": 0.0,
+      "unit": "%",
+      "direction": "lower",
+      "basis": "Universal",
+      "scored": true,
+      "approved": true
+    },
+    {
+      "dimension": "housing",
+      "indicator": "% non-decent homes (Private rented)",
+      "target": 0.0,
+      "unit": "%",
+      "direction": "lower",
+      "basis": "Universal",
+      "scored": true,
+      "approved": true
+    },
+    {
+      "dimension": "housing",
+      "indicator": "% non-decent homes (Social rented)",
+      "target": 0.0,
+      "unit": "%",
+      "direction": "lower",
+      "basis": "Universal",
+      "scored": true,
+      "approved": true
+    },
+    {
+      "dimension": "water",
+      "indicator": "Water leakage (% of total supply)",
+      "target": 20.0,
+      "unit": "% cut since 2017/18 (Thames Water)",
+      "direction": "higher",
+      "basis": "Official",
+      "scored": true,
+      "approved": false,
+      "value": 18.0
+    },
+    {
+      "dimension": "water",
+      "indicator": "Sewage floods inside buildings, Thames Water area",
+      "target": 1.54,
+      "unit": "per 10,000 connections (Thames Water)",
+      "direction": "lower",
+      "basis": "Official",
+      "scored": true,
+      "approved": true,
+      "value": 1.43
+    },
+    {
+      "dimension": "water",
+      "indicator": "% of customers with a discounted water bill",
+      "target": 0.0,
+      "unit": "% (Thames Water)",
+      "direction": null,
+      "basis": "None",
+      "scored": true,
+      "approved": true
+    },
+    {
+      "dimension": "connectivity",
+      "indicator": "Full fibre broadband coverage (% of premises)",
+      "target": 99.0,
+      "unit": "% of premises",
+      "direction": "higher",
+      "basis": "Official",
+      "scored": true,
+      "approved": true
+    },
+    {
+      "dimension": "connectivity",
+      "indicator": "5G mobile coverage (% of landmass, at least one operator)",
+      "target": 100.0,
+      "unit": "% of landmass",
+      "direction": "higher",
+      "basis": "Universal",
+      "scored": true,
+      "approved": true
+    },
+    {
+      "dimension": "connectivity",
+      "indicator": "Digital exclusion risk score (0-10 scale)",
+      "target": null,
+      "unit": "0-10",
+      "direction": "lower",
+      "basis": "None",
+      "scored": true,
+      "approved": false
+    },
+    {
+      "dimension": "culture",
+      "indicator": "# of cultural venue per 1,000 population",
+      "target": null,
+      "unit": "per 1,000",
+      "direction": "higher",
+      "basis": "None",
+      "scored": true,
+      "approved": false
+    },
+    {
+      "dimension": "culture",
+      "indicator": "£ local authority funding in art & culture",
+      "target": null,
+      "unit": "GBP/year",
+      "direction": "higher",
+      "basis": "None",
+      "scored": true,
+      "approved": false
+    },
+    {
+      "dimension": "culture",
+      "indicator": "% of people aged 16+ who engaged with the arts in the last 12 months",
+      "target": 100.0,
+      "unit": "%",
+      "direction": "higher",
+      "basis": "Universal",
+      "scored": true,
+      "approved": false
+    },
+    {
+      "dimension": "mobility",
+      "indicator": "Public Transport Accessibility Level (TfL 0-6b scale)",
+      "target": null,
+      "unit": "TfL scale",
+      "direction": "higher",
+      "basis": "None",
+      "scored": true,
+      "approved": false
+    },
+    {
+      "dimension": "mobility",
+      "indicator": "% of trips by sustainable modes",
+      "target": 80.0,
+      "unit": "%",
+      "direction": "higher",
+      "basis": "Official",
+      "scored": true,
+      "approved": true
+    },
+    {
+      "dimension": "education",
+      "indicator": "GCSE attainment (grades 9-4 in English & Maths)",
+      "target": 100.0,
+      "unit": "%",
+      "direction": "higher",
+      "basis": "Universal",
+      "scored": true,
+      "approved": false
+    },
+    {
+      "dimension": "education",
+      "indicator": "% of 16-17 year olds not in education, employment or training (NEET)",
+      "target": 0.0,
+      "unit": "%",
+      "direction": "lower",
+      "basis": "Official",
+      "scored": true,
+      "approved": false
+    },
+    {
+      "dimension": "education",
+      "indicator": "Registered childcare places per 100 children aged 0-4",
+      "target": null,
+      "unit": "places per 100",
+      "direction": "higher",
+      "basis": "None",
+      "scored": true,
+      "approved": false
+    },
+    {
+      "dimension": "energy",
+      "indicator": "% properties with EPC Band C or above",
+      "target": 100.0,
+      "unit": "%",
+      "direction": "higher",
+      "basis": "Universal",
+      "scored": true,
+      "approved": true
+    },
+    {
+      "dimension": "energy",
+      "indicator": "% households in fuel poverty",
+      "target": 0.0,
+      "unit": "%",
+      "direction": "lower",
+      "basis": "Universal",
+      "scored": true,
+      "approved": true
+    },
+    {
+      "dimension": "income",
+      "indicator": "Overall poverty rate (after housing costs)",
+      "target": 0.0,
+      "unit": "%",
+      "direction": "lower",
+      "basis": "Universal",
+      "scored": true,
+      "approved": true
+    },
+    {
+      "dimension": "income",
+      "indicator": "% paid below London Living Wage",
+      "target": 0.0,
+      "unit": "%",
+      "direction": "lower",
+      "basis": "Universal",
+      "scored": true,
+      "approved": true
+    },
+    {
+      "dimension": "income",
+      "indicator": "% on out-of-work benefits",
+      "target": null,
+      "unit": "%",
+      "direction": "lower",
+      "basis": "None",
+      "scored": false,
+      "approved": false
+    },
+    {
+      "dimension": "peace_justice",
+      "indicator": "Crime rate per 1,000 residents",
+      "target": 96.9,
+      "unit": "per 1,000",
+      "direction": "lower",
+      "basis": "Comparator",
+      "scored": true,
+      "approved": false
+    },
+    {
+      "dimension": "peace_justice",
+      "indicator": "% of residents who trust the Metropolitan Police",
+      "target": null,
+      "unit": "%",
+      "direction": "higher",
+      "basis": "None",
+      "scored": false,
+      "approved": false
+    },
+    {
+      "dimension": "political_voice",
+      "indicator": "% turnout in local election",
+      "target": null,
+      "unit": "%",
+      "direction": "higher",
+      "basis": "None",
+      "scored": false,
+      "approved": false
+    },
+    {
+      "dimension": "political_voice",
+      "indicator": "% adults that have engaged in civic participation",
+      "target": null,
+      "unit": "%",
+      "direction": "higher",
+      "basis": "None",
+      "scored": false,
+      "approved": false
+    },
+    {
+      "dimension": "political_voice",
+      "indicator": "% adults agreed they can personally influence decisions affecting local area",
+      "target": 100.0,
+      "unit": "%",
+      "direction": "higher",
+      "basis": "Universal",
+      "scored": true,
+      "approved": true
+    },
+    {
+      "dimension": "social_cohesion",
+      "indicator": "% adults reported feeling lonely often or always",
+      "target": 0.0,
+      "unit": "%",
+      "direction": "lower",
+      "basis": "Universal",
+      "scored": true,
+      "approved": true
+    },
+    {
+      "dimension": "social_cohesion",
+      "indicator": "% adults agreed people from different backgrounds get along well together",
+      "target": 100.0,
+      "unit": "%",
+      "direction": "higher",
+      "basis": "Universal",
+      "scored": true,
+      "approved": true
+    },
+    {
+      "dimension": "social_cohesion",
+      "indicator": "% adults that have participated in formal/informal volunteering",
+      "target": null,
+      "unit": "%",
+      "direction": "higher",
+      "basis": "None",
+      "scored": false,
+      "approved": false
+    },
+    {
+      "dimension": "equality",
+      "indicator": "Pay inequality (80th:20th percentile ratio)",
+      "target": 2.21,
+      "unit": "ratio",
+      "direction": "lower",
+      "basis": "Comparator",
+      "scored": true,
+      "approved": false
+    },
+    {
+      "dimension": "equality",
+      "indicator": "% of wealth held by the bottom 50%",
+      "target": null,
+      "unit": "%",
+      "direction": "higher",
+      "basis": "None",
+      "scored": true,
+      "approved": false
+    },
+    {
+      "dimension": "equality",
+      "indicator": "Employment rate gap, percentage points (Women vs men)",
+      "target": 0.0,
+      "unit": "percentage points (London)",
+      "direction": "lower",
+      "basis": "Universal",
+      "scored": true,
+      "approved": true
+    },
+    {
+      "dimension": "equality",
+      "indicator": "Employment rate gap, percentage points (Ethnic minority vs White)",
+      "target": 0.0,
+      "unit": "percentage points (London)",
+      "direction": "lower",
+      "basis": "Universal",
+      "scored": true,
+      "approved": true
+    },
+    {
+      "dimension": "equality",
+      "indicator": "Employment rate gap, percentage points (Disabled vs non-disabled)",
+      "target": 0.0,
+      "unit": "percentage points (London)",
+      "direction": "lower",
+      "basis": "Universal",
+      "scored": true,
+      "approved": true
+    },
+    {
+      "dimension": "food",
+      "indicator": "Emergency food parcels distributed (Trussell network)",
+      "target": null,
+      "unit": "parcels/year",
+      "direction": "lower",
+      "basis": "None",
+      "scored": true,
+      "approved": false
+    },
+    {
+      "dimension": "food",
+      "indicator": "% of children with obesity (Reception)",
+      "target": 4.8,
+      "unit": "%",
+      "direction": "lower",
+      "basis": "Official",
+      "scored": true,
+      "approved": true
+    },
+    {
+      "dimension": "food",
+      "indicator": "% of children with obesity (Year 6)",
+      "target": 10.1,
+      "unit": "%",
+      "direction": "lower",
+      "basis": "Official",
+      "scored": true,
+      "approved": true
+    },
+    {
+      "dimension": "food",
+      "indicator": "% of children with dental decay (Reception)",
+      "target": 0.0,
+      "unit": "%",
+      "direction": "lower",
+      "basis": "Universal",
+      "scored": true,
+      "approved": true
+    },
+    {
+      "dimension": "food",
+      "indicator": "% of people over 17 years old with type 2 diabetes",
+      "target": null,
+      "unit": "%",
+      "direction": "lower",
+      "basis": "None",
+      "scored": true,
+      "approved": false
+    },
+    {
+      "dimension": "air_quality_regulation",
+      "indicator": "Annual average air pollution, micrograms per cubic metre (Nitrogen dioxide, NO2)",
+      "target": 10.0,
+      "unit": "µg/m³",
+      "direction": "lower",
+      "basis": "Benchmark",
+      "scored": true,
+      "approved": true
+    },
+    {
+      "dimension": "air_quality_regulation",
+      "indicator": "Annual average air pollution, micrograms per cubic metre (Fine particles, PM2.5)",
+      "target": 5.0,
+      "unit": "µg/m³",
+      "direction": "lower",
+      "basis": "Benchmark",
+      "scored": true,
+      "approved": true
+    },
+    {
+      "dimension": "air_quality_regulation",
+      "indicator": "Annual average air pollution, micrograms per cubic metre (All particles up to 10 microns, PM10)",
+      "target": 15.0,
+      "unit": "µg/m³",
+      "direction": "lower",
+      "basis": "Benchmark",
+      "scored": true,
+      "approved": true
+    },
+    {
+      "dimension": "biodiversity_support",
+      "indicator": "% of land identified for nature recovery (London Local Nature Recovery Strategy)",
+      "target": null,
+      "unit": "%",
+      "direction": null,
+      "basis": "None",
+      "scored": true,
+      "approved": false
+    },
+    {
+      "dimension": "carbon_sequestration",
+      "indicator": "% tree canopy coverage",
+      "target": 30.0,
+      "unit": "%",
+      "direction": "higher",
+      "basis": "Benchmark",
+      "scored": true,
+      "approved": true
+    },
+    {
+      "dimension": "carbon_sequestration",
+      "indicator": "% green cover",
+      "target": 50.0,
+      "unit": "%",
+      "direction": "higher",
+      "basis": "Official",
+      "scored": true,
+      "approved": true
+    },
+    {
+      "dimension": "energy_harvesting",
+      "indicator": "Energy consumption per resident (MWh per year)",
+      "target": null,
+      "unit": "MWh a year",
+      "direction": "lower",
+      "basis": "None",
+      "scored": false,
+      "approved": false
+    },
+    {
+      "dimension": "energy_harvesting",
+      "indicator": "Local renewable generation capacity (megawatts)",
+      "target": null,
+      "unit": "MW",
+      "direction": "higher",
+      "basis": "None",
+      "scored": false,
+      "approved": false
+    },
+    {
+      "dimension": "energy_harvesting",
+      "indicator": "% of Great Britain's electricity from clean sources",
+      "target": 95.0,
+      "unit": "%",
+      "direction": "higher",
+      "basis": "Official",
+      "scored": true,
+      "approved": true
+    },
+    {
+      "dimension": "energy_harvesting",
+      "indicator": "Household recycling and composting rate",
+      "target": 40.0,
+      "unit": "%",
+      "direction": "higher",
+      "basis": "Official",
+      "scored": true,
+      "approved": true
+    },
+    {
+      "dimension": "erosion_protection",
+      "indicator": "% of slopes and riverside land well covered by plants",
+      "target": null,
+      "unit": "%",
+      "direction": "higher",
+      "basis": "None",
+      "scored": true,
+      "approved": false
+    },
+    {
+      "dimension": "erosion_protection",
+      "indicator": "Previously built-on land listed for new homes (hectares)",
+      "target": null,
+      "unit": "hectares",
+      "direction": null,
+      "basis": "None",
+      "scored": false,
+      "approved": false
+    },
+    {
+      "dimension": "temperature_regulation",
+      "indicator": "Territorial greenhouse gas emissions per resident (tonnes CO2e)",
+      "target": 100.0,
+      "unit": "% cut since 2005",
+      "direction": "higher",
+      "basis": "Official",
+      "scored": true,
+      "approved": true,
+      "value": 54.0
+    },
+    {
+      "dimension": "temperature_regulation",
+      "indicator": "Neighbourhoods in the most heat-vulnerable fifth of England",
+      "target": 0.0,
+      "unit": "%",
+      "direction": "lower",
+      "basis": "None",
+      "scored": true,
+      "approved": true,
+      "value": 42.9
+    },
+    {
+      "dimension": "water_provisioning",
+      "indicator": "Water used per household (litres a day)",
+      "target": 122.0,
+      "unit": "litres a day",
+      "direction": "lower",
+      "basis": "Official",
+      "scored": true,
+      "approved": true,
+      "value": 139.01
+    },
+    {
+      "dimension": "water_provisioning",
+      "indicator": "River water body status (Ravensbourne, Catford to Deptford)",
+      "target": 0.8,
+      "unit": "grade",
+      "direction": "higher",
+      "basis": "Official",
+      "scored": true,
+      "approved": true,
+      "value": 0.6
+    },
+    {
+      "dimension": "water_provisioning",
+      "indicator": "Sewage pollution incidents, Thames Water area",
+      "target": 212.0,
+      "unit": "incidents a year (Thames Water)",
+      "direction": "lower",
+      "basis": "Official",
+      "scored": false,
+      "approved": false
+    },
+    {
+      "dimension": "water_provisioning",
+      "indicator": "% of properties in areas at long-term flood risk",
+      "target": 0.0,
+      "unit": "%",
+      "direction": "lower",
+      "basis": "Benchmark",
+      "scored": true,
+      "approved": true
+    },
+    {
+      "dimension": "wellbeing",
+      "indicator": "% of households within a 15-minute walk of green or blue space",
+      "target": 100.0,
+      "unit": "%",
+      "direction": "higher",
+      "basis": "Official",
+      "scored": true,
+      "approved": true
+    }
+  ]
+}

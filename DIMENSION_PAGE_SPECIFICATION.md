@@ -104,6 +104,8 @@ that aren't genuinely close** (e.g. a 2015 figure and a 2024 figure) just to sav
 still never collapse a merged reference back into open-ended "since X" with no end at all - a
 bounded (even if approximate) end point stays mandatory either way.
 
+**Name the edition and the data year (carbon sequestration, December 2026).** The green cover source read "Green Cover 2024" beside a headline dated 2022, and the user asked why the two disagreed. Both were right: the Greater London Authority published the edition in 2024 from aerial images taken mainly in 2022. General rule: when the two years differ, put both in the source name, so the reader doesn't have to work it out.
+
 ### 1.3 Historical Data & Trend Analysis
 
 **CRITICAL: For EACH indicator, always extract and plot historical data**
@@ -186,6 +188,8 @@ stand-in for a dataset the official publisher puts out at a finer geography; if 
 source can't be fetched, leave the old indicator alone and flag it to the user rather than
 shipping a weaker number, and when you revisit any inherited indicator whose notes say "primary
 source not yet queried", fetch it first.
+
+**Count from the council's own register, not a platform's combined copy (brownfield land, December 2026).** The first count of brownfield sites in Ladywell used planning.data.gov.uk's combined file and gave 10. Three of those had been completed or dropped from the register: the platform hadn't carried over their end dates. The council's own file, linked from the same platform, gives 7. The general rule: when a national platform republishes local registers, use it to find the council's file, then count from that file.
 
 ### 1.5 Data Interpretation
 - **Gender-specific data handling**:
@@ -699,6 +703,19 @@ residents". General rule: the summary should hand the reader the comparison alre
 or two percentages side by side); leave raw cut-offs and percentage-point gaps to the indicator
 text, where they can be explained.
 
+**Join only ideas that bear on each other, and say what the process is for (carbon sequestration, December 2026).** The summary ended "Trees and plants take carbon dioxide from the air and store it as they grow, and many of the borough's trees grow in private gardens, where the council has limited control." The user: "this sentence is odd. the 'and' is linking two unrelated concept." The garden point moved to the green cover text, where it explains why some green cover is hard to protect. The user also asked for the benefit or purpose of storing carbon, which the page had never said. The summary now opens with it: less carbon dioxide in the air means less warming, and so fewer extreme heatwaves and downpours. General rules: if two halves of a sentence have no link but "and", cut or move one; and say why a natural process matters to people before giving its figures.
+
+**The summary is for making sense of the dimension quickly (Water, December 2026).** The summary said
+"one in ten households spends more than 5% of its income after housing costs on water", stated safe tap
+water twice (for the UK, then for Ladywell), opened a sentence "Underground, more than a fifth of the
+water leaks away", and ended on a list of fixes. The user: keep it high level, "one in ten households are
+considered to be in water poverty"; the second tap water line "feels duplicative"; the leak sentence was
+"a strange way to phrase" it; the fixes were "probably unnecessary in the top line summary"; and the
+"goal is to help people quickly make sense of the dimension and the key takeaways without diving into all
+the details and data points and methods". General rules: give the conclusion, not the definition or
+threshold behind it; make each point once; write plain subject-verb sentences; stop once the takeaways
+are made. This replaces the earlier advice to end a summary on what would change things.
+
 ### 2.2 Description Writing Style
 
 **CRITICAL: Descriptions must be narrative, concise, and findings-focused**
@@ -1088,6 +1105,40 @@ across London, so the true share may be higher". The user called it unnecessary 
 a data-quality figure (records "not known", suppressed cells, sample notes) belongs in
 `source.notes`, not in reader-facing copy, unless it reverses or substantially changes the finding.
 
+**Don't convert units the reader doesn't need converted (Energy harvesting, December 2026).** The text
+and summary explained that "a megawatt-hour is 1,000 kilowatt-hours, the unit on household bills".
+The user called it unnecessary. General rule: the comparison areas give an unfamiliar unit its
+meaning; add a definition only if the finding can't be understood without it.
+
+**Say what is behind a gap, not just which category it sits in (Energy harvesting, December 2026).**
+"The gap comes from businesses, industry and transport" drew "can you clarify", and the user asked
+why London and Lewisham are so far below England. The text now says Lewisham has few workplaces
+for its size, 0.44 jobs per working-age resident against London's 1.05, and gives the government's reasons
+for London's low emissions. General rule: follow the category with the real-world reason, sourced.
+
+**A change over time needs a yardstick (Energy harvesting, December 2026).** "Use per resident has
+fallen by almost a fifth since 2015" prompted "how does this compare to London, national, the SDG
+target?" General rule: give the same-period change for London and England, and check whether a target
+exists. Mention it only if the figure can be compared with it.
+
+**If a target can't be compared, don't mention it (Energy harvesting, December 2026).** The rule above
+first ended "if the obvious target measures something else, say so in one short sentence". That put
+"The United Nations' energy efficiency target can't be compared directly" on a page already comparing
+Lewisham with London and England. The user asked why it was there when the spec limits comparisons.
+The two rules contradicted each other, and `lint_copy.py` couldn't catch it. The exception is gone and
+the linter now flags such sentences. General rule: a comparison that doesn't work goes in
+`source.notes`; when adding a rule, check it doesn't undo an existing one.
+
+**Don't narrate our research process (Energy harvesting, December 2026).** The Local Power Plan card
+ended by explaining that an 8 gigawatt aim in a 2024 statement was missing from the final plan. That
+mattered while checking sources, not to a reader. General rule: state what the current document says;
+record dropped figures and mismatched sources in the claims log.
+The same round then broke this rule: the recycling card opened "first covered 2023 to 2025; its latest
+update runs to 2026", the answer to the user's question about whether the plan was current, pasted into
+the page. The rule existed, but the linter only knew the phrases from the first case and the
+fact-checker itself suggested the wording. General rule: an answer to a question from the user goes in
+the reply; the page shows only the result (here, the dates in the title). Both checks now cover this.
+
 ### 2.3 Visual Styling
 - **Section divider** required after top description: `<div class="section-divider"></div>`
 - **Spacing**: Ensure adequate vertical spacing between chart and dimension cards (minimum 48px padding-top)
@@ -1472,6 +1523,208 @@ with it), leaving Social cohesion with three indicators. General rule: when the 
 indicators a dimension should keep and one of them lives in another dimension, ask whether the
 dimensions are meant to be merged before moving indicators between them.
 
+**A rank out of tens of thousands is not a headline (Temperature regulation, December 2026).** The
+heat vulnerability headline read "10,196 of 33,755 English LSOAs", and the text compared it with
+4,895th and 5,257th. The user said this "doesn't mean anything" and that the numbers were too high
+to picture. The headline is now "3 of 7" (Ladywell neighbourhoods in the most heat-vulnerable fifth
+of England), the comparison is the share of Lewisham's neighbourhoods in the same fifth, and the
+text says which factors set those three apart. General rule: turn a national rank into a count or
+share of neighbourhoods in a named band, and keep the raw rank in `source.notes`. Don't average
+ranks across neighbourhoods; the average hides that some are far more exposed than others.
+
+**When the text names the parts of a total, chart them (Temperature regulation, December 2026).** The
+emissions text said homes produced 45% and transport 28%, but the chart showed only the total. The
+user asked for a second chart by source. General rule: when a published total has a sector split the
+copy relies on, add it under the trend chart with the indicator's `breakdown` field (schema.py),
+in the same unit, instead of making it a separate indicator.
+
+**Map and chart details must work on hover and on tap (Temperature regulation, December 2026).** The
+map's native SVG `<title>` tooltips didn't appear for the user. Use the shared `mark-tip` tooltip in
+`app.js`, and test it with a mouse and with a phone-sized touch screen. **Keep the map tooltip to the place's name** (the area name only; the user found the LSOA code, "Lewisham 011A", unnecessary): a first version listed the
+factors raising or lowering the risk, and the user said it added no value and should name the area.
+
+**Say what the target is, or that there isn't one (Temperature regulation, December 2026).** The page
+showed "No data" as its status and mentioned only the council's 2030 aim. The user asked whether any
+targets exist. The emissions text now gives net zero by 2030 (borough and London) and 2050 (UK law),
+with the Mayor's admission that London isn't on course, and the status is "Overshoot". The heat text
+says the index has no target and gives the one proposed by the government's advisers. General rule:
+for each indicator look for a local, London and national target; state the nearest one with whether
+it is on course, and call a proposal a proposal.
+
+**A plan named in the text needs its context card (Temperature regulation, December 2026).** The text
+cited Lewisham's Climate Emergency Action Plan for the 2030 target, but the page had no card on it; the
+user pointed out the gap. With three cards already there, the plan replaced the Local Plan card, and its
+link to the Local Plan is one sentence inside the new card. General rule: if the text relies on a policy
+for a target or cause, give that policy a card; at the limit, replace the card least tied to the text.
+mySociety's CAPE database (cape.mysociety.org) holds copies of council climate plans when the council's
+own site can't be read.
+
+**Say what a partial measure leaves out, and add the national picture (Energy harvesting, December
+2026).** The text said solar was "the only renewable source with published output". The user asked
+whether other sources were pulled too, then asked for the UK renewable share on the same chart. The
+text now names the waste-burning plant whose output is withheld, and the chart has a "UK renewables,
+% of generation" line. General rule: name the missing source in the copy, and when a context line uses a
+different measure, say so in its label and in `source.notes`.
+
+**Prefer what the borough can build to a share that is always tiny (Energy harvesting, December 2026).**
+Solar output as a share of electricity use (1.1%) sat flat beside a UK line at 50%. The user replaced it
+with local renewable generation capacity, set in the context of the government's Local Power Plan, and
+asked for the benefit of local generation over the national grid. General rule: when a comparison swamps
+the local figure, use a measure the area can act on, and say why it matters. Two checks caught errors:
+the 8 GW target quoted for the plan is only in a 2024 statement, not the final plan, so read the plan;
+and the DESNZ local authority series isn't comparable before 2021, so check "unallocated" rows before
+claiming growth. The user also changed "Making electricity" to "Generating electricity": plain wording
+shouldn't replace the ordinary word for something. "Smaller per household: 90 watts against 113" also
+needed explaining: say how the average is made ("shared equally among all households") and name both
+places.
+The user then pointed out that the benefits listed missed grid congestion and lower bills. When asked for
+the benefits of something, check the list covers the system, bills and community before trimming to fit.
+
+**Map land-based indicators (Biodiversity, December 2026).** The nature recovery indicator showed one
+percentage. The user asked for a map like the heat one, separating APIBs from ACBs. The open APIB file
+shows nothing in Ladywell because local wildlife sites are left out, which would have read as "nothing
+here matters"; the metadata showed ACBs were made by cutting out every APIB, so the difference reveals
+them. General rule: read the metadata before mapping an empty layer, and say on the map if a category
+is inferred.
+
+**A research card covers the dimension, and a plan near its end date needs a successor check (Energy
+harvesting, December 2026).** The card was "Perspectives from global solar research" on a page also
+about recycling and local ownership; the user asked why it was limited to solar. It now takes one
+finding each on solar, food waste and community ownership. The user also asked whether a "2023-2025"
+plan had been replaced: no successor was published, but the latest update runs to 2026, so the title was
+out of date. General rule: match the research card to the indicators' themes, choose findings the page
+doesn't already make, and title a plan card with the period in its latest update.
+
+**A research card goes where there is insight, not across every indicator (Water, December 2026).** The
+card had been about affordable water only, and the user asked about leaks and sanitation, remembering an
+earlier Tokyo example. The first fix gave each indicator one line: Tokyo (leaks), Dublin (sewer
+blockages) and Philadelphia (bills). The user: "I feel like the global research is now too diluted if we
+are trying to cover every indicators. what about only include where there is actually insight to add",
+and said leaks and sewage added more than bills, which the automatic discounts card already covered. The
+card now covers only Tokyo and Dublin, with room to say how each did it. General rule: for each theme ask
+what a reader would learn that the page doesn't already tell them; keep the one or two with the best
+answer and explain how they worked. This replaces the advice to match the card to all the indicators'
+themes (Energy harvesting, above), which still holds as a check that the best theme wasn't overlooked.
+
+**Leave out a midpoint that doesn't change the lesson (Water, December 2026).** The Tokyo example read
+"lost 10.2% of its water in 1992 and 3.5% in 2024, after a low of 2% in 2012". The low had been added so
+the fall didn't look steady. The user: "this feels unnecessary extra noise? doesn't really add to the
+narrative". It was cut. General rule: a before and an after carry the point; keep the detour in the
+claims log unless leaving it out would make the claim wrong.
+
+**Explain a contrast with elsewhere (Water, December 2026).** The card ended "Its food outlet inspections
+are targeted at some businesses, while Dublin's programme covered them all." The user asked "why does
+thames water only target some?" The page had shown a gap and left out the reason:
+Thames Water doesn't normally license restaurants and takeaways, whereas Dublin's licence fees paid for its inspections. A second reason, from
+Water UK's guidance (that companies have no right to enter a kitchen), was drafted and then dropped,
+because section 171 of the Water Industry Act 1991 gives them one. Check legal claims against the Act. General rule: when a card contrasts London with a place
+that does more, find and give the sourced reason for the difference.
+
+**Summary facts must be findable below, and no firmer than the evidence (all pages, December 2026).** Asked to
+"fix older summaries", we found Housing's quoted a private rented share, a rent rise and a cause of homelessness
+that no indicator text mentioned; they were cut. Health said the life expectancy gap for men was "widening", but
+the two estimates' margins of error overlap and the gap had been larger in 2016-18, so "widening" went too.
+General rule: a reader should be able to find every summary fact lower on the page, and a change between two
+survey estimates is only a trend if the margins of error allow it.
+
+**One measure, one indicator; nothing found, nothing said (Erosion protection, December 2026).** The page had "68% of
+steeper ground well covered by plants" and "81% of land beside the Ravensbourne well covered by plants", each with a map.
+The user: "can you combine the two indicators?" They are the same measure in two places that overlap, so the figure was
+recounted for both together (71%, against 66% across Lewisham) and drawn on one map. The brownfield text also said the
+contaminated land register "has no entries, but that doesn't prove all soil is clean". The user: "no need to mention if
+there's no entries". An empty result belongs in `source.notes`.
+
+**Ratings, shortages, asides and links (Water provisioning, December 2026).** Four corrections from one review:
+- The river's "Moderate" was a big headline above a chart about sewage. The user: "combine [it] into the description,
+  but you can bold it so it stands out". The text also said the Agency "aims for good ecological health with low
+  confidence", which was "hard to interpret for reader with no prior context". It now names the grade in bold, says it
+  is the middle of five, and keeps the useful part: what is wrong with fish and phosphate.
+- The water use text explained who may fit meters ("how important is this insight?"). The user wanted "the implication
+  of water shortage" and "the factors contributing to this": it now gives the rain, population and climate, then the
+  2026 drought and hosepipe ban.
+- "Phosphorus feeds algae, and the Ravensbourne has too much of it" sat in the middle of Melbourne's results and
+  "feels like a random insert". A local link belongs at the start or end of a story from elsewhere, or on its own indicator.
+- Links in captions showed the browser's blue, which "stands out too much". One global `a` rule now covers every link.
+
+**Every sentence must make sense on first read (Water provisioning, December 2026).** The Melbourne
+research card opened "Holding rain back where it falls can make a city river cleaner." The user: "this
+doesn't make any sense". It gave the result without the mechanism, so a reader couldn't see what rain has
+to do with a dirty river. Two more failed: "In dry weather, where enough of the runoff had been dealt
+with, phosphorus and summer temperatures fell to the levels of the healthier streams used for comparison"
+(two conditions before the subject, study wording) and "The project also shows how much it takes" (a
+teaser that says nothing). The rewrite starts with how the problem happens: rain runs off roofs and roads,
+drains carry it to the river, and pollution goes with it. General rule: explain the mechanism first, put
+one idea in each sentence, start with who or what, and turn study terms into what a person would see.
+
+**A map says what is specific to each area (Biodiversity, December 2026).** The nature recovery map's
+tooltips first gave only place names. The user asked for what is suggested in each area and for what
+benefit, as the strategy's own map does. The tooltip now gives both, translated from codes ("Tree and
+woodland management (M6)") into plain actions ("thin crowded trees") and from official benefit headings
+into what they mean ("lower flood risk"). General rule: when the source holds area-specific detail, show it.
+
+**Explain the benefit, and give a strategy's own principles (Biodiversity, December 2026).** The page said
+how much land was marked for nature recovery, and what planners must do about it, but not why recovery
+matters or what the strategy is trying to achieve. The user asked for the benefits, and expected the
+strategy's six principles somewhere on the page, because they explain why it exists. The card had spent its
+words on counts (30 priorities, 378 species) and legal status. General rule: say what the thing measured
+does for people and wildlife, and list a strategy's stated principles before its powers.
+
+**Score only what has a real target (Energy harvesting, December 2026).** The user asked whether the
+energy indicators had targets, and to leave any without one out of the doughnut bar. Energy use per
+resident and local generation capacity have none. Recycling did (40% by 2024/25), but it had not been
+entered, so the bar showed a placeholder. General rule: enter a threshold when a published target covers
+the same measure and area; otherwise leave it empty, and the bar skips that indicator.
+
+**Say where a doubt comes from (Biodiversity, December 2026).** The text said land "appears to be
+counted as important for nature already" and the user asked why the uncertainty. Deleting the hedge was
+tried first, and the fact-checker rejected it: the open data omits local wildlife sites, so the category
+is our deduction. The fix was to say what the claim rests on ("the strategy's maps imply") and give the
+reason in the map caption. General rule: a bare "appears" leaves the reader guessing; name the basis and
+the reason, and never remove a hedge that is still true.
+
+**Make the linking idea concrete (Energy harvesting, December 2026).** The research card opened with "How a
+scheme is set up shapes what residents get from it", written to join studies on community energy and
+recycling. The user called it "too abstract": it names no scheme, no resident and no benefit. The rewrite
+says what makes the difference in each case: energy income invested locally, charges for
+what people throw away, easier recycling. General rule: if an opening sentence would fit a card on any topic, it says nothing;
+state the finding itself.
+
+**Map every measure that varies locally, from data we may republish.** After seeing the heat and nature
+maps, the user asked to "map all that could be mapped". The first answer had been too quick: it called
+air pollution too coarse to map because the background model uses 1 km squares, when the London
+Atmospheric Emissions Inventory publishes the same pollutant in 20-metre squares. So check the finest
+resolution published by anyone before ruling a map out. Licence decides the rest. City Hall's 2024 tree
+canopy and green cover shapes are free to download but marked "All Rights Reserved", so the tree map uses
+Forest Research and Forestry Commission data under the Open Government Licence, the caption says it draws
+on different surveys from the headline, and green cover has no map. Fuel poverty and digital exclusion
+vary little inside Ladywell, so those maps colour all of Lewisham and outline the ward. All five are built
+by `data/pipeline/build_area_maps.py` and drawn by `renderAreaMap()` from the `AREA_MAPS` list in `app.js`;
+they sit under the trend chart and never replace it.
+
+**A summary makes sense of the page (Energy harvesting, December 2026).** The first version gave each
+indicator a sentence or two in page order. The user said it "reads very duplicative of the page just more
+condensed, rather than a higher level sense making statement". The rewrite opens with one claim
+("Lewisham could get more out of its own energy and waste"), uses a few figures to support it, and ends on
+who gains and where the test lies. General rule: if the summary can be split into one chunk per indicator,
+it is a condensed page; find the claim that joins them.
+
+**Show who has solved it, and what transfers (Energy harvesting, December 2026).** The page said recycling
+is harder in flats and stopped there; the user asked how places with mostly flats manage. Taipei, Seoul
+and Lambeth answered it. English councils generally can't charge households for rubbish collection, so
+the card says Lambeth is the closest model. General rule: pair a local difficulty with places that have
+managed it, and say which lesson could work here.
+
+**Explain a law in full (Energy harvesting, December 2026).** "Finishing the rollout is now a legal
+matter" left the user asking for the legal context, and "whether the rest is collected separately" left
+them asking what it meant. General rule: name the law, who must do what and since when, and end on an
+action the reader can picture.
+
+**On phones, charts fill the column and legends go underneath (December 2026).** Trend charts kept
+their desktop 600px layout on phones, so the plot shrank beside its legend with tiny labels and
+blank space above and below. The user asked for full-width charts with the legend under them.
+General rule: draw charts with `chartFrame()` and `chartLegend()` in `app.js`, and check a 390px
+screenshot of every dimension that has a chart when chart code changes.
+
 ### 2.6 No Separate "Target" Line or Marker
 
 **As of July 2026, dimension pages do NOT render a standalone "Target: X" line or a dashed
@@ -1775,6 +2028,21 @@ Inclusive Talent Strategy (October 2025). General rule: if a card's document is 
 five years old, search for what replaced or absorbed the programme before keeping it, and prefer
 the current framework.
 
+**Every dimension needs policy context, not only the research card (Temperature regulation, December
+2026).** The page shipped with just the global research card, and the user flagged the missing policy
+context. It now has the Local Plan's climate policies (emissions and heat) and London's heat plan.
+General rule: before calling a dimension done, check it has at least one local or London policy card
+covering its indicators. If the main document can't be opened, look for another official document
+that can be, and record in `VERIFIED_CLAIMS_LOG.md` anything resting on secondary sources.
+
+**Say why the protected thing matters, not only how it is protected (erosion protection, December 2026).** The first version explained how plants hold soil on slopes and riverbanks, but never why losing soil matters beyond pollution. The user asked for the page to "explain why soil health is important e.g. reduce run off risks, carbon storage, food production". The summary and first indicator text now open with what healthy soil does: grows food, stores carbon, filters water, supports wildlife and soaks up rain. The general rule: when a dimension protects something, say what that thing does for people before showing how well it is protected.
+
+**Offer every pollutant the source maps, and give the main chart the room (air quality, December 2026).** The street map showed only nitrogen dioxide, though the same download also maps PM2.5 and PM10, which the chart above it plots. The user asked "why no2 and not pm2.5/10? maybe you can have a toggle". The map now has a button for each (`layers` in `AREA_MAPS`). The user also said the trend chart "feels small compared to" the map: its long legend sat beside the plot and took nearly half the width. Legends with labels over 20 characters now go under the chart. The general rule: a map and a chart on one page should cover the same measures, and a legend should never squeeze the plot. On dates: 2022 is the latest street-level edition; Defra's 2025 roadside model gives one figure per A road only.
+
+**Leave out what a study controlled for (access to nature, December 2026).** The research card ended "How green people's own neighbourhood was did not explain the link". The user asked "what do you mean and does this contradict the page indicator on proximity". It was first rewritten as three plain sentences saying the link held in greener and less green areas alike, that people travel to reach nature, and that nature close to home spares them the journey. The user said: "this feels redundant and can be removed". The general rule: a statistical adjustment is the researchers' check, not a finding for the reader. If a sentence about one confuses, cut it rather than explain it.
+
+**Use the adopted plan, not its draft (carbon sequestration and wellbeing, December 2026).** Two cards described the Local Plan from its 2023 pre-submission version, with "which may have changed on adoption", although the plan was adopted in July 2025. The council's site was blocked, and the draft was easier to reach. The user: "why are you using pre submission version when there's already adopted version?" A copy of the adopted text was available from a planning news publisher, and it did differ: the card said the council "will refuse the removal of protected trees", while the adopted Policy GR5 says developers "must look to retain" them. General rule: once a plan is adopted, only the adopted text counts. If the official site is blocked, look for a copy, check that it is labelled as adopted, and say in the source name who hosts it.
+
 ### 3.2 Content Requirements
 
 **Dated commitments go stale; phrase them as commitments and check what happened.** Caught on
@@ -1981,7 +2249,50 @@ the user pointed to the Inclusive Talent Strategy card on the same page as the m
 one paragraph: what the plan is and who made it, its headline aims, what it does, and the evidence
 behind it. The poverty card now follows the same order: the plan's status in one sentence, the
 problem and aim, its main tool so far, where the older commitments now sit, and its priorities.
-General rule: one paragraph, in that order, with every sentence a plain statement about the plan.
+General rule: that order, with every sentence a plain statement about the plan. (This first said "one
+paragraph", which overrode the bullets rule above and brought back walls of text; corrected December
+2026, see below.)
+
+**Policy cards must be scannable (Energy harvesting, December 2026).** The recycling and Local Power Plan
+cards were single paragraphs of about 150 words, and the user asked why bullets had been lost when the
+spec already asked for them. The "one paragraph" lesson above contradicted the bullets rule, and
+nothing tested for it. General rule: three or more aims, actions or barriers get a lead-in, a
+bold-labelled bullet each and a short close; `lint_copy.py` flags any card paragraph over 100 words.
+
+**A passed target date needs a progress check (Energy harvesting, December 2026).** The recycling card
+said the council "expected to reach all of them by April 2026", eight months after that date. The user
+asked for progress. The rule existed, but nothing prompted the check. General rule: whenever a date in a
+card has passed, find and state the outcome; `lint_copy.py` now flags passed dates with no outcome.
+When the council's own site is blocked, a source quoting it can be used if it is named as such.
+
+**A research card makes one argument (Energy harvesting, December 2026).** After it was broadened from
+solar, the card read "A 2021 study found... On food waste, a 2019 study found... On ownership, a 2017
+review found", and the user called it disjointed. The narrative rules covered summaries only. It now
+opens with what links the studies (how a resource is used decides how much good it does) and drops the solar cost finding,
+which didn't serve that. General rule: choose the argument first, then only the findings that build it.
+
+**Don't answer a question the reader hasn't asked (Energy harvesting, January 2027).** The recycling card
+ended "Lewisham is not among the councils given longer". The card never said that some councils had been
+given longer, so the sentence only made sense to someone who had read the regulations. It was written to
+record a check we had made. The user called it hard to understand without prior knowledge. It now says the
+duty applies to "Lewisham and most other councils". General rule: if a sentence says something is not the
+case, the reader must already know why it might be. Otherwise state the positive fact. Read each sentence
+as someone who has seen only the sentences before it.
+
+**Two policies in one card need one story (Energy harvesting, January 2027).** When the clean power target
+was added at the three-card limit, two plans were put in bullets under "One plan cleans up the national
+supply; the other helps communities generate their own". The user asked what the point of that sentence was and
+called the card forced. Their model ran as a chain: most power comes from the grid, the grid is getting
+cleaner, the lines get congested, so local power helps. General rule: when a card covers more than one
+policy, join them by cause and effect in short paragraphs, each starting from the problem the last one left. Bullets
+are for the parts of one plan. If no such chain exists, drop a policy. Cutting a background point
+is better than cramming it in.
+
+**Research cards: pick the page's biggest open question (Energy harvesting, January 2027).** The card covered Dutch
+home energy, Taipei, Lambeth and community energy. The user repeated that it need not cover every point. It now
+answers one question, what gets people in flats recycling, and its key finding (food waste made up over half of the
+Lambeth rise) explains why the council's plan matters. General rule: write the question the card answers before
+choosing studies, and use it as the title if it helps. A study that doesn't answer it goes.
 
 **Don't label a closing sentence "The takeaway:" (local ecological, November 2026).** The first
 local ecological context cards each ended with a sentence starting "The takeaway:", following the
@@ -2027,6 +2338,95 @@ quality pages; the user asked for it to be removed from air quality. The user al
 local ecological dimensions had no Get Involved cards (air quality had none). General rule: an
 indicator belongs to the one dimension it best explains; and every dimension needs at least one
 verified Get Involved card, found before the page is called done.
+
+**A summary makes sense of the page; it doesn't repeat it (Erosion protection, December 2026).** The user: "This reads
+like a duplicate of what's on the page [rather] than high level sensemaking of key takeaways. Explain why you are doing
+this despite spec". 44% of the summary was word for word from the indicator texts. Why it happened: the rule was already here,
+but every scripted check tested for new facts, and copying is the easiest way to pass that; and when two indicators were
+merged, one sentence was swapped in the summary without rereading the whole. The summary now leads with what the page adds
+up to (soil is lost by washing away or by being built over, and parks prevent both), and `lint_copy.py` measures copying. Two sentences were also
+corrected: "Plants keep it in place, and Ladywell's parks do this best" (parks don't "do" what plants do; say what the parks
+protect) and "leaving riverbanks weaker, so volunteers pull it up" ("reads like an abrupt end"; the action is on its own card).
+
+**Say it plainly and pick the right research (Water, December 2026).** Seven corrections from one review:
+- Bold belongs in indicator texts: "no bolding in top summary but keep the bold in indicator descriptions".
+- Water stress was explained as a share of rainfall. The user: "Isn't the main point that demand will outstrip supply?"
+  It now leads with that and Thames Water's forecast shortfall.
+- "In a severe drought, people could have to collect water from standpipes": "No need to bring in hypothetical?" The 2026
+  drought and hosepipe ban made the point without it.
+- "Sewage ... probably harm them": "don't use uncertain terms like probably". Attribute the finding to its source instead,
+  which stays honest about who judged it.
+- "Upstream, one monitored overflow": "Upstream of what". It now names South Norwood.
+- "It doesn't normally license restaurants and takeaways" left the reader asking who licenses whom. Name the body in each city.
+- The Melbourne card was about rain running off streets. The user: "It feels like in London the main pollution is from sewage
+  not runoff?" The Environment Agency's reasons for the Ravensbourne in Ladywell list sewage and wrong connections, and not
+  road drainage, so the card is now about sewage and water use (Boston and Denmark).
+
+**Get Involved cards can repeat across dimensions (Water provisioning, December 2026).** Sharing river cards out one per
+page left the river page without some of them. The user: "there were lots of get involved card around river previously.
+you can duplicate get [involved] cards across dimensions". General rule: indicators belong to one dimension, but an action
+belongs on every page it helps, in the same words, so an update is one search and replace.
+
+**When two dimensions share a subject, split them by what each lens is for (Water, December 2026).**
+The social water page and the ecological water provisioning page both showed water use and water
+stress, and shared a context card and a Get Involved card. The user asked for the social page to be
+about people's wellbeing and livelihoods (affordability, water quality, leaks, sewer flooding) and
+the ecological page about the river, its catchment and consumption (household use, water stress,
+river status, flood risk, land cover, which was removed later that month at the user's request), with the context and Get Involved cards split the same way.
+General rule: on a social page, choose measures of what people experience; on an ecological page,
+measures of the living system and the pressure on it. Give each its own indicators and cards.
+
+**A label with no trend belongs in the text of the measure it explains (Water provisioning, December
+2026).** "Seriously water stressed" had its own card beside water used per household. The user asked to
+combine them: "there are too many indicators on the page". Household use stayed, as it has a trend, and
+its text now says the area is seriously water-stressed and what that allows. General rule: a one-off
+classification explains why a measure matters, so fold it in and link both sources.
+
+**A cause and its effect can share a section (Water provisioning, December 2026).** Asked to combine
+sewage pollution incidents with river status "if it makes sense": it did, because the Environment Agency
+lists sewage as a probable reason the Ravensbourne falls short of good. Both headline values stay, with
+one chart, one text and both sources. The local figure leads, and the text says the other covers the
+whole company area.
+
+**Don't show the same sign twice (December 2026).** The flood headline read "32% % of properties in areas
+at long-term flood risk". The user: "unnecessarily 2 % signs I have mentioned this before". It had not
+been written down, so it came back. General rule: the value carries the unit; the label beside it doesn't.
+
+**Keep source lines short (December 2026).** The flood map had a five-line licence statement directly
+above a source line naming the same data. The user: "so many data source reference, consolidate or make
+more concise?" The Open Government Licence requires credits but allows a link to a page holding them, so
+they moved to `site/credits.html`. Source lines now give publisher and dataset; table numbers and release
+dates stay in the data files.
+
+**Two measures of one story make one indicator, led by the one with a trend (Water, December
+2026).** The water page had separate cards for households in water poverty (one year of data) and
+customers with a discounted bill (five years). The user said they tell the same story and asked for
+them to be combined, or for only the discounted bill to be kept because it has trend data. The card
+now charts discounted bills, and its text gives the water poverty rate as the need the discount is
+meant to meet, with both sources linked. General rule: when two indicators describe the same
+problem from two sides, make one card. Chart the one with a trend and use the other in the text.
+
+**A measure that is almost fully met is a sentence, not an indicator (Water, December 2026).** The
+water page had an indicator for drinking water tests meeting legal standards (99.97%). The user
+asked for it to go, with one line on the page saying that virtually everyone in the UK has safe
+tap water. The summary now opens with that line. General rule: when nearly everyone already has
+something and it barely changes, say so once in the summary and give the space to measures where
+there is a gap. This is the one exception to the rule that every summary fact must be in an
+indicator text; log its source in `data/VERIFIED_CLAIMS_LOG.md`.
+
+**Explain every sharp change in a trend (Water, December 2026).** The discounted water bill chart
+jumped from 6.8% to 9.1% in one year and the text said only that the share had doubled in four
+years. The user asked why, and asked for sharp changes always to be explained. The text now gives
+the two reasons: a 31% bill rise and the use of councils' data to find people. The same check found
+three more on the water pages: storms in July 2021 (sewage floods), more leak repair teams in
+2019/20 (leakage) and the pandemic (household use). General rule: when a chart jumps, drops or
+spikes, a reader's first question is why, so the indicator text answers it with a sourced reason.
+Check whether it is real first: a change of method, boundary or sample can cause a jump too. Here
+the leakage chart's 2019/20 drop was partly a new way of measuring leaks, so the chart was rebuilt
+from figures the company had republished on the current method. If a
+reason is our own reasoning, word it as such ("help explain"). If no reason can be found, tell the
+user and record it in `source.notes`; never guess. This isn't narrating the chart: name the change
+once and spend the words on the cause. `python3 scripts/find_jumps.py <dimension>` lists them.
 
 **Context cards: priorities and strategies, not how the map or method works (Biodiversity,
 November 2026).** The London Local Nature Recovery Strategy card described the strategy's map

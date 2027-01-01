@@ -17,6 +17,7 @@ The rules most often missed:
 - **Every number or claim must be verified against a primary source you've actually read**, including text you inherited.
 - **One comparison per point**: compare a figure with thresholds *or* with other areas, not both, and never more than two reference points.
 - **The top summary introduces nothing new**: every fact in it must also be in an indicator text.
+- **The top summary makes sense of the page, it doesn't repeat it**: say what the indicators add up to, in new words; reread the whole summary whenever an indicator changes.
 - **Say what a measure means for people's lives**; don't assume the reader knows why nitrogen dioxide or fine particles matter.
 - **Name causes and strategies**; never write that causes are clear or solutions exist without naming them.
 - **Run the `fact-checker` agent** (`.claude/agents/fact-checker.md`) on new or edited copy before considering it done: after showing the drafted wording for review when the user is present, not before. Brief it with just the dimension and which blocks changed; the agent file holds the standard instructions.
@@ -29,6 +30,7 @@ All run from the repo root:
 - `python3 scripts/splice_dimension.py <dimension>` - after editing the builder (social builders in `build_local_social_with_real_data.py`, local ecological builders in `data/pipeline/build_local_ecological.py`), write its output into all three ward JSON files and verify they agree and pass the schema.
 - `python3 scripts/check_word_caps.py [dimension]` - word counts against the caps.
 - `python3 scripts/lint_copy.py [dimension]` - checks copy against the SPEC_RULES rules a script can test (new facts in the summary, too many comparison points, chart narration, banned phrases, unexpanded acronyms, unnamed causes). Older pages carry known warnings; every block you write or edit must pass.
+- `python3 scripts/find_jumps.py [dimension]` - lists sharp year-to-year changes in the charts; each needs a sourced reason in the indicator text.
 - `node scripts/render_check.js [dimension ...] [--shots DIR]` - open each dimension page in a headless browser; reports page errors, chart counts, headline values and any "undefined"/"NaN".
 - `python3 scripts/ods2csv.py file.ods outdir` - convert an ODS spreadsheet to one CSV per sheet (pandas can't read ODS here).
 
@@ -57,5 +59,13 @@ Whenever the user corrects an approach to dimension-page copy or its surrounding
 A subagent started via the `Agent` tool (anything other than a `fork`) does not inherit this conversation's context. Its prompt must **explicitly say** to read `CLAUDE.md` and `SPEC_RULES.md`, comply with the word caps, use the scripts above, and that its copy will be fact-checked (subagents may not have the Agent tool to run the fact-checker themselves; if not, the delegating session runs it after merging). Group delegated work by dimension, and give each parallel subagent its own worktree so their edits to `app.js` and the ward JSON don't collide.
 
 ## Working through Todoist tasks
+
+The user's account-level `do-tasks` skill runs the general routine (`/do-tasks:do-tasks`, or "work through my todoist tasks"). What is specific to this site:
+
+- Do the tasks under the copy quality gate above. A task that corrects something on a page is a correction, so close the loop on it too.
+- Bump the `?v=` number in `site/ward.html` for each script or stylesheet you change; otherwise browsers keep showing the old one.
+- Run `node scripts/render_check.js` on the changed dimensions and look at them at desktop and phone width.
+- If the working branch's pull request has merged, restart the branch from the latest `master` before starting.
+- Check a task off only once the preview serves the new `?v=` number.
 
 The user's preference: after finishing a block of tasks from Todoist (e.g. the "Claude 🦀" project), give them one preview link for the whole block, not one per task. Previews are built only for pull requests: `.github/workflows/pr-preview.yml` publishes `site/` to `https://sarahhsw.github.io/neighbourhood-doughnut/pr-preview/pr-<number>/`. So the preview link needs an open PR from the working branch against `master`. Link to `.../pr-preview/pr-<number>/ward.html` and name the dimension card to click, since dimension pages have no URL of their own. The preview deploys a minute or two after each push; check the PR's preview comment before sharing the link. When reporting back, just say it's done and give the preview link: no summary of changes or process notes unless the user asks.

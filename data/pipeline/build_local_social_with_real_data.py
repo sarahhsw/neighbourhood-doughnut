@@ -266,33 +266,81 @@ def build_food_dimensions():
         ]
     )
 
-    obesity = create_descriptive_dimension(
+    obesity_reception = create_descriptive_dimension(
         ward=LADYWELL_WARD_NAME,
         ward_code=LADYWELL_WARD_CODE,
         lens=Lens.LOCAL_SOCIAL,
         dimension_name="food",
-        indicator="% of children in reception and year 6 with obesity",
-        snapshot=Snapshot(value=17.28, unit="%", year="2024/25"),
+        indicator="% of children with obesity (Reception)",
+        snapshot=Snapshot(value=11.67, unit="%", year="2025/26"),
         source=Source(
             name="NHS Digital National Child Measurement Programme (NCMP) via OHID Fingertips",
             url="https://fingertips.phe.org.uk/profile/national-child-measurement-programme",
-            accessed="2026-07-15",
-            notes="Combined average of Reception obesity (10.02%, including severe obesity) and Year 6 obesity (24.54%) for Lewisham, 2024/25 - the most recently published NCMP round (provisional/'cannot be calculated' trend flag). London averages for the same year: Reception 9.62%, Year 6 22.61% (combined 16.12%). Lewisham's Year 6 rate has consistently run above the London average every year since 2006/07; Reception has been closer to or below it. Note this is 'obesity' specifically (BMI ≥95th centile) - Lewisham's own Whole Systems Approach to Obesity report (Feb 2026) instead cites a broader 'excess weight' (overweight+obesity) figure of 21.8% (Reception) / 39% (Year 6) for the same year, which is a different, less strict threshold."
+            accessed="2026-12-29",
+            notes="Reception-age (4-5 years) obesity prevalence (including severe obesity, BMI ≥95th centile), Lewisham, via Fingertips indicator 90319. 2025/26: 11.67% (95% CI 10.5-12.9, about 2,700 children measured), against 10.02% in 2024/25; London 10.19% (from 9.76%), England 10.73% (from 10.49%). Lewisham's Reception rate has mostly tracked close to the London average, unlike Year 6. 2020/21 not published by NHS Digital for data quality reasons (pandemic disruption to measurement). No published reason was found for Lewisham's year-to-year swings."
         ),
         geography=GeographyLevel.BOROUGH_INHERITED,
         confidence=Confidence.HIGH,
         target_text="No official GLA or UK Government target established for this indicator. National ambition (NHS 10 Year Health Plan, 2025) is to raise 'the healthiest generation of children'. Separately, the 2018 Childhood Obesity Plan set a national ambition to halve childhood obesity by 2030 - Lewisham's own Whole Systems Approach to Obesity programme states it 'works toward the government's ambition', rather than setting its own distinct local target.",
         trend=[
-            {"period": "2006/07", "value": 20.22}, {"period": "2007/08", "value": 18.25},
-            {"period": "2008/09", "value": 17.78}, {"period": "2009/10", "value": 19.34},
-            {"period": "2010/11", "value": 17.84}, {"period": "2011/12", "value": 18.11},
-            {"period": "2012/13", "value": 17.25}, {"period": "2013/14", "value": 17.90},
-            {"period": "2014/15", "value": 18.01}, {"period": "2015/16", "value": 17.30},
-            {"period": "2016/17", "value": 16.90}, {"period": "2017/18", "value": 16.05},
-            {"period": "2018/19", "value": 16.50}, {"period": "2019/20", "value": 17.11,
-             "note": "2020/21 excluded - not published by NHS Digital for data quality reasons (pandemic disruption to measurement)"},
-            {"period": "2021/22", "value": 18.61}, {"period": "2022/23", "value": 17.75},
-            {"period": "2023/24", "value": 17.35}, {"period": "2024/25", "value": 17.28},
+            {"period": "2006/07", "value": 13.16},
+            {"period": "2007/08", "value": 11.11},
+            {"period": "2008/09", "value": 12.42},
+            {"period": "2009/10", "value": 13.93},
+            {"period": "2010/11", "value": 11.21},
+            {"period": "2011/12", "value": 11.16},
+            {"period": "2012/13", "value": 10.99},
+            {"period": "2013/14", "value": 10.89},
+            {"period": "2014/15", "value": 11.2},
+            {"period": "2015/16", "value": 10.14},
+            {"period": "2016/17", "value": 10.01},
+            {"period": "2017/18", "value": 8.14},
+            {"period": "2018/19", "value": 9.88},
+            {"period": "2019/20", "value": 10.02, "note": "2020/21 excluded - not published by NHS Digital for data quality reasons (pandemic disruption to measurement)"},
+            {"period": "2021/22", "value": 11.3},
+            {"period": "2022/23", "value": 9.03},
+            {"period": "2023/24", "value": 9.9},
+            {"period": "2024/25", "value": 10.02},
+            {"period": "2025/26", "value": 11.67},
+        ]
+    )
+
+    obesity_year_6 = create_descriptive_dimension(
+        ward=LADYWELL_WARD_NAME,
+        ward_code=LADYWELL_WARD_CODE,
+        lens=Lens.LOCAL_SOCIAL,
+        dimension_name="food",
+        indicator="% of children with obesity (Year 6)",
+        snapshot=Snapshot(value=25.59, unit="%", year="2025/26"),
+        source=Source(
+            name="NHS Digital National Child Measurement Programme (NCMP) via OHID Fingertips",
+            url="https://fingertips.phe.org.uk/profile/national-child-measurement-programme",
+            accessed="2026-12-29",
+            notes="Year 6 (10-11 years) obesity prevalence (including severe obesity, BMI ≥95th centile), Lewisham, via Fingertips indicator 90323. 2025/26: 25.59% (95% CI 24.1-27.2, about 2,950 children measured), against 24.54% in 2024/25; London 23.75% (from 23.24%), England 22.81% (from 22.25%). Lewisham's Year 6 rate has run above the London average in every year on record except 2018/19. 2020/21 not published by NHS Digital for data quality reasons (pandemic disruption to measurement)."
+        ),
+        geography=GeographyLevel.BOROUGH_INHERITED,
+        confidence=Confidence.HIGH,
+        target_text="No official GLA or UK Government target established for this indicator. National ambition (NHS 10 Year Health Plan, 2025) is to raise 'the healthiest generation of children'. Separately, the 2018 Childhood Obesity Plan set a national ambition to halve childhood obesity by 2030 - Lewisham's own Whole Systems Approach to Obesity programme states it 'works toward the government's ambition', rather than setting its own distinct local target.",
+        trend=[
+            {"period": "2006/07", "value": 27.27},
+            {"period": "2007/08", "value": 25.39},
+            {"period": "2008/09", "value": 23.15},
+            {"period": "2009/10", "value": 24.75},
+            {"period": "2010/11", "value": 24.46},
+            {"period": "2011/12", "value": 25.05},
+            {"period": "2012/13", "value": 23.51},
+            {"period": "2013/14", "value": 24.91},
+            {"period": "2014/15", "value": 24.83},
+            {"period": "2015/16", "value": 24.46},
+            {"period": "2016/17", "value": 23.78},
+            {"period": "2017/18", "value": 23.95},
+            {"period": "2018/19", "value": 23.12},
+            {"period": "2019/20", "value": 24.2, "note": "2020/21 excluded - not published by NHS Digital for data quality reasons (pandemic disruption to measurement)"},
+            {"period": "2021/22", "value": 25.91},
+            {"period": "2022/23", "value": 26.47},
+            {"period": "2023/24", "value": 24.8},
+            {"period": "2024/25", "value": 24.54},
+            {"period": "2025/26", "value": 25.59},
         ]
     )
 
@@ -350,7 +398,7 @@ def build_food_dimensions():
         ]
     )
 
-    return [food_insecurity, obesity, dental_decay, diabetes]
+    return [food_insecurity, obesity_reception, obesity_year_6, dental_decay, diabetes]
 
 def build_education():
     """
@@ -400,7 +448,7 @@ def build_education():
                 "2025/26 (provisional): 1,557 of 2,378 pupils, 65.5%; London 70.9%; Inner London 69.7%; England 64.8%. "
                 "Lewisham 2018/19 58.1, 2022/23 61.0, 2023/24 65.0, 2024/25 63.1 (final). Earlier page figures of "
                 "59% (2019) and 66% (2023/24) were the council's rounded Standards Report figures; DfE's are used now. "
-                "2019/20 (66.6) and 2020/21 (67.5) used centre- and teacher-assessed grades and 2021/22 (66.6) was a "
+                "No published reason was found for the rise from 61.0 to 65.0 in 2023/24, so the text gives none. 2019/20 (66.6) and 2020/21 (67.5) used centre- and teacher-assessed grades and 2021/22 (66.6) was a "
                 "transition year, so they are excluded from the chart. Grade-5 'strong pass' 2025/26: Lewisham 47.9%. "
                 "Disadvantage (EES data set National characteristics summary data, 19e39901-560d-f972-b6f3-dd085539c095, "
                 "2025/26): disadvantaged pupils 38.5% of Lewisham's cohort v 36.2% London; grade 4+ English and maths: "
@@ -550,14 +598,14 @@ def build_income():
             has_official_target=True
         ),
         indicator="Overall poverty rate (after housing costs)",
-        threshold=Threshold(value=26.0, unit="%", description="London average poverty rate"),
-        snapshot=Snapshot(value=28.0, unit="%", year="2023/24", date="Five-year pooled estimate, 2018/19-2023/24 (excluding 2020/21)"),
+        threshold=Threshold(value=25.0, unit="%", description="London average poverty rate, 2024/25"),
+        snapshot=Snapshot(value=27.0, unit="%", year="2024/25", date="Four-year pooled estimate, 2021/22-2024/25"),
         status=Status.SHORTFALL,
         source=Source(
             name="Trust for London - Poverty rates by London borough",
             url="https://trustforlondon.org.uk/data/poverty-borough/",
-            accessed="2026-11-01",
-            notes="Share of people in households below 60% of median income after housing costs (AHC). Each point is a five-year pooled estimate from DWP's Households Below Average Income survey data, labelled by its final year (2020/21 excluded from pooled windows that span it, because of pandemic sample bias). Lewisham 2023/24: 28% (95% CI 22.1%-33.1%), London 26%, England 21%; Trust for London's own test finds Lewisham NOT significantly different from London (p=0.48) but significantly above England. Around two-thirds (66%) of people in poverty in Lewisham live in working families (same file, 'Proportion of people in poverty in working families'). Trend from earlier editions of the same chart, still live as CSVs: dataset 638 (2015/16-2019/20: Lewisham 35%, CI 26.3%-44.4%; no London figure in that file), 926 (2021/22: Lewisham 32%, London 27%), 1171 (2022/23: Lewisham 29%, London 26%), 1354 (2023/24). Windows overlap by four of five years, so the series is a rolling average, not independent annual readings. Trust for London's next borough update (2024/25) was due June 2026 but was not yet published when checked on 2026-11-01. IMD 2025 context used in the page text (IoD2025 File 7, LSOA21 codes from ONS LSOA21-to-ward 2024 best-fit lookup): Ladywell's 7 LSOAs are E01003273/74/75/76/78/79/91; E01003291 (Lewisham 041D) is IMD decile 2 and income and employment decile 1; the other six are IMD deciles 3-6. Lewisham is 46th most deprived of 296 local authorities on IMD 2025 rank of average rank (File 10)."
+            accessed="2026-12-29",
+            notes="2024/25: Lewisham 27%, London 25%, England 19%, from the published chart's own data (trustforlondon.org.uk/data/dataset/1647/settings/; the CSV download returned a server error on 29 December 2026, so no confidence interval could be read). Trust for London classes Lewisham as not significantly different from London but significantly different from England. It pools four years (2021/22-2024/25), all using benefit records linked by the government since the March 2026 release, which DWP calls a structural break, so its point is not joined to the earlier line. The working-families share is from the 2023/24 edition. Earlier editions: share of people in households below 60% of median income after housing costs (AHC). Each point is a five-year pooled estimate from DWP's Households Below Average Income survey data, labelled by its final year (2020/21 excluded from pooled windows that span it, because of pandemic sample bias). Lewisham 2023/24: 28% (95% CI 22.1%-33.1%), London 26%, England 21%; Trust for London's own test finds Lewisham NOT significantly different from London (p=0.48) but significantly above England. Around two-thirds (66%) of people in poverty in Lewisham live in working families (same file, 'Proportion of people in poverty in working families'). Trend from earlier editions of the same chart, still live as CSVs: dataset 638 (2015/16-2019/20: Lewisham 35%, CI 26.3%-44.4%; no London figure in that file), 926 (2021/22: Lewisham 32%, London 27%), 1171 (2022/23: Lewisham 29%, London 26%), 1354 (2023/24). Windows overlap by four of five years, so the series is a rolling average, not independent annual readings. IMD 2025 context used in the page text (IoD2025 File 7, LSOA21 codes from ONS LSOA21-to-ward 2024 best-fit lookup): Ladywell's 7 LSOAs are E01003273/74/75/76/78/79/91; E01003291 (Lewisham 041D) is IMD decile 2 and income and employment decile 1; the other six are IMD deciles 3-6. Lewisham is 46th most deprived of 296 local authorities on IMD 2025 rank of average rank (File 10)."
         ),
         geography=GeographyLevel.BOROUGH_INHERITED,
         confidence=Confidence.MEDIUM,
@@ -566,9 +614,11 @@ def build_income():
             {"period": "2021/22", "value": 32.0, "series": "Lewisham"},
             {"period": "2022/23", "value": 29.0, "series": "Lewisham"},
             {"period": "2023/24", "value": 28.0, "series": "Lewisham"},
+            {"period": "2024/25", "value": 27.0, "series": "Lewisham", "break": True},
             {"period": "2021/22", "value": 27.0, "series": "London"},
             {"period": "2022/23", "value": 26.0, "series": "London"},
             {"period": "2023/24", "value": 26.0, "series": "London"},
+            {"period": "2024/25", "value": 25.0, "series": "London", "break": True},
         ]
     )
 
@@ -605,9 +655,9 @@ def build_income():
     cc_lewisham = [2.5, 2.5, 2.6, 3.7, 9.3, 7.6, 5.7, 5.9, 6.9, 7.0, 6.8]
     cc_london = [1.9, 2.0, 2.2, 2.8, 7.8, 6.4, 4.6, 4.8, 5.6, 5.6, 5.6]
 
-    oow_years = ["Nov 2019", "Nov 2020", "Nov 2023", "Nov 2024", "Nov 2025"]
-    oow_lewisham = [10.5, 16.8, 15.4, 17.3, 17.7]
-    oow_london = [8.7, 14.5, 13.0, 14.6, 15.2]
+    oow_years = ["Nov 2019", "Nov 2020", "Nov 2023", "Nov 2024", "Nov 2025", "Mar 2026"]
+    oow_lewisham = [10.5, 16.8, 15.4, 17.3, 17.7, 18.0]
+    oow_london = [8.7, 14.5, 13.0, 14.6, 15.2, 15.4]
     out_of_work_benefits = create_targeted_dimension(
         ward=LADYWELL_WARD_NAME,
         ward_code=LADYWELL_WARD_CODE,
@@ -619,14 +669,14 @@ def build_income():
             has_official_target=True
         ),
         indicator="% on out-of-work benefits",
-        threshold=Threshold(value=15.2, unit="%", description="London average, November 2025"),
-        snapshot=Snapshot(value=17.7, unit="%", year="Nov 2025"),
+        threshold=Threshold(value=15.4, unit="%", description="London average, March 2026"),
+        snapshot=Snapshot(value=18.0, unit="%", year="Mar 2026"),
         status=Status.SHORTFALL,
         source=Source(
             name="Trust for London - People on out-of-work benefits, by London borough",
             url="https://trustforlondon.org.uk/data/out-work-benefits-borough/",
-            accessed="2026-11-01",
-            notes="% of residents aged 16-64 on out-of-work benefits: Incapacity Benefit (INCAP), Income Support, Jobseeker's Allowance, Pension Credit, out-of-work Universal Credit, and combinations (Trust for London chart note; underlying DWP Benefit Combinations via Stat-Xplore and ONS mid-year population estimates). November snapshots, each from the latest edition publishing that year: dataset 1357 (Nov 2019: Lewisham 10.5%, London 8.7%; Nov 2023: 15.4%, 13.0%) and dataset 1614 (Nov 2020: 16.8%, 14.5%; Nov 2024: 17.3%, 14.6%; Nov 2025: 17.7%, 15.2%). No Nov 2021/2022 % is published. Lewisham Nov 2025: 38,193 recipients, of which out-of-work UC 16.1% of working-age residents. 8th highest of 33 London areas (incl. City of London) in Nov 2025; Enfield highest 21.4%, Richmond lowest 8.0% (excl. City). The previous snapshot was labelled '2023' but 17.7%/15.2% is the November 2025 pair. For comparison, the Nomis claimant count (NM_162_1) for Lewisham in November 2025 was 14,545 - about two in five of the out-of-work total. The claimant count was shown as its own indicator until November 2026, when it was folded into this text at the user's request; Ladywell's ward rate was 6.5% in September 2026 (710 claimants), against Lewisham 6.8% and London 5.6%. Who isn't required to look for work on Universal Credit: Welfare Reform Act 2012 s19(2) (no work-related requirements for claimants with limited capability for work and work-related activity, or with regular and substantial caring responsibilities for a severely disabled person); gov.uk 'Universal Credit and your claimant commitment' (requirements removed if assessed as LCWRA, or caring at least 35 hours a week for someone getting a qualifying disability benefit)."
+            accessed="2026-12-29",
+            notes="March 2026: Lewisham 18.0%, seventh highest of 33, London 15.4%, from the published chart's own data (trustforlondon.org.uk/data/dataset/1648/settings/; the CSV download returned a server error on 29 December 2026). It uses mid-2025 population estimates; the same edition gives Lewisham 17.4% for February 2025. Claimant count: Lewisham 14,635 (6.8%) in March 2026; November 2026 Ladywell 690 (6.3%), Lewisham 6.6% (Nomis NM_162_1). Earlier points: % of residents aged 16-64 on out-of-work benefits: Incapacity Benefit (INCAP), Income Support, Jobseeker's Allowance, Pension Credit, out-of-work Universal Credit, and combinations (Trust for London chart note; underlying DWP Benefit Combinations via Stat-Xplore and ONS mid-year population estimates). November snapshots, each from the latest edition publishing that year: dataset 1357 (Nov 2019: Lewisham 10.5%, London 8.7%; Nov 2023: 15.4%, 13.0%) and dataset 1614 (Nov 2020: 16.8%, 14.5%; Nov 2024: 17.3%, 14.6%; Nov 2025: 17.7%, 15.2%). No Nov 2021/2022 % is published. Lewisham Nov 2025: 38,193 recipients, of which out-of-work UC 16.1% of working-age residents. 8th highest of 33 London areas (incl. City of London) in Nov 2025; Enfield highest 21.4%, Richmond lowest 8.0% (excl. City). The previous snapshot was labelled '2023' but 17.7%/15.2% is the November 2025 pair. For comparison, the Nomis claimant count (NM_162_1) for Lewisham in November 2025 was 14,545 - about two in five of the out-of-work total. The claimant count was shown as its own indicator until November 2026, when it was folded into this text at the user's request; Ladywell's ward rate was 6.5% in September 2026 (710 claimants), against Lewisham 6.8% and London 5.6%. Who isn't required to look for work on Universal Credit: Welfare Reform Act 2012 s19(2) (no work-related requirements for claimants with limited capability for work and work-related activity, or with regular and substantial caring responsibilities for a severely disabled person); gov.uk 'Universal Credit and your claimant commitment' (requirements removed if assessed as LCWRA, or caring at least 35 hours a week for someone getting a qualifying disability benefit)."
         ),
         geography=GeographyLevel.BOROUGH_INHERITED,
         confidence=Confidence.HIGH,
@@ -843,62 +893,36 @@ def build_equality():
 # Keep existing dimensions from build_local_social_full.py for dimensions without new data
 def build_water_dimensions():
     """
-    Water dimension - 3 indicators matching data/lookups/dimension_data_sources.json
-    ("water_and_sanitation"). No ward- or borough-specific water data is published (water
-    is supplied and regulated at the water-company level, not by the council), so all
-    three indicators use the best available company/national-level figures - see source
-    notes for exactly what's inherited from where.
-    Kept in sync by hand with site/data/wards/ladywell.json - if you change one, change both.
+    Water dimension (social) - 3 indicators about what water means for people: whether they can
+    afford it, and whether the pipes and sewers work. Drinking water quality is one line in the page
+    summary, not an indicator, because almost every test passes (sources in VERIFIED_CLAIMS_LOG.md). River and
+    catchment measures (household use, river health, sewage pollution, flood risk) are on
+    the ecological page, build_water_provisioning() in build_local_ecological.py.
+    No ward or borough figures are published for any of these, so all use Thames Water's area.
     """
-    per_capita_consumption = create_targeted_dimension(
+    social_tariff = create_descriptive_dimension(
         ward=LADYWELL_WARD_NAME,
         ward_code=LADYWELL_WARD_CODE,
         lens=Lens.LOCAL_SOCIAL,
         dimension_name="water",
-        target=Target(
-            text="Reduce Thames Water's average per capita water use to 110 litres/person/day by 2050, matching the Environment Act 2021 national statutory target (122 litres/person/day by March 2038 from the 2019/20 baseline).",
-            source_body="Defra / Environment Act 2021 target framework; Thames Water's government-approved WRMP24 (October 2024)",
-            has_official_target=True
-        ),
-        indicator="Per capita water consumption (litres/day)",
-        threshold=Threshold(value=122.0, unit="litres/person/day", description="Environment Act 2021 target: 122 l/p/d by March 2038 (from a 2019/20 baseline); 110 l/p/d by 2050, which Thames Water's approved WRMP24 commits to matching."),
-        snapshot=Snapshot(value=139.01, unit="litres/person/day", year="2025/26"),
-        status=Status.SHORTFALL,
+        indicator="% of customers with a discounted water bill",
+        snapshot=Snapshot(value=9.1, unit="%", year="2025/26"),
         source=Source(
-            name="Environment Agency / Defra - Water resources 2025 to 2026: analysis of the water industry's annual water resources performance",
-            url="https://www.gov.uk/government/publications/water-resources-2025-2026-analysis-of-the-water-industrys-annual-water-resources-performance/water-resources-2025-to-2026-analysis-of-the-water-industrys-annual-water-resources-performance",
-            accessed="2026-10-31",
-            notes="Replaces the previous England-wide snapshot with Thames Water's own company-level per capita consumption (PCC), more granular and more relevant to Ladywell (entirely within Thames Water's supply area) than the national average - the earlier session's note that company-level data 'could not be downloaded... blocked by this environment's network egress policy' did not hold on retry; both data.gov.uk and the EA's gov.uk report pages were directly fetchable. 2025/26 figure (139.01 l/p/d) taken directly from the EA's published report tables - the England-wide average for the same year is 136.87 l/p/d, slightly lower, confirming Thames Water's own PCC genuinely runs a little above the national figure (correcting an earlier version of this indicator that implied otherwise by substituting the national figure for Lewisham's actual supplier). Earlier years (2019/20-2024/25) are Thames Water's own 'Average household - pcc' figures from the same WRMP Annual Review Data workbook used for the leakage indicator below (data.gov.uk dataset 87b59684-3da3-45cf-8881-e4727cfd1415, file 'Annual Review Historic Data- For publication 17112025.xlsx', one tab per year). The 2024/25 figure from that workbook (137.69) matches the EA's separately-published 2024/25 report (137.70) almost exactly, cross-confirming both sources. The 2025/26 figure isn't yet in that workbook (published before that year's data existed), so it's taken from the EA's standalone 2025/26 report instead.",
+            name="Consumer Council for Water - Water Mark data appendices 2025-26 (social tariffs)",
+            url="https://www.ccw.org.uk/app/uploads/2026/11/Water-Mark-Data-Appendices-2025-26.xlsx",
+            accessed="2026-12-29",
+            notes="Appendix 2b, social tariffs per 10,000 connections, divided by 100: Thames 454.2, 516.7, 599.3, 680.4, 907.0; industry 2025/26 730.0. Appendix 2a: 562,967 Thames connections in 2025/26 (Thames Water's annual results say 563,085 households on WaterHelp). Appendix 2d: average reduction £270.41. Counts customers helped during the year; Thames Water's Annual Performance Report table 2N, on Ofwat's definition, shows fewer (485,955). WaterHelp threshold (bill above 5% of net income) and automatic enrolment in 17 boroughs including Lewisham: Thames Water, 30 September 2025. The scheme targets households in arrears. Causes of the 2025/26 rise: Thames Water (March 2026) credits targeting, work with third parties and data, including automatic sign-up, which alone was expected to reach only about 33,000 households against a rise of about 154,000; the 31% bill rise is our reasoning from the 5% of net income test. Its 2025-30 plan also proposed widening eligibility from low income to that test; no source found says when that took effect. Water poverty is folded into this indicator's text because both describe affordability and only this one has a trend. Source: Consumer Council for Water / University of York, Analysis of water poverty 2024/25 (27 July 2026), table 1: Thames Water 10.5% (95% confidence interval 8.2% to 13.0%), England and Wales 6.8%, share of households spending more than 5% of equivalised income after housing costs. First edition by water company, updated yearly; earlier York estimates use other areas and methods, so they are not a trend. Bill rise of 31% in April 2025: GLA Economics, London's Economy Today, July 2026.",
         ),
         geography=GeographyLevel.WATER_COMPANY,
         confidence=Confidence.HIGH,
+        target_text="No official target for the share of customers on a social tariff.",
         trend=[
-            {"period": "2019/20", "value": 145.0, "note": "Environment Act 2021 baseline year (national baseline is 140 l/p/d; Thames Water's own 2019/20 figure was higher, at 145)"},
-            {"period": "2020/21", "value": 152.0},
-            {"period": "2021/22", "value": 145.0},
-            {"period": "2022/23", "value": 140.0},
-            {"period": "2023/24", "value": 138.0},
-            {"period": "2024/25", "value": 137.7},
-            {"period": "2025/26", "value": 139.01},
+            {"period": "2021/22", "value": 4.5},
+            {"period": "2022/23", "value": 5.2},
+            {"period": "2023/24", "value": 6.0},
+            {"period": "2024/25", "value": 6.8},
+            {"period": "2025/26", "value": 9.1},
         ]
-    )
-
-    water_stress = create_descriptive_dimension(
-        ward=LADYWELL_WARD_NAME,
-        ward_code=LADYWELL_WARD_CODE,
-        lens=Lens.LOCAL_SOCIAL,
-        dimension_name="water",
-        indicator="Areas of water stress",
-        snapshot=Snapshot(value="Seriously water stressed", unit=None, year=2021, date="1 July 2021"),
-        source=Source(
-            name="Environment Agency / Defra - Water stressed areas: 2021 classification",
-            url="https://www.gov.uk/government/publications/water-stressed-areas-2021-classification",
-            accessed="2026-07-15",
-            notes="Thames Water - which supplies Lewisham - was classified as an area of 'serious' water stress in both the original 2013 determination and the 2021 update; the classification has not changed between rounds, so no numeric trend applies here (this is a one-off regulatory determination, not an annual measurement). In 2021 several other companies (e.g. Severn Trent, Wessex Water, South Staffordshire) moved from 'not serious' to 'serious' for the first time, widening the list, but Thames Water's own status was unchanged. The determination is used to decide which water companies can introduce compulsory water metering for all customers."
-        ),
-        geography=GeographyLevel.WATER_COMPANY,
-        confidence=Confidence.HIGH,
-        target_text="No official GLA or UK Government target established for this indicator - this is a regulatory classification, not a target."
     )
 
     leakage = create_targeted_dimension(
@@ -907,47 +931,61 @@ def build_water_dimensions():
         lens=Lens.LOCAL_SOCIAL,
         dimension_name="water",
         target=Target(
-            text="Halve total leakage (by volume, Ml/d) from 2017/18 levels by 2050 - a public commitment made by English and Welsh water companies in 2018, incorporated into the Environment Agency's National Framework for Water Resources (March 2020), the same long-term framework behind the per capita consumption target above.",
+            text="Halve total leakage (by volume, Ml/d) from 2017/18 levels by 2050 - a public commitment made by English and Welsh water companies in 2018, incorporated into the Environment Agency's National Framework for Water Resources (March 2020).",
             source_body="Water UK industry commitment / Environment Agency National Framework for Water Resources",
             has_official_target=True
         ),
         indicator="Water leakage (% of total supply)",
         threshold=Threshold(value=None, unit=None, description="The 2050 commitment is a volume reduction (halve total leakage in Ml/d from a 2017/18 baseline), not a percentage-of-supply figure, so no single numeric threshold translates directly onto this chart."),
-        snapshot=Snapshot(value=22.5, unit="% of total supply", year="2024/25"),
+        snapshot=Snapshot(value=22.4, unit="% of total supply", year="2025/26"),
         status=Status.SHORTFALL,
         source=Source(
-            name="Environment Agency - Water Resources Management Plan (WRMP) Annual Review Data",
+            name="Environment Agency - Water Resources Management Plan (WRMP) Annual Review Data, with 2017/18 to 2019/20 leakage from Thames Water's Annual Performance Report 2025/26",
             url="https://www.data.gov.uk/dataset/87b59684-3da3-45cf-8881-e4727cfd1415/wrmp-annual-review-data",
-            accessed="2026-10-31",
-            notes="Calculated from the Annual Review Data workbook (file 'Annual Review Historic Data- For publication 17112025.xlsx', one tab per reporting year, downloaded directly from the Environment Agency's file host linked from this data.gov.uk dataset page): Thames Water's 'Total leakage (Ml/d)' divided by its 'Distribution input (Ml/d)' (the water put into its network), x100, for each year 2005/06-2024/25 - the standard industry 'leakage as % of distribution input' measure, not a column the source publishes directly as a percentage. The 2024/25 tab publishes two variants, 'OT' (actual outturn) and 'OTDYAA' (dry-year-annual-average-adjusted forecast); 'OT' is used here to stay methodologically consistent with every earlier year, which are all reported as actual outturns rather than weather-normalised estimates.",
+            accessed="2026-12-29",
+            notes="Calculated from the Annual Review Data workbook (file 'Annual Review Historic Data- For publication 03122026.xlsx', one tab per reporting year, downloaded directly from the Environment Agency's file host linked from this data.gov.uk dataset page): Thames Water's 'Total leakage (Ml/d)' divided by its 'Distribution input (Ml/d)' (the water put into its network), x100 - the standard industry 'leakage as % of distribution input' measure, not a column the source publishes directly as a percentage. The 2024/25 tab publishes two variants, 'OT' (actual outturn) and 'OTDYAA' (dry-year-annual-average-adjusted forecast); 'OT' is used here to stay methodologically consistent with every earlier year, which are all reported as actual outturns rather than weather-normalised estimates. 2025/26: 576.36 / 2,568.48 = 22.44%, matching the 22.4% (highest of any company) and about 137 litres per property a day in the Environment Agency's Water resources 2025 to 2026 report. Volume since the 2017/18 baseline: 698.3 to 573.7 Ml/d, down 17.8%, from table 3D of Thames Water's Annual Performance Report (the Environment Agency workbook has 685.38 for 2017/18). Method change: figures from before 2020/21 used an older way of measuring leakage (Consumer Council for Water, Water Mark appendix 6), and the workbook still holds them. The chart therefore starts at 2017/18, using the volumes Thames Water republished on the current method (698.3, 692.8 and 627.6 Ml/d, table 3D) divided by the workbook's distribution input (2,680.9, 2,696.6, 2,602.1), and the workbook for 2020/21 onwards. The old figures had shown 22.6% in 2019/20, which overstated that year's fall. Causes: 2019/20 repair teams and sensors, Annual Report 2019/20 pages 34-35 (it also credits a very mild winter); 2022/23 drought and freeze, Annual Performance Report 2022/23. The 2023/24 fall followed a recovery plan with more repair teams described in that report, but no source read credits the plan for it, so the text doesn't give a cause. Cause: Thames Water Annual Performance Report 2025/26 (40% of assets over 100 years old).",
         ),
         geography=GeographyLevel.WATER_COMPANY,
         confidence=Confidence.HIGH,
         trend=[
-            {"period": "2005/06", "value": 30.9},
-            {"period": "2006/07", "value": 30.1},
-            {"period": "2007/08", "value": 27.9},
-            {"period": "2008/09", "value": 27.3},
-            {"period": "2009/10", "value": 26.2},
-            {"period": "2010/11", "value": 25.8},
-            {"period": "2011/12", "value": 25.1},
-            {"period": "2012/13", "value": 25.7},
-            {"period": "2013/14", "value": 25.2},
-            {"period": "2014/15", "value": 25.6},
-            {"period": "2015/16", "value": 24.9},
-            {"period": "2016/17", "value": 25.3},
-            {"period": "2017/18", "value": 25.6, "note": "2017/18 - baseline year for the industry's 50%-by-2050 leakage reduction commitment"},
-            {"period": "2018/19", "value": 25.3},
-            {"period": "2019/20", "value": 22.6},
+            {"period": "2017/18", "value": 26.0, "note": "2017/18 - baseline year for the industry's 50%-by-2050 leakage reduction commitment"},
+            {"period": "2018/19", "value": 25.7},
+            {"period": "2019/20", "value": 24.1},
             {"period": "2020/21", "value": 22.8},
             {"period": "2021/22", "value": 23.4},
             {"period": "2022/23", "value": 24.2},
             {"period": "2023/24", "value": 22.7},
             {"period": "2024/25", "value": 22.5},
+            {"period": "2025/26", "value": 22.4},
         ]
     )
 
-    return [per_capita_consumption, water_stress, leakage]
+    sewer_flooding = create_descriptive_dimension(
+        ward=LADYWELL_WARD_NAME,
+        ward_code=LADYWELL_WARD_CODE,
+        lens=Lens.LOCAL_SOCIAL,
+        dimension_name="water",
+        indicator="Sewage floods inside buildings, Thames Water area",
+        snapshot=Snapshot(value=894, unit=None, year="2025/26"),
+        source=Source(
+            name="Consumer Council for Water - Water Mark data appendices 2025-26 (internal and external flooding)",
+            url="https://www.ccw.org.uk/app/uploads/2026/11/Water-Mark-Data-Appendices-2025-26.xlsx",
+            accessed="2026-12-29",
+            notes="Appendix 5a. Causes, target and definition: Thames Water Annual Performance Report 2025/26, table 3C and page 21: 894 incidents, 1.43 per 10,000 sewer connections against an Ofwat target of 1.54; 800 caused by blockages, 45 by overloaded sewers, 26 by equipment failure, 14 by collapses, 9 other. A property flooded twice counts twice. External floods, appendix 5b: 17,570, 11,305, 13,267, 12,461, 11,083 (down 11.1% in the last year); 10,439 of the 11,083 caused by blockages (table 3C). They are given in the text, not charted, because their scale would flatten the internal line. A property flooded inside and out in one event counts only as internal (Annual Performance Report, notes to the internal and external sewer flooding pages). Includes severe weather. Covers all of Thames Water's sewerage area, not only London. Thames Water records incidents by postcode area (Lewisham Local Plan, para 11.63) but no current open figures for Lewisham were found.",
+        ),
+        geography=GeographyLevel.WATER_COMPANY,
+        confidence=Confidence.HIGH,
+        target_text="Ofwat's 2025/26 target for Thames Water was 1.54 incidents per 10,000 sewer connections; it recorded 1.43.",
+        trend=[
+            {"period": "2021/22", "value": 2103},
+            {"period": "2022/23", "value": 1170},
+            {"period": "2023/24", "value": 1161},
+            {"period": "2024/25", "value": 1137},
+            {"period": "2025/26", "value": 894},
+        ]
+    )
+
+    return [social_tariff, leakage, sewer_flooding]
 
 def build_connectivity():
     """
@@ -1631,7 +1669,7 @@ def build_political_voice():
                 "signing a paper or e-petition, or attending a public meeting, rally, demonstration or protest, in person "
                 "or online; voting is excluded. Earlier Lewisham estimates from the CLS local-authority boost (CLS 2024/25 "
                 "Table X1c, Note 20): 44.2% in 2023/24 (95% CI 39.4-49.1%) and 44.0% in 2024/25 (95% CI 39.3-48.9%). The "
-                "survey's own test marks both year-on-year moves as 'No Change'. Lewisham ranks 7th highest of 295 local "
+                "survey's own test marks both year-on-year moves as 'No Change'. England's higher 2019/20 and 2020/21 figures are confirmed by the survey reports, which give no reason, so the text gives none. Lewisham ranks 7th highest of 295 local "
                 "authorities with a 2025/26 estimate (point estimates; Brighton and Hove highest at 54.4%) and 4th of 33 "
                 "London boroughs - confidence intervals overlap with many neighbours, so the exact rank is imprecise. "
                 "London (ITL1): 38.3% (2023/24), 37.4% (2024/25), 41.3% (2025/26) (CLS Table X1b, CES Table A2). England "
@@ -1682,7 +1720,7 @@ def build_political_voice():
                 "influencing local decisions Table B3, LAD25 E09000023), shown rounded to 32%. Earlier Lewisham estimates "
                 "from the CLS local-authority boost (CLS 2024/25 Table B5c, Note 20): 31.0% in 2023/24 (95% CI 26.7-35.7%) "
                 "and 28.7% in 2024/25 (95% CI 24.6-33.3%). The survey's own test marks both year-on-year moves as 'No "
-                "Change'. Lewisham's lower confidence bound sits above England's figure in all three years. London (ITL1): "
+                "Change'. England's 2023/24 dip (27% to 23%) is confirmed by the survey report, which gives no reason. Lewisham's lower confidence bound sits above England's figure in all three years. London (ITL1): "
                 "27.3% (2023/24), 28.4% (2024/25), 31.8% (2025/26) (CLS Table B5b, CES Table B2) - Lewisham is level with "
                 "London. England series (CLS Timeseries sheet, then CES Table B1 'GROUPED: Agree'): 25.4% (2018/19), 26.8% "
                 "(2019/20), 26.6% (2020/21), 27.0% (2021/22), no survey in 2022/23, 23.4% (2023/24), 23.8% (2024/25), 26.4% "
